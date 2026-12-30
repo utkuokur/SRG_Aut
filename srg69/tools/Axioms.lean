@@ -1,0 +1,32 @@
+import KovalSRG69
+
+#print axioms KovalSRG69.finrank_space
+#print axioms KovalSRG69.exists_maximal_host
+#print axioms KovalSRG69.RootHost.false_of_octads
+#print axioms KovalSRG69.Venkov.poisson_second
+#print axioms KovalSRG69.Venkov.coeff_one_eq_zero
+#print axioms KovalSRG69.Venkov.venkovRoots
+#print axioms KovalSRG69.Octads.noOctadFamily_of_concrete
+#print axioms KovalSRG69.Octads.mem_concrete_iff
+#print axioms KovalSRG69.Octads.inter_card_of_ne
+#print axioms KovalSRG69.Octads.card_disjoint
+#print axioms KovalSRG69.Octads.pattern
+#print axioms KovalSRG69.Octads.tetrad_identity
+#print axioms KovalSRG69.Octads.edges_le_two
+#print axioms KovalSRG69.Octads.literalSum_assign
+#print axioms KovalSRG69.Octads.xorSpan_toMask_mod
+#print axioms KovalSRG69.Octads.nbr_N3
+#print axioms KovalSRG69.Octads.nbr_disjoint
+#print axioms KovalSRG69.Octads.disjC_sat
+#print axioms KovalSRG69.Octads.noConcrete_of_unsat
+#print axioms KovalSRG69.Leech.exists_short_rep
+#print axioms KovalSRG69.Rootless.Host.false
+#print axioms KovalSRG69.Leech.shellCounts
+#print axioms KovalSRG69.not_isSRGWith_of_octads
+#print axioms KovalSRG69.pbFormulas_length
+#print axioms KovalSRG69.cnfFormulas_length
+#print axioms KovalSRG69.noOctadFamily_of_pb
+#print axioms KovalSRG69.Det8.Assembly.noG8Configuration_of_facts
+#print axioms KovalSRG69.not_isSRGWith_of_facts
+#print axioms KovalSRG69.Catalogue.Facts.catalogueFacts
+#print axioms KovalSRG69.not_isSRGWith_69_20_7_5

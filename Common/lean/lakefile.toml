@@ -1,0 +1,31 @@
+name = "Common_lean"
+version = "0.1.0"
+keywords = ["math", "graph", "certificates"]
+defaultTargets = ["GraphCert", "IntegralLattices"]
+# Our files are ordinary Lean files, not files of Lean's module system; Mathlib uses the module system.  Without
+# this line Lake prints one warning per import of a Mathlib file ("consider adding `module`"); proofs are unaffected.
+allowNonModules = true
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "GraphCert"
+
+# The definition of an unsatisfiable OPB text of the project PB-Catcher: one file, copied unchanged (Apache 2.0, see
+# PBCatcher/README.md).  Only `GraphCert/PB/OpbSpec.lean` uses it, to compare our definition with it.
+[[lean_lib]]
+name = "PBCatcher"
+roots = ["PBCatcher.OPBSpecCore"]
+
+# Integral lattices: discriminant forms, Gauss sums, root systems, theta series, explicit lattices.
+# Used by the srg69 and the srg88 project; it imports Mathlib only.
+[[lean_lib]]
+name = "IntegralLattices"

@@ -1,0 +1,1527 @@
+%% Blueprint of the repository SRG_Aut: three results on strongly regular graphs.
+%% One source, two outputs:
+%%   PDF:  pdflatex blueprint.tex (twice)              -- compiles on its own
+%%   web:  ./build.sh                                  -- web pages with the dependency graph (plasTeX)
+%% A statement which carries \lean{Name} gets one button "Lean: Name" in the PDF, and it is a node of the
+%% dependency graph in the web version. \uses{labels} gives the edges of that graph. Both are kept for the
+%% important statements only. The targets of the buttons are in lean_links.tex, which build.sh writes.
+\documentclass{article}
+\newif\ifplastex\plastexfalse % plasTeX (the web version) reads \ifplastex as true, whatever is set here
+\usepackage{amsmath, amssymb, amsfonts, amsthm}
+\ifplastex
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{srgblueprint}
+\github{https://github.com/utkuokur/SRG_Aut}
+\else
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{etoolbox, xcolor}
+\usepackage[colorlinks, allcolors=blue]{hyperref}
+\usepackage[noabbrev, nameinlink]{cleveref}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   Lean links in the PDF               %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\newcommand{\leanlinktarget}[2]{\expandafter\gdef\csname leanurl@\detokenize{#1}\endcsname{#2}}
+\InputIfFileExists{lean_links.tex}{}{}
+\gdef\bp@names{}
+\newcommand{\lean}[1]{\gdef\bp@names{#1}\ignorespaces}
+\newcommand{\uses}[1]{\ignorespaces}
+\newcommand{\leanok}{\ignorespaces}
+\newcommand{\mathlibok}{\ignorespaces}
+\newcommand{\notready}{\ignorespaces}
+\newcommand{\proves}[1]{\ignorespaces}
+\definecolor{leanfill}{RGB}{232,240,254}
+\definecolor{leanframe}{RGB}{66,103,178}
+\newcommand{\bp@box}[1]{{\setlength{\fboxsep}{2pt}\fcolorbox{leanframe}{leanfill}{\normalfont\ttfamily\footnotesize\textcolor{black}{Lean:} #1}}}
+\newcommand{\bp@button}[1]{\begingroup
+  \edef\bp@n{\expandafter\zap@space\detokenize{#1} \@empty}%
+  \ifcsname leanurl@\bp@n\endcsname
+    \href{\csname leanurl@\bp@n\endcsname}{\bp@box{\bp@n}}%
+  \else\bp@box{\bp@n}\fi\endgroup}
+\newcommand{\bp@flush}{\ifx\bp@names\@empty\else
+  \par\nobreak\vspace{1pt}{\raggedleft\@for\bp@x:=\bp@names\do{\expandafter\bp@button\expandafter{\bp@x}\ }\par}\gdef\bp@names{}\fi}
+\@for\bp@e:=maintheorem,theorem,lemma,corollary,proposition,fact,certificate,definition,remark\do{\expandafter\AtEndEnvironment\expandafter{\bp@e}{\bp@flush}}
+\makeatother
+\crefname{maintheorem}{Theorem}{Theorems}
+\crefname{fact}{Fact}{Facts}
+\crefname{certificate}{Certificate}{Certificates}
+\fi
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%       Theorem Environments            %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{certificate}[theorem]{Certificate}
+\newtheorem{maintheorem}[theorem]{Theorem}     % the two main theorems (drawn apart in the dependency graph)
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}
+\newtheorem{definition}{Definition}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%               New Commands            %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\srg}{\mathrm{srg}}
+\newcommand{\cakelpr}{\textsf{cake\_lpr}}
+\newcommand{\cakepb}{\textsf{CakePB}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%               Document                %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{Blueprint}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+\label{sec:intro}
+
+A finite graph is \textit{strongly regular} with parameters $(n,k,\lambda,\mu)$, if it has $n$ vertices, it is $k$-regular, any two adjacent vertices have exactly $\lambda$ common neighbours, and any two distinct non-adjacent vertices have exactly $\mu$ common neighbours. We write $\srg(n,k,\lambda,\mu)$ for such a graph. For the parameters $(69,20,7,5)$, A.~Kova\v{l} \cite{koval} proved recently that there is none. For the parameters $(88,27,6,9)$, it is not known whether such a graph exists. This document is the blueprint of a development in the proof assistant Lean~4, which proves the following theorems on these graphs:
+
+\begin{maintheorem}[Kova\v{l}: no $\srg(69,20,7,5)$]
+\label{thm:srg69-main}
+\lean{KovalSRG69.not_isSRGWith_69_20_7_5}
+\leanok
+\uses{def:srg}
+There is no strongly regular graph with parameters $(69,20,7,5)$.
+\end{maintheorem}
+
+\begin{maintheorem}[Orders $5$ and $11$ for $\srg(88,27,6,9)$]
+\label{thm:srg88-main}
+\lean{SRG88O5O11.five_not_dvd_card_aut, SRG88O5O11.eleven_not_dvd_card_aut}
+\leanok
+\uses{def:srg}
+Let $\Gamma$ be a strongly regular graph with parameters $(88,27,6,9)$. Then, $5 \nmid |\Aut \Gamma|$ and $11 \nmid |\Aut\Gamma|$.
+\end{maintheorem}
+
+\Cref{thm:srg69-main} is a theorem of Kova\v{l} \cite{koval}, whose proof uses extensive computations. Our proof follows the plan of that proof, and every step of it is checked by a proof assistant or by a verified proof checker; the differences are listed in \Cref{ssec:srg69-rests}. For the parameters $(88,27,6,9)$, the primes $5$ and $11$ were left open in \cite{behbahani2011}. The prime $11$ was also excluded by Kova\v{l} \cite{koval2026aut}, by hand and independently of our work. For a strongly regular graph $\Gamma$ with parameters $(99,14,1,2)$, Behbahani and Lam \cite{behbahani2011} excluded the prime $7$ as a divisor of $|\Aut\Gamma|$ with a computer search, and Machuca \cite{machuca2026} has formalised this result in Lean.
+
+\paragraph{The method.} In the proof of \Cref{thm:srg69-main}, the vertices of the graph are represented by vectors in a lattice of rank $24$, and the possible lattices are determined by the theory of unimodular lattices. In the proof of \Cref{thm:srg88-main}, we study the automorphisms of the graph. By Cauchy's Theorem, it suffices to exclude an automorphism $\sigma$ of prime order $p$, for $p = 5$ and for $p = 11$ (q.v.~\Cref{lem:cauchy}). The number of vertices fixed by $\sigma$ is determined by counting arguments and by eigenvalue arguments. Then, the graph is described by a finite amount of data relative to $\sigma$: the adjacencies between the orbits of $\sigma$, and, for $p = 5$, a system of vectors in a lattice which is determined up to isometry. In both proofs, the conditions which strong regularity imposes on the vectors and on the adjacencies lead to finite search problems. Each search problem is settled in one of three ways:
+\begin{enumerate}
+\item by a proof in the usual sense;
+\item by a computation which the kernel of Lean evaluates (these statements are called \emph{Facts} below);
+\item by a \textit{certificate}: Lean defines a propositional or pseudo-Boolean formula and proves that it is satisfiable whenever the object which is searched for exists, a solver finds a proof that the formula is unsatisfiable, and a formally verified proof checker accepts this proof for the text of the formula which Lean prints (q.v.~\Cref{def:certificate}).
+\end{enumerate}
+The certificates are the only hypotheses of the Lean theorems, and the theorem for the prime $11$ has none. They are stated below in environments of their own, and \Cref{tab:certificates} lists them. The Lean theorems depend on the three standard axioms of Lean and on nothing else. In particular, no step of their proofs is evaluated by compiled code inside Lean.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llrl}
+Result & Case & Formulas & Checker \\
+\hline
+\Cref{thm:srg69-main} & designs of octads & $186$ & \cakepb \\
+ & odd unimodular lattices of rank $25$ & $6$ & \cakelpr \\
+\Cref{thm:srg88-main}, order $11$ & no fixed vertex & none & kernel of Lean \\
+\Cref{thm:srg88-main}, order $5$ & three fixed vertices & $12 + 180 + 75{,}331$ & \cakepb \\
+\end{tabular}
+\caption{The certificates.}
+\label{tab:certificates}
+\end{table}
+
+\paragraph{How to read this document.} The document follows the formal development, but it is written to be read without it. A statement which carries a button \emph{Lean} corresponds to the named declaration of the development, and the button leads to its source. Only the main statements carry a button. In the web version of this document, these statements form the dependency graph, in which the certificates are drawn as octagons. The short arguments are given in full, and the long ones are outlined: there, the Lean development is the complete proof.
+
+\paragraph{Organisation.} In \Cref{sec:common}, we collect the general notions and tools: strongly regular graphs and their orbit matrices, permutations of prime order, formulas and certificates, and integral lattices. In \Cref{sec:srg69}, we prove \Cref{thm:srg69-main}: the vertices of the graph become vectors in an even lattice of rank $24$, which is unimodular or has one particular discriminant form. The unimodular case leads to a combinatorial design in the binary Golay code, which does not exist, and the second case leads to the $665$ odd unimodular lattices of rank $25$. In \Cref{sec:srg88}, we prove \Cref{thm:srg88-main}: the prime $11$ entirely inside Lean, and the prime $5$ through the classification of the even unimodular lattices of rank $24$ which admit an automorphism of order $5$ without nonzero fixed vectors.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Common notions and tools}
+\label{sec:common}
+
+The proofs of both theorems use a small Lean library, \texttt{GraphCert}, on graphs, formulas and certificates, and a library on integral lattices, \texttt{IntegralLattices}. In this section, we collect the notions and the results which do not depend on the parameters of the graph. Throughout, we use the notation $[n] := \{0,1,\ldots,n-1\}$. All graphs are finite and simple.
+
+\subsection{Strongly regular graphs and their automorphisms}
+\label{ssec:common-srg}
+
+\begin{definition}[Strongly regular graph]
+\label{def:srg}
+\lean{SimpleGraph.IsSRGWith}
+\leanok
+A graph $\Gamma$ on $n$ vertices is \textit{strongly regular with parameters $(n,k,\lambda,\mu)$}, if it is $k$-regular, any two adjacent vertices have exactly $\lambda$ common neighbours, and any two distinct non-adjacent vertices have exactly $\mu$ common neighbours. We write $\srg(n,k,\lambda,\mu)$ for such a graph.
+\end{definition}
+
+\begin{definition}[Automorphism group]
+\label{def:aut}
+An \textit{isomorphism} between graphs $\Gamma$ and $\Gamma'$ is a bijection of the vertex sets, under which adjacency in $\Gamma$ corresponds exactly to adjacency in $\Gamma'$. The isomorphisms from $\Gamma$ to itself form a finite group, the \textit{automorphism group} $\Aut \Gamma$.
+\end{definition}
+
+For a vertex $x$ of a graph $\Gamma$, we write $N(x)$ for the set of neighbours of $x$. We write $u \sim v$, if $u$ and $v$ are adjacent.
+
+For a graph $\Gamma$ on $n$ vertices, we write $A$ for its adjacency matrix, $I$ for the identity matrix and $J$ for the all-ones matrix, all of size $n\times n$.
+
+\begin{lemma}[The adjacency identity]
+\label{lem:srg-matrix}
+Let $\Gamma$ be an $\srg(n,k,\lambda,\mu)$. Then, $AJ = JA = kJ$ and
+$$
+A^2 = kI + \lambda A + \mu (J - I - A)
+$$
+Consequently, on the orthogonal complement of the all-ones vector, the matrix $A$ satisfies $A^2 = (\lambda-\mu) A + (k-\mu)$, so it has at most two eigenvalues $r > s$ there, the roots of $x^2 - (\lambda - \mu)x - (k-\mu)$.
+\end{lemma}
+\begin{proof}
+The entry of $A^2$ at $(u,v)$ is the number of common neighbours of $u$ and $v$, which is $k$, $\lambda$ or $\mu$, according to whether $u = v$, $u\sim v$, or neither. The row sums of $A$ are equal to $k$, which gives $AJ = JA = kJ$. On a vector which is orthogonal to the all-ones vector, the matrix $J$ acts as zero.
+\end{proof}
+
+For the two parameter sets of this document, the eigenvalues $r, s$ and their multiplicities $f, g$ (which are determined by $1 + f + g = n$ and $k + fr + gs = \tr A = 0$) are as follows.
+$$
+\begin{array}{c|cc|cc}
+(n,k,\lambda,\mu) & r & s & f & g \\
+\hline
+(69,20,7,5) & 5 & -3 & 23 & 45 \\
+(88,27,6,9) & 3 & -6 & 55 & 32
+\end{array}
+$$
+
+\begin{lemma}[Reduction to an automorphism of prime order]
+\label{lem:cauchy}
+\lean{GraphCert.exists_graphAut_orderOf_eq_prime}
+\leanok
+Let $\Gamma$ be a finite graph and let $p$ be a prime with $p \mid |\Aut\Gamma|$. Then, $\Gamma$ has an automorphism of order $p$.
+\end{lemma}
+\begin{proof}
+\leanok
+The group $\Aut\Gamma$ is a subgroup of the symmetric group on the vertex set, so it is finite, and we apply Cauchy's Theorem.
+\end{proof}
+
+By \Cref{lem:cauchy}, \Cref{thm:srg88-main} follows, once the automorphisms of order $5$ and of order $11$ are excluded. The parameters of a strongly regular graph are invariant under isomorphisms, so the vertex set may be taken to be $[n]$ whenever it is convenient. The Lean proof of \Cref{thm:srg88-main} first treats graphs on the vertex set $[88]$, and then passes to an arbitrary vertex set in this way.
+
+\subsection{Permutations of prime order}
+\label{ssec:common-perm}
+
+For a permutation $\pi$ of a set $X$, we write $\Fix \pi = \{ x\in X : \pi(x) = x\}$ for the set of fixed points.
+
+\begin{lemma}[Fixed-point congruence]
+\label{lem:grp-fixed-congruence}
+\lean{GraphCert.card_filter_fixed_modEq}
+\leanok
+Let $\pi$ be a permutation of a set $X$, such that $\pi^p = 1$ for a prime $p$. Let $t \subseteq X$ be a finite subset with $\pi(t) \subseteq t$. Then,
+$$
+| t \cap \Fix \pi | \equiv |t| \pmod p
+$$
+\end{lemma}
+\begin{proof}
+\leanok
+Since $\pi$ is injective and $t$ is finite, the inclusion $\pi(t) \subseteq t$ is an equality, so $\pi$ restricts to a permutation of $t$. The $p$-th power of this permutation is the identity, so each of its cycles has length $1$ or $p$. Hence, $t$ is the disjoint union of $t \cap \Fix \pi$ and of cycles with $p$ elements each.
+\end{proof}
+
+For an automorphism $\sigma$ of prime order $p$ of a graph on $n$ vertices, we write $\varphi = \varphi(\sigma) = |\Fix \sigma|$ for the number of fixed vertices. By \Cref{lem:grp-fixed-congruence}, we have $\varphi \equiv n \pmod p$. The orbits of $\langle\sigma\rangle$ on the vertices are the $\varphi$ fixed vertices and the $(n-\varphi)/p$ cycles of length $p$, which we call the \textit{moving orbits}.
+
+\subsection{Orbit matrices}
+\label{ssec:common-orbit}
+
+\begin{definition}[Orbit matrix]
+\label{def:orbit-matrix}
+Let $\Gamma$ be a graph and let $G \leq \Aut\Gamma$ be a group of automorphisms, with orbits $O_1,\ldots,O_m$ on the vertices, of sizes $n_1,\ldots,n_m$. For a vertex $x \in O_i$, the number $Q_{ij} = |N(x)\cap O_j|$ of neighbours of $x$ in the orbit $O_j$ does not depend on the choice of $x$ in $O_i$. The $m\times m$ matrix $Q = (Q_{ij})$ is the \textit{orbit matrix} of $G$.
+\end{definition}
+
+\begin{lemma}[Equations of the orbit matrix]
+\label{lem:orbit-matrix}
+\lean{SRG88O5O11.sum_card_blk, SRG88O5O11.card_blk_comm, SRG88O5O11.orbit_eq}
+\leanok
+\uses{def:srg}
+Let $\Gamma$ be an $\srg(n,k,\lambda,\mu)$ and let $Q$ be the orbit matrix of a group of automorphisms, with orbit sizes $n_1,\ldots,n_m$. Then:
+\begin{enumerate}
+\item Every row of $Q$ sums to $k$, and $0\leq Q_{ij} \leq n_j$.
+\item We have $n_i Q_{ij} = n_j Q_{ji}$, for all $i,j$.
+\item We have $Q^2 = (k-\mu) I + (\lambda-\mu) Q + \mu N$, where $N$ is the $m\times m$ matrix with $N_{ij} = n_j$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leanok
+The first part is clear. For the second part, we count the edges between $O_i$ and $O_j$ from both sides. For the third part, let $F$ be the $n\times m$ matrix with $F_{x,i} = 1$ if $x \in O_i$ and $F_{x,i} = 0$ otherwise. By the definition of $Q$, we have $AF = FQ$, and also $JF = FN$. By \Cref{lem:srg-matrix}, we obtain $FQ^2 = A^2F = F\big((k-\mu)I + (\lambda-\mu)Q + \mu N\big)$. The columns of $F$ are linearly independent, so $F$ may be cancelled on the left.
+\end{proof}
+
+In Lean, these equations are proved in the cases in which they are used. The declarations linked above are the ones for the parameters $(88,27,6,9)$ and an automorphism of order $11$, where all orbits have the length $11$. For the cyclic group generated by an automorphism $\sigma$ of prime order $p$, the orbit sizes are $1$ and $p$. The diagonal entry $Q_{ii}$ of a moving orbit is the number of neighbours of a vertex inside its own orbit.
+
+\subsection{Formulas and certificates}
+\label{sec:cnf}
+
+Next, we lay out the small amount of propositional logic which the proofs rest on. No background in logic is assumed: every notion is a finite combinatorial object over the two-element set $\{0,1\}$.
+
+\begin{definition}[Literals, clauses and formulas]
+\label{def:cnf-formula}
+We fix a countable set of \textit{variables} $x_1, x_2, x_3, \ldots$.
+\begin{enumerate}
+\item A \textit{literal} is a nonzero integer. For $v \geq 1$, the literal $v$ is the assertion that the variable $x_v$ takes the value $1$, and the literal $-v$ is the assertion that $x_v$ takes the value $0$.
+\item A \textit{clause} is a finite list of literals, read \emph{disjunctively}: at least one of these assertions holds.
+\item A \textit{formula in conjunctive normal form} (shortly, a \textit{CNF formula}) is a finite list $F = (C_1,\ldots,C_m)$ of clauses, read \emph{conjunctively}: every clause holds.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Valuations and satisfaction]
+\label{def:cnf-valuation}
+A \textit{valuation} is a function $a : \{1,2,3,\ldots\} \rightarrow \{0,1\}$, which assigns a value to every variable.
+\begin{enumerate}
+\item A valuation $a$ \textit{satisfies} the literal $v$, if $a(v) = 1$, and it satisfies the literal $-v$, if $a(v) = 0$.
+\item A valuation satisfies a clause $C$, if it satisfies \emph{at least one} literal of $C$. It satisfies a CNF formula $F$, if it satisfies \emph{every} clause of $F$.
+\item A CNF formula $F$ is \textit{satisfiable}, if some valuation satisfies it, and \textit{unsatisfiable}, if no valuation does.
+\end{enumerate}
+\end{definition}
+
+Most of the formulas below are not lists of clauses but lists of linear constraints over the integers.
+
+\begin{definition}[Pseudo-Boolean formulas]
+\label{def:pb}
+\lean{GraphCert.PB.PBConstraint, GraphCert.PB.PBUnsat}
+\leanok
+A \textit{pseudo-Boolean constraint} is a formal expression $\sum_{i} w_i \ell_i \geq b$ or $\sum_i w_i \ell_i = b$, where the $w_i$ and $b$ are integers and the $\ell_i$ are literals. A valuation $a$ satisfies the constraint, if the inequality or the equation holds in $\Z$, when every literal is replaced by $1$ if $a$ satisfies it and by $0$ otherwise. A \textit{pseudo-Boolean formula} is a finite list of pseudo-Boolean constraints. It is \textit{unsatisfiable}, if no valuation satisfies all of its constraints.
+\end{definition}
+
+A clause $(\ell_1,\ldots,\ell_m)$ is the constraint $\ell_1 + \cdots + \ell_m \geq 1$, so CNF formulas are special pseudo-Boolean formulas.
+
+\begin{definition}[Certificates]
+\label{def:certificate}
+A \textit{certificate} is a statement of the form ``the formula $F$ is unsatisfiable'', for a CNF formula or a pseudo-Boolean formula $F$ which is defined in Lean, and which is established in the following way:
+\begin{enumerate}
+\item A Lean program prints $F$ as a text file. The text is a function of the Lean definition of $F$: no formula is read from a file.
+\item A solver produces a proof that the printed formula is unsatisfiable: a clausal derivation in the LRAT format for a CNF formula, and a cutting-planes derivation for a pseudo-Boolean formula.
+\item A formally verified proof checker accepts the proof for the printed text: \cakelpr{} \cite{cakelpr} for CNF formulas, and \cakepb{} \cite{cakepb} for pseudo-Boolean formulas. Both checkers are verified in the proof assistant HOL4, down to the machine code which is executed.
+\end{enumerate}
+In Lean, a certificate is a \emph{hypothesis} of the final theorem: it is a proposition about a formula defined in Lean, and the checker supplies the reason to accept it.
+\end{definition}
+
+The derivations in the second item consist of small steps, which the checker verifies one after the other. In a clausal derivation, every step adds a clause to the formula, in such a way that a satisfiable formula stays satisfiable, and the last step adds the empty clause, which no valuation satisfies. The LRAT format records, for each step, the earlier clauses which justify it. In a cutting-planes derivation, every step adds a linear constraint which follows from the earlier ones, for example by addition or by division with rounding, and the last step adds a constraint which no valuation satisfies.
+
+Thus, the solvers are not trusted: a wrong proof is rejected by the checker. What is trusted for a certificate is the checker, and the correspondence between the Lean formula and the printed text. That correspondence is fixed by two small conventions (\Cref{rem:dimacs}), and Lean proves that reading the printed text back gives the formula (\Cref{lem:print-read}); what remains to be compared by reading is that the checker reads the text in the same way.
+
+\begin{remark}[Conventions of the files and of the formalisation]
+\label{rem:dimacs}
+In a CNF file, the literals are written as signed integers, exactly as in \Cref{def:cnf-formula}, and a clause is a line of literals terminated by $0$. In a pseudo-Boolean file, the literal $v$ is written as the name \texttt{x}$v$ of the variable, with a tilde in front of it for the literal $-v$, and a constraint is a line of weighted literals, a comparison sign and the bound. In Lean, the variables of a CNF formula are counted from $0$, so the literals $v+1$ and $-(v+1)$ of the files correspond to the pairs $(v,1)$ and $(v,0)$ of the formalisation. The maps which write formulas as text, and the maps which read such text, are fixed once, in deliberately small Lean files.
+\end{remark}
+
+\begin{lemma}[Printing and reading]
+\label{lem:print-read}
+\lean{GraphCert.Dimacs.parseDimacs_serializeDimacs, GraphCert.PB.parseOpb_serialize}
+\leanok
+Let a CNF formula, or a pseudo-Boolean formula, be printed as text by the maps of \Cref{rem:dimacs}. If the text is read as the format prescribes (comment lines are skipped; a CNF file is the header \texttt{p cnf $V$ $C$} and one clause per line, ended by $0$; a pseudo-Boolean file is one constraint per line, weighted literals, the comparison sign, the bound and \texttt{;}), then the result is the formula, and for a CNF formula also the two numbers of the header.
+\end{lemma}
+\begin{proof}
+\leanok
+The text is split into lines and the lines into tokens, and a token is read as a number. Each step undoes the corresponding step of printing: splitting undoes joining with the separator, since no printed piece contains the separator, and reading a token undoes the printing of a number, since the printed digits of a number are read back as that number. The proof is by induction over the clauses, the constraints and the terms.
+\end{proof}
+
+\subsection{A fact of linear algebra}
+\label{ssec:common-linalg}
+
+\begin{lemma}[Trace and rank of an idempotent]
+\label{lem:idempotent}
+\lean{GraphCert.matrix_trace_eq_rank_of_idempotent}
+\leanok
+Let $E$ be a square matrix over a field $K$ with $E^2 = E$. Then, $\tr E = \rank E$ in $K$.
+\end{lemma}
+\begin{proof}
+\leanok
+The space $K^n$ is the direct sum of the image and the kernel of $E$, and $E$ acts as the identity on its image and as zero on its kernel.
+\end{proof}
+
+\subsection{Lattices}
+\label{ssec:common-lattices}
+
+For the parameters $(69,20,7,5)$, we attach a lattice to the graph, and for the parameters $(88,27,6,9)$ and the prime $5$, we attach lattices to the graph and its automorphism. We fix the terminology, and we state the results on lattices which are used in \Cref{sec:srg69} and \Cref{sec:srg88}. All of them are proved in Lean.
+
+\begin{definition}[Lattices]
+\label{def:lattice}
+\lean{IntegralLattices.EvenUnimodular.PositiveEvenUnimodular}
+\leanok
+Let $E$ be a vector space over $\Q$ of finite dimension $n$, with a positive definite symmetric bilinear form $B$. A \textit{lattice} in $E$ is a subgroup $L \subseteq E$ which is generated by a basis of $E$. The number $B(x,x)$ is the \textit{norm} of a vector $x$.
+\begin{enumerate}
+\item The \textit{dual} of $L$ is the lattice $L^\# = \{ x\in E : B(x,y) \in \Z \text{ for all } y \in L\}$. The lattice $L$ is \textit{integral}, if $L\subseteq L^\#$, and \textit{unimodular}, if $L = L^\#$.
+\item The lattice $L$ is \textit{even}, if $B(x,x) \in 2\Z$ for all $x \in L$. An even lattice is integral.
+\item For an integral lattice $L$, the finite abelian group $L^\#/L$ is the \textit{discriminant group} of $L$. If $L$ is even, then $q(x + L) = \tfrac12 B(x,x) \bmod 1$ is a well-defined quadratic form on $L^\#/L$ with values in $\Q/\Z$, the \textit{discriminant form}.
+\item A \textit{root} of an even lattice is a vector of norm $2$.
+\end{enumerate}
+We say that $L$ is an \textit{even unimodular lattice of rank $n$}, if it is even and unimodular.
+\end{definition}
+
+The root lattices $A_n$, $D_n$, $E_6$, $E_7$ and $E_8$ are even lattices which are generated by their roots. The lattice $E_8$ is unimodular, and so is the lattice $D_{16}^+$, which contains $D_{16}$ with index $2$.
+
+\begin{lemma}[Maximal even overlattices]
+\label{lem:max-even}
+\lean{IntegralLattices.MaximalEvenEnlargement.exists_maximal_even, IntegralLattices.MaximalEvenEnlargement.maximal_even_dual_mem}
+\leanok
+\uses{def:lattice}
+Every even lattice $L$ is contained in an even lattice $M$ in the same space which is maximal with this property. For such a lattice $M$, every $x \in M^\#$ with $B(x,x)\in 2\Z$ lies in $M$. In other words, the discriminant form of $M$ takes the value $0$ only at $0$.
+\end{lemma}
+\begin{proof}
+\leanok
+Every even lattice which contains $L$ is contained in $L^\#$, and $L^\#/L$ is finite, so a maximal one exists. If $x \in M^\#$ has an even norm, then $M + \Z x$ is an even lattice, so $x \in M$ by maximality.
+\end{proof}
+
+\begin{theorem}[Milgram's identity]
+\label{thm:milgram}
+\lean{IntegralLattices.milgram}
+\leanok
+\uses{def:lattice}
+Let $L$ be an even lattice of rank $n$ with discriminant group $D$ and discriminant form $q$. Then,
+$$
+\frac{1}{\sqrt{|D|}} \sum_{x\in D} e^{2\pi i q(x)} = e^{2\pi i n/8}
+$$
+\end{theorem}
+
+\Cref{thm:milgram} is used as a filter: it excludes candidate discriminant forms of a lattice of known rank. Its proof is by the transformation laws of theta functions.
+
+\begin{theorem}[Even unimodular lattices of rank $16$]
+\label{thm:rank16}
+\lean{SRG88O5O11.identify16}
+\leanok
+\uses{def:lattice}
+Every even unimodular lattice of rank $16$ is isometric to $E_8\oplus E_8$ or to $D_{16}^+$.
+\end{theorem}
+\begin{proof}
+\leanok
+The theta function of an even unimodular lattice of rank $16$ is a modular form of weight $8$ with constant term $1$, and the space of these modular forms is one-dimensional. So, the lattice has $480$ roots. The roots of an even lattice form a root system, whose irreducible components are of the types $A_n$, $D_n$, $E_6$, $E_7$, $E_8$, with known ranks and numbers of roots. In rank at most $16$, the only root systems with $480$ roots are $E_8\oplus E_8$ and $D_{16}$. In the first case, the root lattice is unimodular, so it is the whole lattice. In the second case, the lattice is one of the two even unimodular lattices between $D_{16}$ and its dual, which are isometric.
+\end{proof}
+
+\begin{lemma}[Gluing]
+\label{lem:glue}
+\lean{IntegralLattices.SelfDualOverlattice.realizes_opposite_glue}
+\leanok
+\uses{def:lattice}
+Let $L_1 \subseteq E_1$ and $L_2\subseteq E_2$ be even lattices, and suppose that there is an isomorphism $\gamma$ between their discriminant groups with $q_2(\gamma(x)) = -q_1(x)$ for all $x$. Then, $\Lambda = \{ (x,y) \in L_1^\# \times L_2^\# : \gamma(x + L_1) = y + L_2\}$ is an even unimodular lattice in $E_1 \times E_2$, of rank $\dim E_1 + \dim E_2$, which contains $L_1 \times L_2$.
+\end{lemma}
+
+These results are combined as follows. The lattice which is attached to a graph is enlarged to a maximal even lattice $M$. The discriminant form of $M$ takes the value zero only at zero, which leaves few possibilities, and \Cref{thm:milgram} leaves fewer. In \Cref{sec:srg69}, two possibilities remain, and each of them is treated separately. In \Cref{sec:srg88}, only one possibility remains for the lattice of the census, and a root lattice $L'$ with the opposite discriminant form is glued to $M$. The result is an even unimodular lattice of rank $16$, which is known by \Cref{thm:rank16}. So, the vectors which come from the graph can be searched for in an explicit lattice.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The parameters \texorpdfstring{$(69,20,7,5)$}{(69,20,7,5)}: no strongly regular graph}
+\label{sec:srg69}
+
+In this section, we prove \Cref{thm:srg69-main}. The theorem and the plan of the proof are due to A.~Kova\v{l} \cite{koval}. The formal proof follows this paper, except where the paper uses results from the literature or computations: at these places, the formal proof has proofs of its own, or certificates in the sense of \Cref{def:certificate}. We list the differences in \Cref{ssec:srg69-rests}.
+
+Throughout this section, except where we say otherwise, $\Gamma$ is a strongly regular graph with parameters $(69,20,7,5)$, with vertex set $V$ and adjacency matrix $A$. We assume that such a graph exists, and we derive a contradiction. In contrast to \Cref{sec:srg88}, nothing is assumed about automorphisms. By \Cref{lem:srg-matrix}, we have $A^2 = 15I+2A+5J$, and the eigenvalues of $A$ are $20$, $5$ and $-3$, with multiplicities $1$, $23$ and $45$.
+
+The proof is organised as follows. In \Cref{ssec:srg69-vectors}, the vertices are represented by $69$ vectors of norm $4$ in a space of dimension $24$, which generate an even lattice $L$. In \Cref{ssec:srg69-hosts}, we enlarge $L$ to an even lattice $N$ which is unimodular, or whose discriminant form is one explicit form $q_8$ on a group of order $8$. If $N$ is unimodular and has a root, then the vertices become $69$ words of the binary Golay code which form a $2$-$(24,8,7)$ design (\Cref{ssec:srg69-roots}), and no such design exists (\Cref{ssec:srg69-octads}). If $N$ is unimodular and has no root, then we obtain a contradiction directly, or a second unimodular lattice which contains the same vectors and has a root (\Cref{ssec:srg69-leech}). If $N$ has the discriminant form $q_8$, then the vectors lie in an odd unimodular lattice of rank $25$ (\Cref{ssec:srg69-genus}). There are $665$ such lattices (\Cref{ssec:srg69-catalogue}). For each of them, the kernel of Lean checks that only few positions of the vectors are possible (\Cref{ssec:srg69-positions}), and the remaining positions are excluded by six formulas (\Cref{ssec:srg69-classes}).
+
+\subsection{The vectors of the vertices}
+\label{ssec:srg69-vectors}
+
+The matrix $G = 3I+A+J$ has the eigenvalue $92$ on the all-ones vector $\mathbf 1$, the eigenvalue $8$ on the eigenspace of $A$ for $5$, and the eigenvalue $0$ on the eigenspace of $A$ for $-3$. So, $G$ is positive semidefinite of rank $24$, and it is the matrix of the inner products of $69$ vectors in a space of dimension $24$. We fix one choice of these vectors, whose coordinates are rational. For a vector $e\in\Q^V$, we write $\Sigma e = \sum_{x\in V}e_x$.
+
+\begin{definition}[The vertex vectors]
+\label{def:srg69-vectors}
+\lean{KovalSRG69.space, KovalSRG69.form, KovalSRG69.vertex, KovalSRG69.lattice}
+\leanok
+\uses{def:lattice}
+Let $E$ be the space of the vectors $e\in\Q^V$ with $Ae = 5e+\frac5{23}(\Sigma e)\mathbf 1$, with the symmetric bilinear form $\langle e,e'\rangle = \frac18\sum_{x\in V}e_xe'_x-\frac7{4232}(\Sigma e)(\Sigma e')$. The \textit{vertex vector} $v_x$ of a vertex $x\in V$ is the column of $G$ at $x$. The \textit{vertex lattice} $L$ is the group which is generated by the vertex vectors. Let $u = \frac1{23}\sum_{x\in V}v_x$.
+\end{definition}
+
+\begin{lemma}[The space of the vertex vectors]
+\label{lem:srg69-space}
+\lean{KovalSRG69.vertex_mem_space, KovalSRG69.finrank_space, KovalSRG69.eq_sum_vertex, KovalSRG69.form_self_pos, KovalSRG69.form_vertex_vertex, KovalSRG69.form_vertex}
+\leanok
+\uses{def:srg69-vectors}
+The vertex vectors lie in $E$ and span it, $E$ has dimension $24$, and the form $\langle\cdot,\cdot\rangle$ is positive definite. We have $\langle v_x,v_x\rangle = 4$, and for $x\neq y$, we have $\langle v_x,v_y\rangle = 2$ if $x\sim y$, and $\langle v_x,v_y\rangle = 1$ otherwise. Moreover, $\langle v_x,e\rangle = e_x$ for all $e\in E$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem:idempotent}
+Let $P = \frac18(A+3I)-\frac5{184}J$. By \Cref{lem:srg-matrix}, the matrix $P$ maps $\Q^V$ into $E$, and $Pe = e$ for all $e\in E$. So, $P$ is idempotent with the image $E$, and by \Cref{lem:idempotent}, the dimension of $E$ is $\tr P = 69\,(\frac38-\frac5{184}) = 24$. The form is positive definite on all of $\Q^V$: by the Cauchy--Schwarz inequality, $(\Sigma e)^2\leq69\sum_xe_x^2$, and $\frac18-\frac{7\cdot69}{4232} > 0$. For $e\in E$, we have $Ge = 8e+\frac{28}{23}(\Sigma e)\mathbf 1$, and a calculation gives $\langle Gc,e\rangle = \sum_xc_xe_x$ for all $c\in\Q^V$. For the unit vectors $c$, this is the last statement, and for $e = v_y$, it is the statement on the inner products. Finally, $u$ is the vector whose coordinates are all equal to $4$, and $e = \frac18\sum_xe_xv_x-\frac7{184}(\Sigma e)u$ for all $e\in E$. So, the vertex vectors span $E$.
+\end{proof}
+
+In what follows, $L^\#$ denotes the dual of $L$ in $E$. By \Cref{lem:srg69-space}, it consists of the vectors of $E$ with integral coordinates.
+
+\begin{lemma}[The vector $u$]
+\label{lem:srg69-u}
+\lean{KovalSRG69.u_mem_lattice, KovalSRG69.form_u_u, KovalSRG69.form_vertex_u}
+\leanok
+\uses{def:srg69-vectors}
+We have $u\in L$, $\langle u,u\rangle = 12$, and $\langle v_x,u\rangle = 4$ for all $x\in V$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem:srg69-space}
+All coordinates of $u$ are equal to $4$, so $\langle v_x,u\rangle = 4$ for all $x$, by \Cref{lem:srg69-space}, and $\langle u,u\rangle = \frac1{23}\cdot69\cdot4 = 12$. For a vertex $x$, we have $\sum_y\langle v_x,v_y\rangle v_y = Gv_x = 8v_x+28u$. So, the vectors $28u$ and $23u = \sum_yv_y$ lie in $L$. Hence, $u = 14\cdot28u-17\cdot23u$ lies in $L$.
+\end{proof}
+
+\begin{lemma}[The moments]
+\label{lem:srg69-moments}
+\lean{KovalSRG69.moment_sum, KovalSRG69.moment_sq, KovalSRG69.moment_bound}
+\leanok
+\uses{def:srg69-vectors}
+Let $e\in E$ and $h = \langle e,u\rangle$. Then,
+$$
+\sum_{x\in V}\langle e,v_x\rangle = 23h,\qquad\sum_{x\in V}\langle e,v_x\rangle^2 = 8\langle e,e\rangle+7h^2
+$$
+If all the numbers $\langle e,v_x\rangle$ are integers, i.e., if $e\in L^\#$, then $8\langle e,e\rangle+7h^2\geq23|h|$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem:srg69-space, lem:srg69-u}
+The first identity holds, since $\sum_xv_x = 23u$. For the second one, \Cref{lem:srg69-space} gives $\sum_x\langle e,v_x\rangle v_x = Ge = 8e+7hu$, and we take the inner product with $e$. Suppose that the numbers $c_x = \langle e,v_x\rangle$ are integers. Then, $c_x(c_x-1)\geq0$ and $c_x(c_x+1)\geq0$ for all $x$. We sum over $x$ and obtain $\sum_xc_x^2\geq|\sum_xc_x|$.
+\end{proof}
+
+\begin{lemma}[The dual of the vertex lattice]
+\label{lem:srg69-eight}
+\lean{KovalSRG69.eight_smul_mem_lattice}
+\leanok
+\uses{def:srg69-vectors}
+We have $8L^\#\subseteq L$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem:srg69-u, lem:srg69-moments}
+Let $e\in L^\#$. Since $u\in L$, the number $h = \langle e,u\rangle$ is an integer. In the proof of \Cref{lem:srg69-moments}, we have seen that $8e = \sum_x\langle e,v_x\rangle v_x-7hu$, and the right-hand side lies in $L$.
+\end{proof}
+
+\begin{lemma}[Vectors of norm two]
+\label{lem:srg69-roots}
+\lean{KovalSRG69.host_root}
+\leanok
+\uses{def:srg69-vectors}
+Let $N\subseteq E$ be an integral lattice with $L\subseteq N$, let $r\in N$ be a vector of norm $2$, and let $h = \langle r,u\rangle$. Then, $h\in\{0,1,-1\}$. If $h = 0$, then $\langle r,v_x\rangle\in\{0,1,-1\}$ for all $x\in V$. If $h = \pm1$, then $\langle r,v_x\rangle\in\{0,h\}$ for all $x\in V$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem:srg69-moments}
+The numbers $h$ and $c_x = \langle r,v_x\rangle$ are integers. By the Cauchy--Schwarz inequality, we have $c_x^2\leq8$ and $h^2\leq24$. By \Cref{lem:srg69-moments}, we have $\sum_xc_x = 23h$ and $\sum_xc_x^2 = 16+7h^2$. So, for every integer $a$,
+$$
+0\leq\sum_{x\in V}(c_x-a)(c_x-a-1) = 16+7h^2-23(2a+1)h+69a(a+1)
+$$
+For $h = 2$ and $a = 0$, the right-hand side is $-2$, and for $h = 4$ and $a = 1$, it is $-10$. For $h = 1$ and $a = 0$, it is zero, so all $c_x$ are $0$ or $1$. Negating $r$, we obtain the corresponding statements for $h<0$. So, it remains to exclude $h = \pm3$, and to exclude $c_x = \pm2$ if $h = 0$.
+
+Suppose that $h = 3$. If $c_x = -2$ for some $x$, then $r+v_x$ has norm $2$ and $\langle r+v_x,u\rangle = 7$, which is impossible. So, $c_x\geq-1$ for all $x$. If $c_x\leq1$ for all $x$, then $\sum_xc_x = 69$ gives $c_x = 1$ for all $x$, against $\sum_xc_x^2 = 79$. So, $c_x = 2$ for some $x$, and then $v_x-r$ has norm $2$, with $\langle v_x-r,u\rangle = 1$ and $\langle v_x-r,v_x\rangle = 2$, which contradicts the case $h = 1$. The case $h = -3$ is similar. Finally, if $h = 0$ and $c_x = \pm2$ for some $x$, then $v_x\mp r$ has norm $2$ and $\langle v_x\mp r,u\rangle = 4$, which has been excluded.
+\end{proof}
+
+\subsection{A maximal even lattice, and two cases}
+\label{ssec:srg69-hosts}
+
+Let $q_8$ be the quadratic form on $\Z/4\oplus\Z/2$ with values in $\Q/\Z$ which is given by $q_8(i,j) = \frac18(7i^2+2j^2)$. An even lattice has this discriminant form if and only if its discriminant group is the direct sum of cyclic groups of orders $4$ and $2$ which are generated by the classes of vectors $a$ and $b$, with $\langle a,a\rangle\in\frac74+2\Z$, $\langle b,b\rangle\in\frac12+2\Z$ and $\langle a,b\rangle\in\Z$.
+
+\begin{lemma}[Forms with a positive Gauss sum]
+\label{lem:srg69-signature}
+\lean{IntegralLattices.ElementaryClassification.two_primary_models, KovalSRG69.zero_direction_model}
+\leanok
+Let $q$ be a quadratic form with values in $\Q/\Z$ on a finite abelian group $D$ with $4D = 0$. Suppose that the bilinear form of $q$ is nondegenerate, that $q$ vanishes only at $0$, and that the Gauss sum $\sum_{d\in D}e^{2\pi iq(d)}$ is a positive real number. Then, $D = 0$, or $q$ is isometric to $q_8$.
+\end{lemma}
+\begin{proof}
+\leanok
+A form with the first two properties is an orthogonal sum of a few small pieces, so it is one of finitely many explicit forms, on one of the groups $0$, $\Z/2$, $(\Z/2)^2$, $(\Z/2)^3$, $\Z/4$ and $\Z/4\oplus\Z/2$. The Gauss sums of these forms are calculated one by one. Apart from the form on the group $0$, only two forms on $\Z/4\oplus\Z/2$ have a positive Gauss sum. One of them is $q_8$, and the other one is isometric to $q_8$.
+\end{proof}
+
+\begin{proposition}[The two cases]
+\label{prop:srg69-hosts}
+\lean{KovalSRG69.exists_maximal_host}
+\leanok
+\uses{def:srg69-vectors}
+There is an even lattice $N$ in $E$ with $L\subseteq N$ which is maximal among the even lattices in $E$ that contain $L$, and which is unimodular or has the discriminant form $q_8$.
+\end{proposition}
+\begin{proof}
+\leanok
+\uses{lem:srg69-space, lem:srg69-eight, lem:max-even, thm:milgram, lem:srg69-signature}
+The lattice $L$ is even, because it is generated by vectors of norm $4$ whose inner products are integers, and it spans $E$. Let $N$ be a maximal even lattice with $L\subseteq N$, and let $q$ be its discriminant form. By \Cref{lem:max-even}, $q$ vanishes only at $0$. By \Cref{lem:srg69-eight}, we have $8N^\#\subseteq8L^\#\subseteq L\subseteq N$. If an element $d$ of the discriminant group had order $8$, then $8q(d)\in\frac12\Z/\Z$, hence $q(4d) = 16q(d) = 0$ with $4d\neq0$, which is impossible. So, the discriminant group is killed by $4$. By \Cref{thm:milgram} for the rank $24$, the Gauss sum of $q$ is the square root of the order of the discriminant group. So, the claim follows from \Cref{lem:srg69-signature}.
+\end{proof}
+
+In the first case, $N$ is an even unimodular lattice of rank $24$. In the second case, the discriminant group of $N$ has order $8$. The rest of the proof excludes both cases. In the second case, it is convenient to forget the graph, and to keep only its vectors:
+
+\begin{definition}[Configurations]
+\label{def:srg69-configuration}
+\lean{KovalSRG69.IsConfiguration}
+\leanok
+\uses{def:srg}
+A \textit{configuration} in a lattice $N$ is a family of vectors $v_x\in N$, indexed by the vertices $x$ of a strongly regular graph with parameters $(69,20,7,5)$, such that $\langle v_x,v_x\rangle = 4$, $\langle v_x,v_y\rangle = 2$ for $x\sim y$, and $\langle v_x,v_y\rangle = 1$ for all other pairs $x\neq y$.
+\end{definition}
+
+By \Cref{lem:srg69-space}, the vertex vectors form a configuration in every lattice which contains $L$. Conversely, let $(v_x)$ be a configuration in a lattice $N$ with a positive definite form, and let $u = \frac1{23}\sum_xv_x$. The proofs of \Cref{lem:srg69-u} and \Cref{lem:srg69-moments} use only the inner products of the vertex vectors. So, we have $u\in N$, $\langle u,u\rangle = 12$ and $\langle v_x,u\rangle = 4$ for all $x$, and the statements of \Cref{lem:srg69-moments} hold for all $e$ in the span of the vectors $v_x$. For an arbitrary vector $e$, we apply the two identities to the orthogonal projection of $e$ to this span, and we obtain
+\begin{equation}
+\label{eq:srg69-moments}
+\sum_{x}\langle e,v_x\rangle = 23\,\langle e,u\rangle,\qquad\sum_{x}\langle e,v_x\rangle^2\leq8\langle e,e\rangle+7\langle e,u\rangle^2
+\end{equation}
+
+\subsection{Even unimodular lattices with roots}
+\label{ssec:srg69-roots}
+
+In this subsection, $N$ is an even unimodular lattice in $E$ with $L\subseteq N$, and $R$ is the set of its roots. We show that $R\neq\emptyset$ leads to a combinatorial design.
+
+\begin{theorem}[Venkov]
+\label{thm:srg69-venkov}
+\lean{KovalSRG69.Venkov.venkovRoots}
+\leanok
+\uses{def:lattice}
+Let $N$ be an even unimodular lattice of rank $24$, and let $R$ be the set of its roots. Then, $\sum_{r\in R}\langle r,e\rangle^2 = \frac{|R|}{12}\langle e,e\rangle$ for all vectors $e$ in the space of $N$.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $e_1$ and $e_2$ be two vectors of the same norm in $N\otimes\R$, and consider the series $f = \sum_{n\in N}\big(\langle n,e_1\rangle^2-\langle n,e_2\rangle^2\big)q^{\langle n,n\rangle/2}$. Poisson summation, differentiated twice, shows that $f$ is a modular form of weight $14$ for the full modular group. Its constant coefficient is $0$, so $f$ is the product of the cusp form $\Delta$ of weight $12$ and a modular form of weight $2$. There is no modular form of weight $2$ other than $0$, so $f = 0$. The coefficient of $q$ in $f$ is $\sum_{r\in R}(\langle r,e_1\rangle^2-\langle r,e_2\rangle^2)$. Hence, $\sum_{r\in R}\langle r,e\rangle^2$ depends only on $\langle e,e\rangle$, so it is equal to $c\,\langle e,e\rangle$ with a constant $c$. We sum this identity over an orthonormal basis of $N\otimes\R$, and we obtain $2|R| = 24c$.
+\end{proof}
+
+This is the quadratic form of \Cref{thm:srg88-venkov}. In Lean, the two theorems are proved independently of each other.
+
+\begin{lemma}[The roots]
+\label{lem:srg69-root-pairs}
+\lean{KovalSRG69.RootHost.root_pair_u, KovalSRG69.RootHost.root_orth}
+\leanok
+\uses{def:srg69-vectors}
+Let $N\supseteq L$ be an even unimodular lattice in $E$. Then, $\langle r,u\rangle = \pm1$ for every root $r$ of $N$. Moreover, two roots $r$ and $s$ of $N$ with $s\neq\pm r$ are orthogonal.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{thm:srg69-venkov, lem:srg69-roots, lem:srg69-u}
+For $e = u$, the right-hand side of \Cref{thm:srg69-venkov} is $\frac{|R|}{12}\cdot12 = |R|$. By \Cref{lem:srg69-roots}, every term on the left-hand side is at most $1$. So, all terms are equal to $1$. Now, let $s\neq\pm r$ be two roots. Then, $\langle r,s\rangle\in\{0,1,-1\}$. If $\langle r,s\rangle = \pm1$, then $r\mp s$ is a root, and $\langle r\mp s,u\rangle$ is $0$ or $\pm2$, which is impossible.
+\end{proof}
+
+Suppose that $R\neq\emptyset$, and let $P$ be the set of the roots $r$ with $\langle r,u\rangle = 1$. For a subset $T\subseteq P$, let $\sigma(T) = \frac12\sum_{r\in T}r$, and for a vertex $x$, let $S_x = \{r\in P : \langle r,v_x\rangle = 1\}$.
+
+\begin{lemma}[The frame of the roots]
+\label{lem:srg69-frame}
+\lean{KovalSRG69.RootHost.posRoots_form, KovalSRG69.RootHost.expand, KovalSRG69.RootHost.uIn_eq_half, KovalSRG69.RootHost.vertexIn_eq_half, KovalSRG69.RootHost.card_block, KovalSRG69.RootHost.card_block_inter}
+\leanok
+\uses{def:srg69-vectors}
+If $R\neq\emptyset$, then $P$ is an orthogonal basis of $E$, and we have $\sigma(P) = u$ and $\sigma(S_x) = v_x$ for all $x\in V$. Every set $S_x$ has exactly $8$ elements, and for $x\neq y$, the set $S_x\cap S_y$ has $4$ elements if $x\sim y$, and $2$ elements otherwise.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem:srg69-root-pairs, lem:srg69-roots, thm:srg69-venkov}
+The set $R$ consists of the elements of $P$ and their negatives, by \Cref{lem:srg69-root-pairs}, so the elements of $P$ are pairwise orthogonal. A vector which is orthogonal to all roots is zero, by \Cref{thm:srg69-venkov}. So, $P$ is an orthogonal basis of $E$, of $24$ vectors of norm $2$, and every $e\in E$ is equal to $\frac12\sum_{r\in P}\langle r,e\rangle r$. For $e = u$, this gives $u = \sigma(P)$. By \Cref{lem:srg69-roots}, $\langle r,v_x\rangle$ is $0$ or $1$ for $r\in P$, so $v_x = \sigma(S_x)$. The remaining statements follow from $\langle\sigma(T),\sigma(T')\rangle = \frac12|T\cap T'|$, for $T,T'\subseteq P$, and the inner products of the vertex vectors.
+\end{proof}
+
+\begin{proposition}[A design in a binary code]
+\label{prop:srg69-design}
+\lean{KovalSRG69.RootHost.count_point, KovalSRG69.RootHost.count_pair, KovalSRG69.RootHost.symmDiff_mem_glue, KovalSRG69.RootHost.mem_glue_of_even, KovalSRG69.RootHost.glue_card}
+\leanok
+\uses{def:srg69-vectors}
+Suppose that $R\neq\emptyset$. Let $C$ be the set of the subsets $T\subseteq P$ with $\sigma(T)\in N$.
+\begin{enumerate}
+\item The set $C$ contains the empty set and all sets $S_x$, and it is closed under symmetric differences. Every set $T\subseteq P$ such that $|T\cap T'|$ is even for all $T'\in C$ belongs to $C$. The number of elements of every set in $C$ is divisible by $4$ and different from $4$.
+\item Every $r\in P$ lies in exactly $23$ of the sets $S_x$, and any two different elements of $P$ lie together in exactly $7$ of them.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\leanok
+\uses{lem:srg69-frame, lem:srg69-moments, lem:srg69-root-pairs}
+We have $\sigma(S_x) = v_x\in N$. For $T,T'\in C$, the vector $\sigma(T\triangle T') = \sigma(T)+\sigma(T')-\sum_{r\in T\cap T'}r$ lies in $N$. The norm $\frac12|T|$ of $\sigma(T)$ is even, so $4$ divides $|T|$, and if $|T| = 4$, then $\sigma(T)$ would be a root with $\langle\sigma(T),u\rangle = 2$. Suppose that $T\subseteq P$ meets all sets in $C$ in an even number of elements, and let $e\in N$. The set $T_e$ of the elements $r\in P$ with odd $\langle r,e\rangle$ belongs to $C$, since $e-\sigma(T_e)$ is an integral combination of the elements of $P$. So, $2\langle\sigma(T),e\rangle = \sum_{r\in T}\langle r,e\rangle\equiv|T\cap T_e|\equiv0\pmod2$. Hence, $\sigma(T)$ lies in $N^\# = N$, and $T\in C$.
+
+For $r\in P$, the second identity of \Cref{lem:srg69-moments} says that the number of sets $S_x$ which contain $r$ is $8\cdot2+7 = 23$. For $r\neq s$ in $P$, the same identity for $r+s$ gives $23+23+2k = 8\cdot4+7\cdot4$, where $k$ is the number of sets $S_x$ which contain both $r$ and $s$. So, $k = 7$.
+\end{proof}
+
+So, the sets $S_x$ form a $2$-$(24,8,7)$ design: $69$ blocks of size $8$ on $24$ points, such that every two points lie together in exactly $7$ blocks. In the next subsection, we show that $C$ is the binary Golay code, and that no such design consists of words of this code.
+
+\subsection{No design of octads}
+\label{ssec:srg69-octads}
+
+We regard a \textit{binary code} of length $24$ as a set of subsets of $[24]$ which is closed under symmetric differences; the subsets are its \textit{words}. The \textit{binary Golay code} $\mathcal G$ is a binary code with $4096$ words, whose words have the sizes $0$, $8$, $12$, $16$ and $24$. It has $759$ words of size $8$, which are called \textit{octads}, and every five points lie in exactly one octad.
+
+\begin{lemma}[The Golay code]
+\label{lem:srg69-golay}
+\lean{KovalSRG69.Octads.codeVia_golay, KovalSRG69.Octads.exists_perm_eq_concrete}
+\leanok
+Let $P$ be a set with $24$ elements, and let $C$ be a set of subsets of $P$ which contains the empty set and a set with $8$ elements. Suppose that $C$ is closed under symmetric differences, that every set $T\subseteq P$ such that $|T\cap T'|$ is even for all $T'\in C$ belongs to $C$, and that the number of elements of every set in $C$ is divisible by $4$ and different from $4$. Then, there is a bijection of $P$ with $[24]$ which maps $C$ onto $\mathcal G$.
+\end{lemma}
+\begin{proof}
+\leanok
+By assumption, the code $C$ contains its orthogonal complement, for the pairing $(T,T')\mapsto|T\cap T'|\bmod2$. Conversely, $C$ is orthogonal to itself, since $|T|$, $|T'|$ and $|T\triangle T'| = |T|+|T'|-2|T\cap T'|$ are divisible by $4$ for $T,T'\in C$. So, $C$ is self-dual, hence it has $2^{12}$ words, and the smallest size of a nonempty word is $8$. In other words, $C$ is an extended binary Golay code. The uniqueness of this code up to permutations of the points is taken from a formalisation of the sphere packing problem.
+\end{proof}
+
+\begin{definition}[Designs of octads]
+\label{def:srg69-octad-design}
+\lean{KovalSRG69.Octads.IsOctadDesign}
+\leanok
+A \textit{design of octads} is a finite family $F = (S_x)$ of octads, such that every point of $[24]$ lies in exactly $23$ of them, and every two points lie together in exactly $7$ of them. The octads $S_x$ are the \textit{members} of $F$.
+\end{definition}
+
+Counting the pairs of a member and one of its points, we see that a design of octads has $24\cdot23/8 = 69$ members. In the rest of this subsection, $F$ is a design of octads.
+
+\begin{lemma}[Intersections]
+\label{lem:srg69-octad-counts}
+\lean{KovalSRG69.Octads.inter_card_of_ne, KovalSRG69.Octads.card_nbrs, KovalSRG69.Octads.card_disjoint}
+\leanok
+\uses{def:srg69-octad-design}
+Any two different members of $F$ meet in $2$ or $4$ points, and every member meets exactly $20$ other members in $4$ points. An octad which is not a member of $F$ is disjoint from exactly $3$ members, and it meets exactly $26$ members in $4$ points.
+\end{lemma}
+\begin{proof}
+\leanok
+Let $O$ be an octad, and let $n_i$ be the number of members which meet $O$ in exactly $i$ points. Two different octads meet in $0$, $2$ or $4$ points, because their symmetric difference is a word of $\mathcal G$. So, $n_i = 0$ unless $i\in\{0,2,4,8\}$. We count the pairs $(p,S)$ of a point $p\in O$ and a member $S$ with $p\in S$, and the triples $(p,p',S)$ of points $p,p'\in O$ and a member $S$ with $p,p'\in S$, and we obtain
+$$
+2n_2+4n_4+8n_8 = 8\cdot23,\qquad4n_2+16n_4+64n_8 = 8\cdot23+56\cdot7
+$$
+Together with $n_0+n_2+n_4+n_8 = 69$, these equations give $n_4 = 26-6n_8$ and $n_0 = 3-3n_8$. So, $n_8\leq1$, and the claims follow. In particular, no two members of $F$ are equal as octads.
+\end{proof}
+
+A \textit{tetrad} is a set of four points. For a tetrad $a$, there are exactly five octads which contain $a$. Two of them have only the points of $a$ in common, so the octads through $a$ divide the $20$ points outside $a$ into five tetrads. Together with $a$, they form the \textit{sextet} of $a$, a partition of $[24]$ into six tetrads. The union of any two tetrads of a sextet is an octad, and every tetrad of a sextet has the same sextet. An octad meets the six tetrads of a sextet in $(4,4,0,0,0,0)$, in $(3,1,1,1,1,1)$, or in $(2,2,2,2,0,0)$ points, in some order. In the first case, i.e., if the octad is the union of two tetrads of the sextet, we say that it is an \textit{edge} of the sextet.
+
+\begin{lemma}[Tetrads and sextets]
+\label{lem:srg69-tetrads}
+\lean{KovalSRG69.Octads.tetrad_identity, KovalSRG69.Octads.edges_le_two}
+\leanok
+\uses{def:srg69-octad-design}
+Let $a$ be a tetrad. Let $m(a)$ be the number of members of $F$ which meet $a$ in exactly three points, let $s(a)$ be the number of members which contain $a$, and let $e(a)$ be the number of members which are edges of the sextet of $a$. Then, $m(a)+2s(a) = 2e(a)+4$. Moreover, $e(a)\leq2$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem:srg69-octad-counts}
+For every tetrad $b$ of the sextet of $a$, the members contain exactly $6\cdot7 = 42$ pairs of points of $b$ in total, so the six tetrads give $252$ pairs. A member contributes $12$ of these pairs if it is an edge, $3$ if it meets $a$ in an odd number of points, and $4$ otherwise. So, $12e(a)+3o+4(69-e(a)-o) = 252$, where $o$ is the number of members which meet $a$ in an odd number of points, i.e., $o = 8e(a)+24$. The first statement follows from this equation and from the first two moments of the numbers $|S_x\cap a|$, which are $\sum_x|S_x\cap a| = 4\cdot23$ and $\sum_x|S_x\cap a|^2 = 4\cdot23+12\cdot7$.
+
+For the second statement, we use characters. For a set $y\subseteq[24]$, let $f(y) = \sum_x(-1)^{|S_x\cap y|}$, where $x$ runs over the members. We have $f(\emptyset) = 69$, $f(y) = 5$ for every pair $y$ of points, and $f(a) = 69-2o = 21-16e(a)$ for every tetrad $a$. For a word $w$ of $\mathcal G$ and $j\in\{2,4\}$, let $K_j(w) = \sum_{|y| = j}(-1)^{|w\cap y|}$. A check of the five possible sizes of $w$ shows that $6(1+K_2(w))+K_4(w)$ is $12288$ if $w = \emptyset$ or $w = [24]$, and $0$ otherwise. We sum this identity over the words $w = S_x\triangle S_{x'}\triangle S_{x''}$ for all triples $(x,x',x'')$. On the left-hand side, we obtain $6\cdot69^3+6\cdot\binom{24}2\cdot5^3+\sum_af(a)^3$, where $a$ runs over the $10{,}626$ tetrads, and on the right-hand side, we obtain $12288\,n$, where $n\geq0$ is the number of triples with $w\in\{\emptyset,[24]\}$. By \Cref{lem:srg69-octad-counts}, two different members are edges of a common sextet only if they meet in $4$ points, and then this sextet is the sextet of their intersection. Together with the first statement, this gives $\sum_ae(a) = 14{,}490$ and $\sum_ae(a)^2 = 22{,}770$. We insert these numbers, and we obtain $\sum_ae(a)(e(a)-1)(e(a)-2) = -3n\leq0$. No term of this sum is negative, so every $e(a)$ is $0$, $1$ or $2$.
+\end{proof}
+
+\begin{lemma}[The neighbours of a member]
+\label{lem:srg69-neighbours}
+\lean{KovalSRG69.Octads.nbr_bisection, KovalSRG69.Octads.nbr_N3, KovalSRG69.Octads.nbr_disjoint}
+\leanok
+\uses{def:srg69-octad-design}
+Let $B$ be a member of $F$, and let $\mathcal A$ be the set of the tetrads $S_x\cap B$ for the $20$ members $S_x$ which meet $B$ in $4$ points.
+\begin{enumerate}
+\item The set $\mathcal A$ has $20$ elements, and it contains at most one of the tetrads $a$ and $B\setminus a$, for every tetrad $a\subseteq B$.
+\item For every tetrad $a\subseteq B$, the number of members which meet $a$ in exactly three points is $6$ if $B\setminus a\in\mathcal A$, and it is $4$ otherwise.
+\item Every octad which is disjoint from $B$ is disjoint from exactly two of the $20$ members which meet $B$ in $4$ points.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem:srg69-octad-counts, lem:srg69-tetrads}
+Let $a\subseteq B$ be a tetrad. A member which meets $B$ in $a$ or in $B\setminus a$ is an edge of the sextet of $a$, and so is $B$. By \Cref{lem:srg69-tetrads}, at most one member other than $B$ is of this kind, which gives the first part. For the second part, the members which contain $a$ are $B$ and the members which meet $B$ in $a$. The edges of the sextet of $a$ in $F$ are $B$ and the members which meet $B$ in $a$ or in $B\setminus a$: any other edge of this sextet is disjoint from $B$, so it is not a member, by \Cref{lem:srg69-octad-counts}. So, the second part follows from the identity of \Cref{lem:srg69-tetrads}. For the third part, let $H$ be an octad which is disjoint from $B$. By \Cref{lem:srg69-octad-counts}, $H$ is not a member, so it is disjoint from exactly three members, one of which is $B$. Let $S$ be one of the other two. If $S$ met $B$ in two points, then $S\triangle B\triangle H$ would be a word with $20$ points. So, $S$ meets $B$ in $4$ points.
+\end{proof}
+
+The set $\mathcal A$ determines a large part of the design. We use the group $M_{24}$ of the permutations of $[24]$ which map $\mathcal G$ onto itself: such a permutation maps designs of octads to designs of octads.
+\begin{enumerate}
+\item The group $M_{24}$ is transitive on the octads. So, we may assume that a fixed octad $B$ is a member of $F$.
+\item By \Cref{lem:srg69-neighbours}, exactly $20$ of the $35$ partitions $\{a,B\setminus a\}$ of $B$ into two tetrads contain an element of $\mathcal A$. The $30$ octads which are disjoint from $B$ form $15$ pairs of complements in $[24]\setminus B$. For each of these pairs $\{H,H'\}$, the third part of \Cref{lem:srg69-neighbours} implies that exactly four of the $20$ partitions have the property that every octad which contains one of their tetrads and is different from $B$ is disjoint from $H$ or from $H'$. The sets of $20$ partitions with this property for all $15$ pairs are given by a list of $5{,}320$ sets, and the permutations in $M_{24}$ which map $B$ to itself move each of them to one of five representatives.
+\item For each representative, the set $\mathcal A$ contains one tetrad of each of its $20$ partitions, and it satisfies the second part of \Cref{lem:srg69-neighbours}. The sets with these properties are again given by lists, with $3{,}434$ sets for the five representatives together, and the permutations in $M_{24}$ which map $B$ to itself move them to $180$ representatives.
+\item Let $\mathcal A$ be one of the $180$ representatives. For a fixed tetrad $a\in\mathcal A$, there are four octads other than $B$ which contain $a$, and the permutations in $M_{24}$ which fix every point of $B$ permute them transitively. So, we may assume that a fixed one of these four octads is the member of $F$ which meets $B$ in $a$.
+\end{enumerate}
+So, it suffices to exclude $180$ cases: in each of them, the set $\mathcal A$ and two members of the design are given. The statement that the lists of the second and the third step are complete is not proved by an enumeration in Lean, but by six formulas. In these formulas, the variables are the $35$ partitions, or the $70$ tetrads of $B$, and the constraints say that a set with the required properties is not in the list. Each of the $180$ cases is a formula with one variable for every octad, which says whether the octad is a member. Its constraints say that every point lies in $23$ members and every two points in $7$, that two disjoint octads are not both members, that the numbers of \Cref{lem:srg69-octad-counts} are right for every octad, and that $B$, the fixed octad and the set $\mathcal A$ are as given.
+
+\begin{certificate}[The octad formulas]
+\label{cert:srg69-octads}
+\lean{KovalSRG69.pbFormulas}
+\leanok
+\uses{lem:srg69-neighbours}
+Each of the $186$ pseudo-Boolean formulas above is unsatisfiable: the formula for the $35$ partitions, the five formulas for the $70$ tetrads, and the $180$ formulas for the cases.
+\end{certificate}
+
+\begin{proposition}[No design of octads]
+\label{prop:srg69-no-design}
+\lean{KovalSRG69.Octads.noConcrete_of_unsat}
+\leanok
+\uses{def:srg69-octad-design}
+Suppose that \Cref{cert:srg69-octads} holds. Then, there is no design of octads.
+\end{proposition}
+\begin{proof}
+\leanok
+\uses{lem:srg69-octad-counts, lem:srg69-neighbours, cert:srg69-octads}
+Suppose that there is a design of octads. We move it by the four steps above. In the second and in the third step, the set of partitions and the set $\mathcal A$ satisfy all constraints of the corresponding formula except possibly the constraint that they are not in the list. By \Cref{cert:srg69-octads}, they are in the list. The permutations which move the octads to $B$, and the sets of the lists to their representatives, are given by words in generators of $M_{24}$, and the kernel of Lean checks the generators and the words. After the last step, the design gives a satisfying valuation of one of the $180$ formulas, which contradicts \Cref{cert:srg69-octads}.
+\end{proof}
+
+\begin{theorem}[Even unimodular lattices with roots]
+\label{thm:srg69-root-host}
+\lean{KovalSRG69.noOctadFamily_of_pb, KovalSRG69.RootHost.false_of_octads}
+\leanok
+\uses{def:srg69-vectors}
+Suppose that \Cref{cert:srg69-octads} holds. Then, no even unimodular lattice $N\supseteq L$ in $E$ has a root.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{lem:srg69-frame, prop:srg69-design, lem:srg69-golay, prop:srg69-no-design}
+Suppose that $N$ has a root. Then, the sets $S_x$ of \Cref{prop:srg69-design} belong to the code $C$, and they have $8$ elements by \Cref{lem:srg69-frame}. By \Cref{lem:srg69-golay}, we may identify the set $P$ with $[24]$, such that $C$ becomes the Golay code. Then, the sets $S_x$ are octads, and by the second part of \Cref{prop:srg69-design}, they form a design of octads. This contradicts \Cref{prop:srg69-no-design}.
+\end{proof}
+
+\subsection{Even unimodular lattices without roots}
+\label{ssec:srg69-leech}
+
+By a theorem of Conway, there is only one even unimodular lattice of rank $24$ without roots, the Leech lattice. We do not use this theorem. It is enough to know the numbers of short vectors.
+
+\begin{theorem}[The numbers of short vectors]
+\label{thm:srg69-shells}
+\lean{KovalSRG69.Leech.shellCounts}
+\leanok
+\uses{def:lattice}
+An even unimodular lattice of rank $24$ without roots has exactly $196{,}560$ vectors of norm $4$, $16{,}773{,}120$ vectors of norm $6$, and $398{,}034{,}000$ vectors of norm $8$.
+\end{theorem}
+\begin{proof}
+\leanok
+By Poisson summation, the theta series $\sum_{n\in N}q^{\langle n,n\rangle/2}$ of such a lattice $N$ is a modular form of weight $12$ for the full modular group. Its first two coefficients are $1$ and $0$. Let $E_4 = 1+240\sum_{n\geq1}\sigma_3(n)q^n$ and $E_6 = 1-504\sum_{n\geq1}\sigma_5(n)q^n$ be the Eisenstein series of weight $4$ and $6$. The first two coefficients of the modular form $\frac1{12}(7E_4^3+5E_6^2)$ of weight $12$ are also $1$ and $0$. A modular form of weight $12$ whose first two coefficients vanish is zero (this is a case of Sturm's bound). So, the theta series is equal to $\frac1{12}(7E_4^3+5E_6^2)$, and the numbers are the coefficients of $q^2$, $q^3$ and $q^4$ in this form.
+\end{proof}
+
+\begin{lemma}[Classes modulo two]
+\label{lem:srg69-mod-two}
+\lean{KovalSRG69.Leech.exists_short_rep}
+\leanok
+\uses{def:lattice}
+Let $N$ be an even positive definite lattice of rank $24$ without roots, whose numbers of vectors of norm $4$, $6$ and $8$ are those of \Cref{thm:srg69-shells}. Then, for every $e\in N$, there is some $e'\in N$ with $e-e'\in2N$ and $\langle e',e'\rangle\leq8$.
+\end{lemma}
+\begin{proof}
+\leanok
+Every nonzero vector of $N$ has norm at least $4$. If $e,e'\in N$ lie in the same class modulo $2N$ and $e\neq\pm e'$, then $\frac12(e-e')$ and $\frac12(e+e')$ are nonzero vectors of $N$. So, $\langle e,e\rangle+\langle e',e'\rangle = \frac12\langle e-e',e-e'\rangle+\frac12\langle e+e',e+e'\rangle\geq16$. It follows that a class which contains a vector $e$ of norm $4$ or $6$ contains no vector of norm at most $8$ other than $e$ and $-e$. It also follows that two vectors of norm $8$ in the same class are orthogonal, unless they are equal or opposite, so a class contains at most $48$ vectors of norm $8$. By the assumption on the numbers of short vectors, the vectors of norm at most $8$ meet at least
+$$
+1+\tfrac12\cdot196{,}560+\tfrac12\cdot16{,}773{,}120+\tfrac1{48}\cdot398{,}034{,}000 = 2^{24}
+$$
+classes, and there are only $2^{24}$ classes.
+\end{proof}
+
+\begin{theorem}[Even unimodular lattices without roots]
+\label{thm:srg69-rootless}
+\lean{KovalSRG69.Rootless.Host.false}
+\leanok
+\uses{def:srg69-vectors}
+Suppose that \Cref{cert:srg69-octads} holds. Then, every even unimodular lattice $N\supseteq L$ in $E$ has a root.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{thm:srg69-shells, lem:srg69-mod-two, lem:srg69-u, thm:srg69-root-host}
+Suppose that $N\supseteq L$ is an even unimodular lattice in $E$ without roots. By \Cref{lem:srg69-u}, we have $u\in N$. By \Cref{thm:srg69-shells} and \Cref{lem:srg69-mod-two}, there is some $e\in N$, such that $w = u+2e$ has norm at most $8$. We have $\langle w,w\rangle = 12+4\langle u,e\rangle+4\langle e,e\rangle$, so the norm of $w$ is $0$, $4$ or $8$. If it is $0$, then $e = -\frac12u$ has norm $3$, but $N$ is even.
+
+Suppose that $\langle w,w\rangle = 4$, i.e., $\langle u,e\rangle+\langle e,e\rangle = -2$. Then, the vectors $y_1 = -e$ and $y_2 = u+e$ of $N$ are nonzero, and $\langle y_1,y_1\rangle+\langle y_2,y_2\rangle = 8$. As nonzero vectors of $N$ have norm at least $4$, both have norm $4$, and $\langle y_1,u\rangle = \langle y_2,u\rangle = 6$. Let $x\in V$. The vector $v_x$ is different from $y_1$ and $y_2$, since $\langle v_x,u\rangle = 4$, and two different vectors of norm $4$ in $N$ have an inner product of at most $2$. So, $\langle v_x,y_1\rangle\leq2$ and $\langle v_x,y_2\rangle\leq2$, and their sum is $\langle v_x,u\rangle = 4$. Hence, both are equal to $2$, and $v_x$ is orthogonal to $y_1-y_2$ for every $x$. As the vertex vectors span $E$, we have $y_1 = y_2$, and $\langle u,u\rangle = \langle2y_1,2y_1\rangle = 16$, a contradiction.
+
+Suppose that $\langle w,w\rangle = 8$. Then, $\langle u,e\rangle = -1-\langle e,e\rangle$ is odd. Let $N' = \{y\in N : \langle y,u\rangle\in2\Z\}+\Z r$ with $r = \frac12w = \frac12u+e$. The vector $r$ has norm $2$, and its inner product with every $y\in N$ with even $\langle y,u\rangle$ is an integer. One checks that $N'$ is an even unimodular lattice. It contains all vertex vectors, since $\langle v_x,u\rangle = 4$, and it has the root $r$. This contradicts \Cref{thm:srg69-root-host}.
+\end{proof}
+
+The lattice $N'$ is a \textit{neighbour} of $N$: the two lattices have a common sublattice of index $2$ in each of them.
+
+\subsection{Lattices with the discriminant form \texorpdfstring{$q_8$}{q8}}
+\label{ssec:srg69-genus}
+
+It remains to exclude the second case of \Cref{prop:srg69-hosts}. In this subsection and in the next three, $N$ is any even positive definite lattice of rank $24$ with the discriminant form $q_8$, in a space $E$ with a form $\langle\cdot,\cdot\rangle$, and we show that $N$ contains no configuration. Let $\widehat E = E\oplus\Q t$ be the orthogonal sum of $E$ and a line which is generated by a vector $t$ of norm $2$.
+
+\begin{lemma}[An odd unimodular lattice of rank $25$]
+\label{lem:srg69-glue}
+\lean{KovalSRG69.Det8.exists_glue}
+\leanok
+\uses{def:lattice}
+There is exactly one unimodular lattice $U$ in $\widehat E$ which contains $N\oplus\Z t$. The lattice $U$ is \emph{odd}, i.e., it has a vector of odd norm, and $N$ is the set of the vectors of $U$ which are orthogonal to $t$ and have an even norm.
+\end{lemma}
+\begin{proof}
+\leanok
+Let $a,b\in N^\#$ be representatives of the generators of the discriminant group, as at the beginning of \Cref{ssec:srg69-hosts}. Let $U$ be the lattice which is generated by $N$, $t$, $2a$ and $b+\frac12t$. The vectors $2a$ and $b+\frac12t$ have integral norms and an integral inner product, so $U$ is integral. It contains $N\oplus\Z t$ with index $4$, and the discriminant group of $N\oplus\Z t$ has order $16$, so $U$ is unimodular. It is odd, because $\langle2a,2a\rangle\equiv7\pmod8$. Every integral lattice which contains $N\oplus\Z t$ lies in the dual of $N\oplus\Z t$, and by a case distinction over its classes, it lies in $U$. So, $U$ is unique. The vectors of $U$ which are orthogonal to $t$ are the vectors $n+2ia$ with $n\in N$ and $i\in\Z$, and such a vector has an even norm if and only if $i$ is even, i.e., if and only if it lies in $N$.
+\end{proof}
+
+\begin{definition}[Configurations with $u = 2z$]
+\label{def:srg69-config-2z}
+\lean{KovalSRG69.Det8.HalfHost}
+\leanok
+\uses{def:srg69-configuration}
+Let $(v_x)$ be a configuration in an integral lattice $U$ with a positive definite form, and let $u = \frac1{23}\sum_xv_x$. We say that it is a configuration \textit{with $u = 2z$}, if $z = \frac12u$ lies in $U$.
+\end{definition}
+
+In this case, we have $\langle z,z\rangle = 3$ and $\langle v_x,z\rangle = 2$, so the vector $v_x-z$ has norm $3$ and $\langle v_x-z,z\rangle = -1$, for every $x$.
+
+\begin{proposition}[The reduction to $u = 2z$]
+\label{prop:srg69-half}
+\lean{KovalSRG69.Det8.exists_half_host_of_g8}
+\leanok
+\uses{def:srg69-config-2z}
+Suppose that $N$ contains a configuration. Then, there is an odd unimodular lattice $U$ in $\widehat E$ which contains the vector $t$, and in which the vectors of this configuration form a configuration with $u = 2z$. In particular, $t$ is a root of $U$ which is orthogonal to the configuration.
+\end{proposition}
+\begin{proof}
+\leanok
+\uses{lem:srg69-glue, lem:srg69-u}
+Let $U_1$ be the lattice of \Cref{lem:srg69-glue}. It contains $t$ and the configuration. If $\langle y,u\rangle$ is even for all $y\in U_1$, then $\frac12u$ lies in $U_1^\# = U_1$, and we take $U = U_1$. Otherwise, let $U = \{y\in U_1 : \langle y,u\rangle\in2\Z\}+\Z\,\frac12u$. The vector $\frac12u$ has norm $3$, by \Cref{lem:srg69-u}, and integral inner products with the first summand. So, $U$ is integral, and it is odd. It is a neighbour of $U_1$, so it is unimodular. It contains the configuration, because $\langle v_x,u\rangle = 4$, and it contains $t$, because $\langle t,u\rangle = 0$.
+\end{proof}
+
+\begin{lemma}[Short vectors]
+\label{lem:srg69-short}
+\lean{KovalSRG69.Det8.HalfHost.zperp, KovalSRG69.Det8.HalfHost.no_unit_of_orth}
+\leanok
+\uses{def:srg69-config-2z}
+Let $U$ be an integral lattice of rank $25$ with a positive definite form, which contains a configuration with $u = 2z$. Let $t\in U$ be a nonzero vector which is orthogonal to this configuration.
+\begin{enumerate}
+\item Every vector of $U$ of norm $1$ or $2$ is orthogonal to $z$.
+\item There is no vector of norm $1$ in $U$ which is orthogonal to $t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem:srg69-moments}
+Let $r\in U$ be a vector of norm $n\in\{1,2\}$, let $c_x = \langle r,v_x\rangle$, and let $g = \langle r,z\rangle$. Then, $\langle r,u\rangle = 2g$, and by \eqref{eq:srg69-moments}, $\sum_xc_x = 46g$ and $\sum_xc_x^2\leq8n+28g^2$. By the Cauchy--Schwarz inequality, $g^2\leq3n$, so $|g|\leq2$. For $g = 1$, we have $\sum_xc_x(c_x-1)\leq16+28-46<0$, and for $g = 2$, we have $\sum_x(c_x-1)(c_x-2)\leq16+112-276+138<0$. Both are impossible for integers $c_x$, and the same holds for $-g$. So, $g = 0$.
+
+For the second part, let $e\in U$ be a vector of norm $1$ with $\langle e,t\rangle = 0$. By the first part, $\langle e,z\rangle = 0$. Let $x$ be a vertex, and let $w = v_x-z$, a vector of norm $3$ with $\langle w,z\rangle = -1$. Then, $\langle w,e\rangle\in\{0,1,-1\}$. If $\langle w,e\rangle = \pm1$, then $w\mp e$ has norm $2$ and $\langle w\mp e,z\rangle = -1$, against the first part. So, $\langle v_x,e\rangle = \langle w,e\rangle+\langle z,e\rangle = 0$ for all $x$. The vectors $v_x$ span the orthogonal complement of $t$, since they span a space of dimension $24$. So, $e = 0$, a contradiction.
+\end{proof}
+
+\subsection{The odd unimodular lattices of rank \texorpdfstring{$25$}{25}}
+\label{ssec:srg69-catalogue}
+
+By \Cref{prop:srg69-half}, we have to show that no odd unimodular lattice $U$ of rank $25$ contains a configuration with $u = 2z$ and a root $t$ which is orthogonal to it. For this, we need all odd unimodular lattices of rank $25$. Borcherds has computed a table with $665$ of them \cite{borcherds}. For each of these lattices, the table also gives a number $\nu_k$, for $1\leq k\leq665$, the order of the automorphism group. We do not rely on the correctness of the table: what we use of it is proved in Lean.
+
+A \textit{Gram matrix} of a lattice is the matrix of the inner products of a basis. The Gram matrices of the odd unimodular lattices of rank $n$ are the symmetric positive definite integral $n\times n$ matrices of determinant $1$ which have an odd diagonal entry. Two such matrices $G$ and $G'$ are \textit{isometric}, if $G = S^\top G'S$ for an invertible integral matrix $S$, and this is the case if and only if they belong to isometric lattices. The \textit{automorphism group} $\Aut G$ is the finite group of the invertible integral matrices $S$ with $S^\top GS = G$. The \textit{mass} of the odd unimodular lattices of rank $n$ is the sum $M_n$ of the numbers $1/|\Aut G|$ over all isometry classes of their Gram matrices. There are finitely many classes.
+
+\begin{proposition}[Completeness by the mass]
+\label{prop:srg69-mass}
+\lean{KovalSRG69.Catalogue.typeI_complete, KovalSRG69.Catalogue.sum_inv_autOrder}
+\leanok
+Let $G_1,\ldots,G_m$ be Gram matrices of odd unimodular lattices of rank $n$, no two of which are isometric, and let $\nu_1,\ldots,\nu_m$ be natural numbers with $|\Aut G_k|\leq \nu_k$ for all $k$ and $\sum_{k=1}^m1/\nu_k = M_n$. Then, the Gram matrices of every odd unimodular lattice of rank $n$ are isometric to one of the matrices $G_k$, and $|\Aut G_k| = \nu_k$ for all $k$. Moreover, the numbers $\nu_1,\ldots,\nu_{665}$ of the table satisfy $\sum_{k=1}^{665}1/\nu_k = M_{25}$.
+\end{proposition}
+\begin{proof}
+\leanok
+The isometry classes of $G_1,\ldots,G_m$ are pairwise different. So, $M_n\geq\sum_k1/|\Aut G_k|\geq\sum_k1/\nu_k = M_n$. Hence, both inequalities are equalities. The second one gives $|\Aut G_k| = \nu_k$, and the first one says that there is no further class. The value of the mass is given by the Smith--Minkowski--Siegel mass formula, which C.~Lee has formalised in Lean \cite{lee}. Our development uses his library, in which the mass formula is a theorem, as a dependency. For $n = 25$, the mass formula says
+$$
+M_{25} = \frac{2^{12}+1}2\prod_{j=1}^{12}\frac{|B_{2j}|}{4j}
+$$
+where the numbers $B_{2j}$ are Bernoulli numbers. The last statement is an identity of two rational numbers, which the kernel of Lean evaluates.
+\end{proof}
+
+It remains to show that the $665$ matrices $G_k$ of the table satisfy the hypotheses of \Cref{prop:srg69-mass}. This is a finite check for each lattice, which is carried out by the kernel of Lean, in generated files. These files are too large for the repository, and nothing in them has to be trusted.
+
+\begin{fact}[The orders of the automorphism groups]
+\label{fact:srg69-aut}
+\lean{KovalSRG69.Catalogue.RowData.gramAt_isTypeI, KovalSRG69.Catalogue.RowData.card_aut_le_rowOK, KovalSRG69.Catalogue.ColData.card_aut_le_colour, KovalSRG69.Catalogue.BlkData.card_aut_le_block}
+\leanok
+For $1\leq k\leq665$, the matrix $G_k$ is a Gram matrix of an odd unimodular lattice of rank $25$, and $|\Aut G_k|\leq \nu_k$.
+\end{fact}
+
+The first statement is checked with a decomposition $\Lambda G_k = T^\top DT$, where $T$ is an upper triangular integral matrix, $D$ is a diagonal matrix with positive entries, and $\Lambda$ is a positive integer. The decomposition shows that $G_k$ is positive definite, and it gives the determinant. For the second statement, let $b_1,\ldots,b_{25}$ be linearly independent short vectors of the lattice. Every automorphism is determined by the images of these vectors, so $|\Aut G_k|$ is the product of the sizes of the orbits of $b_i$ under the automorphisms which fix $b_1,\ldots,b_{i-1}$, for $i = 1,\ldots,25$. The orbit of $b_i$ is contained in the set of the vectors $v$ which have the same norm as $b_i$ and the same inner products with $b_1,\ldots,b_{i-1}$, and which agree with $b_i$ in some invariants, for instance in the numbers of short vectors with given inner products with $v$ and with $b_1,\ldots,b_{i-1}$. For some of the lattices, the irreducible components of the root system are used as well, or the last steps are replaced by a search over the possible images of the last vectors $b_i$. The kernel evaluates these conditions for all short vectors. It finds the short vectors by an enumeration in the style of Fincke and Pohst, whose completeness is proved in Lean.
+
+\begin{fact}[The lattices of the table are different]
+\label{fact:srg69-distinct}
+\lean{KovalSRG69.Det8.Assembly.invFp_iso, KovalSRG69.Catalogue.AutLower.card_ge_of_checks, KovalSRG69.Det8.Assembly.sep_spec}
+\leanok
+No two of the matrices $G_1,\ldots,G_{665}$ are isometric.
+\end{fact}
+
+For every vector $v$ of norm $3$, we count the vectors of norm $2$ with inner product $1$ with $v$, the vectors of norm $2$ with inner product $2$ with $v$, and the vectors of norm $1$ with inner product $1$ with $v$. The numbers of vectors of norm $1$ and $2$, and the numbers of vectors $v$ of norm $3$ with given counts, are the same for isometric matrices. They are combined into one number, the \textit{fingerprint}, which the kernel computes for all $665$ matrices. Two matrices with different fingerprints are not isometric. The fingerprints are pairwise different, except for $13$ pairs of matrices with the same fingerprint. In each of these pairs, the upper bound $\nu_k$ of one of the two matrices is smaller than a lower bound for the order of the automorphism group of the other one, which is proved with explicit automorphisms.
+
+By \Cref{prop:srg69-mass}, \Cref{fact:srg69-aut} and \Cref{fact:srg69-distinct}, every odd unimodular lattice of rank $25$ is isometric to exactly one of the $665$ lattices of the table. Two of them have no root.
+
+\subsection{The positions of the root and of \texorpdfstring{$z$}{z}}
+\label{ssec:srg69-positions}
+
+Let $U$ be one of the $663$ lattices of the table which have a root. We want to exclude a configuration with $u = 2z$ in $U$ and a root $t\in U$ which is orthogonal to it. The configuration can be moved in two ways without changing $U$. First, the reflections $e\mapsto e-\langle e,r\rangle r$ in the roots $r$ of $U$ map $U$ to itself, and they map configurations with $u = 2z$ to such configurations. By reflections, the root $t$ can be moved to any other root in the same irreducible component of the root system of $U$. So, we may assume that $t$ is one of the chosen representatives, one for each component. The $663$ lattices have $4{,}212$ components in total. Second, we may replace all vectors $v_x$ by $-v_x$, and hence $z$ by $-z$. By \Cref{lem:srg69-short}, $z$ is a vector of norm $3$ which is orthogonal to all vectors of $U$ of norm $1$ and $2$. For $485$ of the $663$ lattices, there is no such vector. For the other lattices, there are finitely many such vectors, which the kernel lists by the enumeration of the short vectors. So, finitely many pairs $(t,z)$ remain. A pair $(t,z)$ is excluded by a vector $y\in U$ of one of the following three kinds:
+\begin{enumerate}
+\item[(a)] a vector $y$ of norm $1$ with $\langle y,t\rangle = 0$;
+\item[(b)] a nonzero vector $y$ with $\langle y,t\rangle = 0$, which is orthogonal to all vectors $p\in U$ with $\langle p,p\rangle = 4$, $\langle p,z\rangle = 2$ and $\langle p,t\rangle = 0$, or even to all vectors of norm $3$ in $U$ which are orthogonal to $t$;
+\item[(c)] a vector $y$ with $\langle y,e\rangle\equiv\langle e,e\rangle\pmod2$ for all $e\in U$, such that $2\langle y,y\rangle-\langle y,t\rangle^2+7\langle y,z\rangle^2<23\,|\langle y,z\rangle|$.
+\end{enumerate}
+A vector of the first kind contradicts \Cref{lem:srg69-short}. For the second kind, note that all vectors $v_x$ are among the vectors $p$, and that they span the orthogonal complement of $t$, so $y$ would be zero. For the third kind, let $e = \frac12y-\frac14\langle y,t\rangle t$. This vector is orthogonal to $t$, so it lies in the span of the configuration, and the numbers $\langle e,v_x\rangle = \frac12\langle y,v_x\rangle$ are integers, since $\langle y,v_x\rangle\equiv\langle v_x,v_x\rangle\equiv0\pmod2$. So, the last statement of \Cref{lem:srg69-moments} applies to $e$. Since $\langle e,u\rangle = \langle y,z\rangle$ and $8\langle e,e\rangle = 2\langle y,y\rangle-\langle y,t\rangle^2$, it contradicts the inequality in (c).
+
+\begin{fact}[The remaining positions]
+\label{fact:srg69-positions}
+\lean{KovalSRG69.Det8.Host.rowHostsOK, KovalSRG69.Det8.Host.false_of_unit, KovalSRG69.Det8.Host.false_of_hostrank, KovalSRG69.Det8.Host.false_of_pool_rank, KovalSRG69.Det8.Host.false_of_char}
+\leanok
+\uses{def:srg69-config-2z, lem:srg69-short, lem:srg69-moments}
+For the $663$ lattices with a root, all pairs $(t,z)$, up to reflections and signs, are excluded by a vector of one of the three kinds, except for $1{,}821$ pairs, which belong to seven of the lattices.
+\end{fact}
+
+The arguments above are proved in Lean for every lattice. The reflections, the lists of the vectors $z$, and the vectors $y$ are stored in the generated files, and the kernel of Lean checks them for each lattice.
+
+\subsection{Six classes of positions}
+\label{ssec:srg69-classes}
+
+Let $(t,z)$ be one of the $1{,}821$ remaining pairs, in a lattice $U$. All vectors of a configuration at this position lie in the finite set
+$$
+P(t,z) = \{p\in U : \langle p,p\rangle = 4,\ \langle p,z\rangle = 2,\ \langle p,t\rangle = 0\}
+$$
+which has between $567$ and $891$ elements. The vectors of a configuration at this position form a set $X\subseteq P(t,z)$ of $69$ vectors, in which any two different vectors have the inner product $1$ or $2$. By \Cref{lem:srg69-moments}, for every vector $e$ in the span of the configuration, the sums $\sum_{p\in X}\langle e,p\rangle$ and $\sum_{p\in X}\langle e,p\rangle^2$ are determined by $\langle e,e\rangle$ and $\langle e,u\rangle$. In each of the seven lattices, explicit automorphisms map all remaining pairs, up to signs, to one of them. For one of the seven lattices, an explicit linear isometry with rational coefficients maps the set $P(t,z)$ of its representative onto the corresponding set of one of the other six lattices. So, there are six classes of positions, with $1{,}680$, $112$, $26$, $1$, $1$ and $1$ elements, and we choose a representative of each class.
+
+\begin{definition}[The formulas of the six classes]
+\label{def:srg69-class-formulas}
+\lean{KovalSRG69.Det8.PoolCNF.Pools.specs}
+\leanok
+\uses{def:srg69-config-2z, lem:srg69-moments}
+Let $(t,z)$ be the representative of one of the six classes, and let $P = P(t,z)$. The \textit{formula of the class} is a CNF formula with one variable for each vector $p\in P$, which expresses the condition $p\in X$, and with auxiliary variables. Its clauses express the following conditions:
+\begin{enumerate}
+\item two vectors of $P$ whose inner product is neither $1$ nor $2$ do not both belong to $X$;
+\item the set $X$ has exactly $69$ elements;
+\item the sums $\sum_{p\in X}\langle e,p\rangle$ and $\sum_{p\in X}\langle e,p\rangle^2$ are equal to $23\langle e,u\rangle$ and $8\langle e,e\rangle+7\langle e,u\rangle^2$, for every $e\in P$, and for some further vectors $e$ in the span of the configurations whose inner products with the elements of $P$ are integers.
+\end{enumerate}
+\end{definition}
+
+The clauses of the third condition are produced as follows. The numbers of the vectors $p\in X$ with $\langle e,p\rangle = c$, for the possible values $c$, satisfy three linear equations, given by the two sums and by $|X| = 69$. All solutions of these equations are listed, and there is one auxiliary variable for each solution, which says that the counts have the values of this solution. In the second and in the third condition, the vectors are counted with further auxiliary variables: the vectors to be counted are put into an order, and such a variable says, for two numbers $i$ and $j$, that at least $j$ of the first $i$ of them belong to $X$. The six formulas have between $3{,}303{,}076$ and $8{,}044{,}690$ variables, and between $13{,}033{,}093$ and $31{,}769{,}878$ clauses.
+
+\begin{proposition}[Completeness of the formulas]
+\label{prop:srg69-class-sound}
+\lean{KovalSRG69.Det8.PoolCover.Tree.root, KovalSRG69.Det8.PoolCover.space_map, KovalSRG69.Det8.PoolCover.pool_complete, KovalSRG69.Det8.PoolCover.holds_of_space, KovalSRG69.Det8.PoolCNF.Spec.sat_of_holds}
+\leanok
+\uses{def:srg69-class-formulas}
+Suppose that a configuration with $u = 2z$ exists for one of the $1{,}821$ remaining pairs $(t,z)$. Then, the formula of its class is satisfiable.
+\end{proposition}
+\begin{proof}
+\leanok
+\uses{fact:srg69-positions, lem:srg69-moments}
+By the isometries described above, we may assume that $(t,z)$ is the representative of its class. Every vector of $P(t,z)$ is the sum of $z$ and a vector of norm $3$. The kernel of Lean goes through all vectors of norm $3$ and checks that the set $P$ of the formula contains all vectors of $P(t,z)$. So, the vectors $v_x$ form a set $X\subseteq P$. It satisfies the first two conditions by \Cref{def:srg69-configuration} and the third one by \Cref{lem:srg69-moments}. The auxiliary variables are given their intended values.
+\end{proof}
+
+\begin{certificate}[The six classes]
+\label{cert:srg69-classes}
+\lean{KovalSRG69.cnfFormulas}
+\leanok
+\uses{def:srg69-class-formulas}
+Each of the six formulas of \Cref{def:srg69-class-formulas} is unsatisfiable.
+\end{certificate}
+
+\begin{theorem}[Lattices with the discriminant form $q_8$]
+\label{thm:srg69-det8}
+\lean{KovalSRG69.Det8.Assembly.noG8Configuration_of_facts}
+\leanok
+\uses{def:srg69-configuration}
+Suppose that \Cref{cert:srg69-classes} holds. Then, no even positive definite lattice of rank $24$ with the discriminant form $q_8$ contains a configuration.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{prop:srg69-half, prop:srg69-mass, fact:srg69-aut, fact:srg69-distinct, fact:srg69-positions, prop:srg69-class-sound, cert:srg69-classes}
+Suppose that a lattice $N$ of this kind contains a configuration. By \Cref{prop:srg69-half}, some odd unimodular lattice $U$ of rank $25$ contains this configuration with $u = 2z$, and a root $t$ which is orthogonal to it. By \Cref{prop:srg69-mass}, \Cref{fact:srg69-aut} and \Cref{fact:srg69-distinct}, we may assume that $U$ is one of the $665$ lattices of the table, and it is one of the $663$ which have a root. By \Cref{fact:srg69-positions}, we may assume that $(t,z)$ is one of the $1{,}821$ remaining pairs. By \Cref{prop:srg69-class-sound}, the formula of its class is satisfiable, which contradicts \Cref{cert:srg69-classes}.
+\end{proof}
+
+\subsection{The proof of \texorpdfstring{\Cref{thm:srg69-main}}{the main theorem}}
+
+\begin{proof}[Proof of \Cref{thm:srg69-main}]
+\proves{thm:srg69-main}
+\leanok
+\uses{prop:srg69-hosts, lem:srg69-space, thm:srg69-root-host, thm:srg69-rootless, thm:srg69-det8, cert:srg69-octads, cert:srg69-classes}
+Suppose that $\Gamma$ is a strongly regular graph with parameters $(69,20,7,5)$, and let $N$ be the even lattice of \Cref{prop:srg69-hosts}. If $N$ is unimodular, then it has a root by \Cref{thm:srg69-rootless}, which contradicts \Cref{thm:srg69-root-host}. Otherwise, $N$ has the discriminant form $q_8$. By \Cref{lem:srg69-space}, the vertex vectors form a configuration in $N$, which contradicts \Cref{thm:srg69-det8}. The Lean theorem has two hypotheses, one for each certificate of this section: the $186$ formulas of \Cref{cert:srg69-octads} are unsatisfiable, which is checked by \cakepb, and the six formulas of \Cref{cert:srg69-classes} are unsatisfiable, which is checked by \cakelpr.
+\end{proof}
+
+\subsection{What the proof rests on, and the proof of Kova\v{l}}
+\label{ssec:srg69-rests}
+
+The formal proof of \Cref{thm:srg69-main} rests on the kernel of Lean and the library mathlib, and on the checkers \cakepb{} and \cakelpr{} for the two certificates. It uses two further Lean libraries, which are built with it: the library of C.~Lee \cite{lee} for the mass formula, and parts of a formalisation of the sphere packing problem for the uniqueness of the binary Golay code. The checks of the $665$ lattices are in generated files, which take more than $100$ hours of one processor core to check.
+
+The proof follows the paper of Kova\v{l} \cite{koval}, whose plan it shares: the lattice $L$ and the vector $u$, the two cases for the lattice $N$, the passage to odd unimodular lattices of rank $25$, the reduction to $u = 2z$, and the six classes. It differs in the following points.
+\begin{enumerate}
+\item For the even unimodular lattices with roots, Kova\v{l} uses the classification of Niemeier and a computation with $4{,}211$ candidates for the vector $u$. Here, \Cref{thm:srg69-venkov} replaces both.
+\item For the even unimodular lattices without roots, Kova\v{l} uses the order of the automorphism group of the Leech lattice, and a computation of the symmetries of a system of $759$ vectors. Here, \Cref{thm:srg69-shells} suffices.
+\item The non-existence of a design of octads is a theorem of Brouwer and Calderbank \cite{brouwercalderbank}, which Kova\v{l} cites. The proof in \Cref{ssec:srg69-octads} is independent of theirs.
+\item Kova\v{l} proves that the table of Borcherds is complete with the mass of the lattices with the discriminant form $q_8$, and with the orders of the automorphism groups, both computed by computer algebra systems. Here, the mass formula for odd unimodular lattices is a theorem in Lean, and the kernel proves the bounds for the orders.
+\item In the lattices of the table, Kova\v{l} excludes the positions $(t,z)$ with several kinds of certificates, and here, three kinds are enough. The $1{,}821$ positions which remain, and their six classes, are the same as in the paper of Kova\v{l}.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The parameters \texorpdfstring{$(88,27,6,9)$}{(88,27,6,9)}: no automorphism of order five or eleven}
+\label{sec:srg88}
+
+In this section, we prove \Cref{thm:srg88-main}. Throughout, $\Gamma$ is an $\srg(88,27,6,9)$ with vertex set $V$ and adjacency matrix $A$. By \Cref{lem:srg-matrix}, the eigenvalues of $A$ are $27$, $3$ and $-6$, with multiplicities $1$, $55$ and $32$, and on the orthogonal complement of the all-ones vector we have $(A - 3)(A+6) = 0$.
+
+The two primes are treated in different ways. For the prime $11$, an automorphism has no fixed vertex, and the graph is described by $64$ subsets of $\Z/11$. The search for these subsets is carried out by a program whose correctness is proved in Lean and which is evaluated by the kernel of Lean, so this part has no certificate (\Cref{ssec:srg88-eleven}). For the prime $5$, we first show that an automorphism has exactly three fixed vertices (\Cref{ssec:srg88-fixed}). Then, the orbit matrix is one of $138$ matrices (\Cref{ssec:srg88-census}), the moving orbits give $85$ vectors in an even unimodular lattice of rank $24$ on which the automorphism acts without nonzero fixed vectors (\Cref{ssec:srg88-structure}), such a lattice with its automorphism is one of three explicit ones (\Cref{ssec:srg88-niemeier}), and a search in $17$ sublattices of these three lattices finds no system of vectors with the required inner products (\Cref{ssec:srg88-lagr} and \Cref{ssec:srg88-search}).
+
+\subsection{Automorphisms of prime order at least eleven}
+\label{ssec:srg88-large}
+
+\begin{lemma}[Prime orders at least $11$]
+\label{lem:srg88-large-primes}
+\lean{SRG88O5O11.order_cases}
+\leanok
+Let $\sigma\in\Aut\Gamma$ be an automorphism of prime order $p \geq 11$, with $\varphi$ fixed vertices. Then, either $p = 11$ and $\varphi = 0$, or $p = 17$ and $\varphi = 3$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem:grp-fixed-congruence}
+First, a moved vertex $x$ has at most one fixed neighbour: two distinct fixed neighbours $u, v$ of $x$ would have the $p \geq 11$ vertices $\sigma^i(x)$ as common neighbours, whereas two distinct vertices have at most $9$ common neighbours. Second, every fixed vertex $u$ has a moved neighbour. Otherwise, take a moved vertex $x$. It is not adjacent to $u$, so $u$ and $x$ have $9$ common neighbours, all of which are fixed, as they are neighbours of $u$. This contradicts the first statement.
+
+Suppose that $\varphi > 0$. The moved neighbours of a fixed vertex form a nonempty union of cycles of $\sigma$, so $p \leq 27$, and they are at least $p$ in number. By the first statement, the sets of moved neighbours of distinct fixed vertices are disjoint. Hence, $p\varphi \leq 88 - \varphi$. Together with $\varphi\equiv 88 \pmod p$ (q.v.~\Cref{lem:grp-fixed-congruence}), this excludes $p = 11, 13, 19, 23$ and leaves $\varphi = 3$ for $p = 17$. If $\varphi = 0$, then $p \mid 88$, so $p = 11$.
+\end{proof}
+
+In particular, no prime $p \geq 11$ other than $11$ and $17$ divides $|\Aut\Gamma|$, and an automorphism of order $11$ has no fixed vertex.
+
+\subsection{The prime eleven}
+\label{ssec:srg88-eleven}
+
+Let $\sigma \in \Aut\Gamma$ be an automorphism of order $11$. By \Cref{lem:srg88-large-primes}, it has $8$ orbits of length $11$. We choose a base vertex in every orbit. This identifies $V$ with $[8]\times\Z/11$, in such a way that $\sigma(i,a) = (i,a+1)$. We say that $\Gamma$ is in \textit{standard form}. For $i,j\in[8]$, let
+$$
+D_{ij} = \{ d \in \Z/11 : (i,0)\sim(j,d)\}
+$$
+Since $\sigma$ is an automorphism, we have $(i,a)\sim(j,b)$ if and only if $b - a\in D_{ij}$. So, the graph is described by the $64$ sets $D_{ij}$, the \textit{blocks}, which satisfy $D_{ji} = -D_{ij}$ and $0\notin D_{ii}$. The orbit matrix is $Q_{ij} = |D_{ij}|$.
+
+\begin{lemma}[The equation of the block matrix]
+\label{lem:srg88-block}
+\lean{SRG88O5O11.blockHat_sq}
+\leanok
+Let $K$ be a field and let $\chi : \Z/11 \rightarrow K^\times$ be a non-trivial character. Let $B_\chi$ be the $8\times 8$ matrix over $K$ with the entries $(B_\chi)_{ij} = \sum_{d\in D_{ij}}\chi(d)$. Then, $B_\chi^2 = 18 - 3B_\chi$. Equivalently, the matrix $M_\chi = 3 - B_\chi$ satisfies $M_\chi^2 = 9M_\chi$.
+\end{lemma}
+\begin{proof}
+\leanok
+Let $F$ be the linear map which sends $v\in K^8$ to the function $(j,d)\mapsto \chi(d)v_j$ on $V$. Then, $(AFv)(i,a) = \sum_j\sum_{e \in D_{ij}} \chi(a+e)v_j = (FB_\chi v)(i,a)$, so $AF = FB_\chi$. Moreover, $JF = 0$, because $\chi$ is non-trivial, and $F$ is injective. By \Cref{lem:srg-matrix}, we have $FB_\chi^2 = A^2F = (18 - 3A + 9J)F = F(18 - 3B_\chi)$.
+\end{proof}
+
+The search for the blocks uses two consequences of \Cref{lem:srg88-block}: one over a finite field, which bounds the rank of $M_\chi$, and one over the complex numbers, where $M_\chi$ is positive semidefinite.
+
+\begin{lemma}[Rank three]
+\label{lem:srg88-rank3}
+\lean{SRG88O5O11.rank_Emat, SRG88O5O11.minor_eq_zero}
+\leanok
+\uses{lem:srg88-block}
+Let $K = \F_{67}$, in which $64$ has multiplicative order $11$, and let $\chi_k(d) = 64^{kd}$ for $k\in\Z/11$. Then:
+\begin{enumerate}
+\item Every nonzero $d\in\Z/11$ lies in exactly three of the eight sets $D_{ii}$.
+\item For every $k\neq 0$, the matrix $M_{\chi_k}$ has rank $3$ over $\F_{67}$. In particular, all of its $4\times 4$ minors vanish.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem:idempotent}
+In $\F_{67}$, we have $9\cdot 15 = 1$, so $E_k = 15M_{\chi_k}$ is idempotent, by \Cref{lem:srg88-block}. By \Cref{lem:idempotent}, its trace is its rank, which is one of the numbers $0,\ldots,8$. The trace is $15(24 - \sum_{d} c_d\,\chi_k(d))$, where $c_d$ is the number of indices $i$ with $d\in D_{ii}$. We have $c_0 = 0$ and $c_{-d} = c_d\leq 8$. A finite check of the $9^5$ possible values of $(c_1,\ldots,c_5)$ shows that the five traces for $k = 1,\ldots,5$ all lie in $\{0,\ldots,8\}$ only for $(3,3,3,3,3)$, and then every trace is $3$.
+\end{proof}
+
+\begin{lemma}[Positivity]
+\label{lem:srg88-positivity}
+\lean{SRG88O5O11.det_submatrix_Mmat_nonneg, SRG88O5O11.witness_nonneg}
+\leanok
+\uses{lem:srg88-block}
+Let $\zeta\in\C$ be a primitive $11$th root of unity, and let $\chi_k(d) = \zeta^{kd}$.
+\begin{enumerate}
+\item For $k\neq 0$, every principal minor of $M_{\chi_k}$ and of $9 - M_{\chi_k}$ is a non-negative real number.
+\item Let $\beta$ and $\mu$ be elements of the group ring $\Z[\Z/11]$, such that $\chi_k(\mu)$ is a non-negative real number for every $k \neq 0$. Let $\beta^*$ be the image of $\beta$ under the inversion of the group. Then, $11\cdot(\beta\beta^*\mu)_0 \geq \chi_0(\beta\beta^*)\,\chi_0(\mu)$, where $(\cdot)_0$ denotes the coefficient of $0\in \Z/11$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leanok
+The matrix $M_{\chi_k}$ is Hermitian, because $D_{ji} = -D_{ij}$, and it satisfies $M^2 = 9M$, so its eigenvalues are $0$ and $9$. Hence, $M_{\chi_k}$ and $9 - M_{\chi_k}$ are positive semidefinite. For the second part, the sum of the values of an element of the group ring at all characters is $11$ times its coefficient at $0$. So, $11(\beta\beta^*\mu)_0 = \sum_k |\chi_k(\beta)|^2\chi_k(\mu)$, and all terms with $k\neq 0$ are non-negative.
+\end{proof}
+
+A principal minor of $M_\chi$ is the value at $\chi$ of an element $\mu$ of the group ring, which is computed from the blocks. So, the second part of \Cref{lem:srg88-positivity} turns the positivity of the minors into inequalities between integers, one for each choice of $\beta$, which a program can test.
+
+\begin{fact}[The orbit matrices for the prime $11$]
+\label{fact:srg88-census11}
+\lean{SRG88O5O11.census_sound}
+\leanok
+\uses{lem:orbit-matrix, lem:srg88-rank3}
+After a renumbering of the orbits, the orbit matrix of $\sigma$ is one of two explicit $8\times 8$ matrices $Q^{(1)}$ and $Q^{(3)}$.
+\end{fact}
+
+The orbit matrix $Q$ is symmetric with row sums $27$, it satisfies $Q^2 = 18 - 3Q+99J$ by \Cref{lem:orbit-matrix}, and its trace is $30$ by the first part of \Cref{lem:srg88-rank3}. A program enumerates, row by row, all matrices with these properties, up to the numbering. Its soundness is proved in Lean, and it is evaluated by the kernel.
+
+\begin{fact}[No graph in standard form]
+\label{fact:srg88-search11}
+\lean{SRG88O5O11.noStandardGraph_of_kchecks}
+\leanok
+\uses{fact:srg88-census11, lem:srg88-rank3, lem:srg88-positivity}
+There is no strongly regular graph with parameters $(88,27,6,9)$ on the vertex set $[8]\times\Z/11$ which is invariant under the shift $(i,a)\mapsto(i,a+1)$.
+\end{fact}
+
+\Cref{fact:srg88-search11} is established by a search over the blocks, for each of the two orbit matrices. Symmetry is used first: the multiplication of $\Z/11$ by a unit maps a graph in standard form to a graph in standard form, another choice of the base vertices translates the blocks, and orbits with equal rows of $Q$ can be exchanged. So, the block $D_{00}$ may be taken from two representatives, the blocks $D_{0t}$ may be taken least among their translates, and the blocks of interchangeable orbits may be taken in increasing order. This leaves $240$ cases for the first three blocks of each matrix. In each case, the candidates for the remaining blocks are filtered by the inequalities of \Cref{lem:srg88-positivity} for two and three orbits, and by the vanishing of the $4\times 4$ minors over $\F_{67}$ for four orbits (q.v.~\Cref{lem:srg88-rank3}). No candidate survives. The search is a Lean program on natural numbers. The theorem that a graph in standard form would survive every test is proved in Lean, and the runs of the program are evaluated by the kernel of Lean (about four core-hours).
+
+\begin{theorem}[The prime $11$]
+\label{thm:srg88-eleven}
+\lean{SRG88O5O11.eleven_not_dvd_card_aut}
+\leanok
+We have $11\nmid|\Aut\Gamma|$.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{lem:cauchy, lem:srg88-large-primes, fact:srg88-search11}
+By \Cref{lem:cauchy}, it suffices to exclude an automorphism of order $11$. Such an automorphism has no fixed vertex, by \Cref{lem:srg88-large-primes}, so $\Gamma$ is isomorphic to a graph in standard form, which contradicts \Cref{fact:srg88-search11}.
+\end{proof}
+
+\subsection{The prime five: three fixed vertices}
+\label{ssec:srg88-fixed}
+
+For the rest of this section, $\sigma\in\Aut\Gamma$ is an automorphism of order $5$, with $\varphi$ fixed vertices. By \Cref{lem:grp-fixed-congruence}, we have $\varphi\equiv 3\pmod 5$. For a set $S$ of vertices and a vertex $v$, we write $d_S(v) = |N(v)\cap S|$.
+
+\begin{lemma}[Edges inside a set of vertices]
+\label{lem:srg88-edge-bound}
+\lean{SRG88O5O11.sum_nbrIn_le}
+\leanok
+Let $S$ be a set of $f$ vertices of $\Gamma$. Then, $11\sum_{v\in S} d_S(v) \leq 33f + 3f^2$. Moreover, for every vertex $v$, we have $\sum_{u\sim v} d_S(u) = 9f + 18[v\in S] - 3d_S(v)$.
+\end{lemma}
+\begin{proof}
+\leanok
+Let $y = 88\chi_S - f\mathbf{1}$, where $\chi_S$ is the indicator vector of $S$ and $\mathbf{1}$ is the all-ones vector. Then, $y$ is orthogonal to $\mathbf{1}$, and on such vectors $(3 - A)^2 = 9(3-A)$. So, $0\leq |(3-A)y|^2 = 9\,\langle y, (3-A)y\rangle$. Expanding $\langle y,y\rangle = 88f(88-f)$ and $\langle y, Ay\rangle = 88^2\sum_{v\in S}d_S(v) - 27\cdot 88 f^2$ gives the inequality. The second statement is the row of $v$ of the identity $A^2\chi_S = (18 - 3A + 9J)\chi_S$.
+\end{proof}
+
+\begin{theorem}[Exactly three fixed vertices]
+\label{thm:srg88-three-fixed}
+\lean{SRG88O5O11.phi_eq_three_of_orderOf_eq_five}
+\leanok
+An automorphism of order $5$ of $\Gamma$ fixes exactly three vertices, and these are pairwise adjacent.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{lem:srg88-edge-bound, lem:grp-fixed-congruence}
+Let $F$ be the set of fixed vertices, so $|F| = \varphi$.
+
+\emph{Step 1: $\varphi\leq 33$.} A moved vertex $z$ has at most $9$ fixed neighbours, since they are common neighbours of $z$ and $\sigma(z)$. Counting the edges between $F$ and its complement, we obtain $\sum_{u\in F}(27 - d_F(u)) \leq 9(88-\varphi)$. With \Cref{lem:srg88-edge-bound}, this gives $(\varphi - 33)(\varphi-88)\geq 0$. So, $\varphi\in\{3,8,13,18,23,28,33\}$.
+
+\emph{Step 2: $\varphi = 3$ or $\varphi\geq 15$.} By \Cref{lem:grp-fixed-congruence}, applied to the neighbourhood of a fixed vertex and to the common neighbourhood of two fixed vertices, a fixed vertex has $d_F(u)\equiv 27\equiv 2 \pmod 5$ fixed neighbours, and two non-adjacent fixed vertices have at least $4$ common fixed neighbours. If some fixed vertex $u$ has exactly two fixed neighbours, then every other fixed vertex is adjacent to $u$, so $\varphi = 3$, and the three fixed vertices are pairwise adjacent. Otherwise, $d_F(u)\geq 7$ for all $u \in F$, and \Cref{lem:srg88-edge-bound} gives $77\varphi\leq 33\varphi+3\varphi^2$, so $\varphi\geq 15$.
+
+\emph{Step 3: an inequality for a moved vertex.} Let $z$ be a moved vertex with orbit $O$, let $\varphi_z = d_F(z)$, and let $e = \sum_{w\in O}d_O(w)$. Let $T$ be the set of the $83 - \varphi$ moved vertices outside $O$, and let $c(x) = d_O(x)$. Counting the edges which leave $O$, we obtain $\sum_{x\in T}c(x) = 135 - 5\varphi_z - e$. Counting the pairs of vertices of $O$ with a common neighbour, we obtain $\sum_{x\in V}c(x)^2 = 135 + 6e + 9(20-e)$, in which the fixed vertices contribute $25\varphi_z$ and the vertices of $O$ contribute at least $e$. So, $\sum_{x \in T} c(x)^2\leq 315 - 25\varphi_z - 4e$, and the Cauchy--Schwarz inequality gives
+$$
+(135 - 5\varphi_z - e)^2\leq(83-\varphi)(315 - 25\varphi_z-4e)
+$$
+
+\emph{Step 4: the remaining values.} For $\varphi\geq 28$, no pair $(\varphi_z, e)$ with $\varphi_z\leq 9$ and $e\leq 25$ satisfies the inequality of Step 3. For $\varphi = 23$, the inequality forces $\varphi_z\leq 3$ for every moved vertex, so $\sum_{u\in F}d_F(u)\geq 27\cdot 23 - 3\cdot 65 = 426$, whereas \Cref{lem:srg88-edge-bound} allows at most $213$. For $\varphi = 18$, it forces $\varphi_z\leq 5$, so $\sum_{u\in F}d_F(u)\geq 136$, whereas \Cref{lem:srg88-edge-bound} allows at most $142$. This sum is even and congruent to $18\cdot 2\equiv 1\pmod 5$, so it equals $136$, and every moved vertex has exactly $5$ fixed neighbours. Then, for a moved vertex $v$, the second part of \Cref{lem:srg88-edge-bound} gives $\sum_{u\sim v}d_F(u) = 9\cdot 18 - 15 = 147$. On the other hand, the $22$ moved neighbours of $v$ contribute $5$ each, and the $5$ fixed neighbours contribute a number congruent to $2$ modulo $5$ each, so the sum is divisible by $5$, which is a contradiction.
+\end{proof}
+
+\begin{lemma}[No clique of size five]
+\label{lem:srg88-k5}
+\lean{SRG88O5O11.not_isNClique_five}
+\leanok
+The graph $\Gamma$ has no clique of size $5$.
+\end{lemma}
+\begin{proof}
+\leanok
+Let $C$ be a clique of size $5$ and let $a_x = d_C(x)$. Counting edges and paths of length two which start in $C$, we obtain $\sum_x a_x = 5\cdot 27$ and $\sum_x a_x^2 = 5\cdot(27+4\cdot 6)$. The vertices of $C$ have $a_x = 4$, so over the $83$ vertices outside $C$, the two sums are $115$ and $175$. Then, $\sum_{x\notin C}(a_x-1)(a_x-2) = 175 - 3\cdot 115 + 2\cdot 83 < 0$, although every term is non-negative.
+\end{proof}
+
+\begin{lemma}[The moving orbits]
+\label{lem:srg88-orbit-types}
+\lean{SRG88O5O11.card_adj_apply_eq_fifteen}
+\leanok
+\uses{thm:srg88-three-fixed, lem:srg88-k5}
+Exactly $15$ vertices $x$ are adjacent to $\sigma(x)$, and exactly $15$ vertices are adjacent to $\sigma^2(x)$. Consequently, among the $17$ moving orbits, three are $5$-cycles with $x\sim\sigma(x)$, three are $5$-cycles with $x\sim\sigma^2(x)$, and eleven are cocliques. In particular, the diagonal entry of the orbit matrix at a moving orbit is $2$ for six orbits and $0$ for eleven orbits.
+\end{lemma}
+\begin{proof}
+\leanok
+Let $E$ be the orthogonal projection onto the eigenspace of $A$ for the eigenvalue $3$, which has dimension $55$. It is a polynomial in $A$ and $J$, and for an automorphism $\tau$ with three fixed vertices, of which $a$ are adjacent to their image, a direct calculation gives $\tr(P_\tau E) = (a - 15)/9$, where $P_\tau$ is the permutation matrix of $\tau$. Let $c$ be a primitive fifth root of unity. The matrix $\frac15\sum_{j}c^jP_\sigma^jE$ is idempotent, so its trace is a natural number $r$, by \Cref{lem:idempotent}. With $a_1$ and $a_2$ the numbers of vertices which are adjacent to their image under $\sigma$ and under $\sigma^2$, this reads $5r = 55 + \frac{a_1-15}{9}(c+c^4) + \frac{a_2-15}{9}(c^2+c^3)$. As $c + c^4$ is irrational, we obtain $a_1 = a_2 = 510 - 45r$. No vertex is adjacent to both $\sigma(x)$ and $\sigma^2(x)$, as its orbit would be a clique of size $5$, against \Cref{lem:srg88-k5}. So, $a_1 + a_2\leq 85$, which leaves $a_1 = a_2 = 15$.
+\end{proof}
+
+\subsection{The census of orbit matrices}
+\label{ssec:srg88-census}
+
+By \Cref{thm:srg88-three-fixed}, the orbits of $\sigma$ are three fixed vertices $f_1, f_2, f_3$ and seventeen moving orbits $O_1,\ldots,O_{17}$ of length $5$. In this section, we determine the possible orbit matrices. The idea is to attach to $\sigma$ a lattice of rank $9$, which depends only on the orbit matrix, and to show that it lies in one of two explicit lattices.
+
+Let $T = 3I - A + J$. By \Cref{lem:srg-matrix}, the matrix $T$ acts as $64$ on the all-ones vector, as $0$ on the eigenspace of $A$ for $3$, and as $9$ on the eigenspace for $-6$. So, $T$ is positive semidefinite, and $S = (11T - 5J)/33$ is a symmetric matrix with rational entries and $S^2 = T$. The \textit{vertex vectors} are the columns $s_x = Se_x \in \Q^{88}$ of $S$. Their inner products are the entries of $T$: we have $\langle s_x,s_x\rangle = 4$, and $\langle s_x,s_y\rangle$ is $0$ if $x\sim y$ and $1$ otherwise.
+
+\begin{definition}[The census lattice]
+\label{def:srg88-census-lattice}
+\lean{SRG88O5O11.Census.lattice}
+\leanok
+\uses{thm:srg88-three-fixed}
+The \textit{census lattice} $\Phi$ of $\sigma$ is the subgroup of $\Q^{88}$ which is generated by the vectors $a_i = s_{f_i}$ of the fixed vertices and by the sums $u_t = \sum_{x\in O_t}s_x$ over the moving orbits. Let $w = \frac18\mathbf{1}$.
+\end{definition}
+
+The inner products of the generators are read off from the orbit matrix $Q$ and conversely: we have $\langle a_i,a_j\rangle = 4\delta_{ij}$, $\langle a_i,u_t\rangle = 5 - Q_{f_i,O_t}$ and $\langle u_s,u_t\rangle = 15\delta_{st} - 5Q_{st}+25$. Moreover, $\langle w,a_i\rangle = 1$, $\langle w,u_t\rangle = 5$ and $\sum_i a_i+\sum_t u_t = 64w$.
+
+\begin{lemma}[Properties of the census lattice]
+\label{lem:srg88-census-dual}
+\lean{SRG88O5O11.Census.lattice_dual, SRG88O5O11.Census.finrank_space}
+\leanok
+\uses{def:srg88-census-lattice, lem:srg88-orbit-types}
+The census lattice $\Phi$ is an even lattice of rank $9$ in the space which it spans, and $360\,\Phi^\#\subseteq\Phi$.
+\end{lemma}
+\begin{proof}
+\leanok
+The space spanned by $\Phi$ is the space of the vectors $Sc$ for the functions $c$ on $V$ which are constant on the orbits of $\sigma$. Its dimension is the multiplicity of the eigenvalue $1$ of $\sigma$ on the image of $T$, which is $9$ by the trace calculation of \Cref{lem:srg88-orbit-types}. The norms of the generators are even, and their inner products are integers. For the last statement, let $x = Sc$ be in the dual, and put $t = Tc$. Then, $5t$ is an integral function, and the identity $T^2 = 9T+40J$ expresses $360x$ as an integral combination of the generators.
+\end{proof}
+
+\begin{lemma}[The determinant is six]
+\label{lem:srg88-no-five}
+\lean{SRG88O5O11.Census.no_five_torsion}
+\leanok
+\uses{lem:srg88-census-dual, lem:max-even, thm:milgram, thm:rank16}
+Let $M$ be a maximal even lattice which contains $\Phi$ (q.v.~\Cref{lem:max-even}). Then, the discriminant group of $M$ is cyclic of order $6$, with the discriminant form $q(x) = x^2/12$.
+\end{lemma}
+\begin{proof}
+\leanok
+By \Cref{lem:srg88-census-dual}, the discriminant group $D$ of $M$ is killed by $360$. Its $2$-part and its $3$-part are determined as follows. The vectors $4w$ and $2w$ lie in $M$ and in $M^\#$, respectively, which pins down the elements of order $2$. By \Cref{lem:max-even}, the form $q$ vanishes only at zero, and by \Cref{thm:milgram}, its Gauss sum is $e^{2\pi i/8}\sqrt{|D|}$, as the rank is $9$. If $D$ has no element of order $5$, then these conditions leave only the cyclic group of order $6$ with $q(x) = x^2/12$. If $D$ had an element of order $5$, then $M$ could be glued to the lattice $A_4\oplus A_2\oplus\langle 10\rangle$ into an even unimodular lattice of rank $16$ (q.v.~\Cref{lem:glue}), which is known by \Cref{thm:rank16}. In it, the vectors $4w$, $a_i$ and $u_t$ would form a configuration which is excluded by a Gauss sum modulo $5$.
+\end{proof}
+
+\begin{lemma}[The two overlattices]
+\label{lem:srg88-census-unimodular}
+\lean{SRG88O5O11.Census.exists_unimodular}
+\leanok
+\uses{lem:srg88-no-five, lem:glue, thm:rank16}
+Let $M$ be a maximal even lattice which contains $\Phi$. Then, $M \oplus (E_6\oplus A_1)$ is contained in an even unimodular lattice of rank $16$. Consequently, $M$ is isometric to $E_8\oplus\langle 6\rangle$ or to $A_2\oplus E_7$, where $\langle 6\rangle$ is the lattice of rank one which is generated by a vector of norm $6$.
+\end{lemma}
+\begin{proof}
+\leanok
+The discriminant form of $E_6\oplus A_1$ is the negative of the form of \Cref{lem:srg88-no-five}, so \Cref{lem:glue} applies. By \Cref{thm:rank16}, the glued lattice is $E_8\oplus E_8$ or $D_{16}^+$, and $M$ is the orthogonal complement of a copy of $E_6\oplus A_1$ in it. The lattice $D_{16}^+$ contains no copy of $E_6$. In $E_8\oplus E_8$, the copies of $E_6$ and $A_1$ lie either in one summand, with the complement $E_8\oplus\langle 6\rangle$, or in different summands, with the complement $A_2\oplus E_7$.
+\end{proof}
+
+So, the vectors $4w$, $a_1,a_2,a_3$, $u_1,\ldots,u_{17}$ form a \textit{configuration} in one of two explicit lattices: vectors with prescribed norms, with $\langle w, a_i\rangle = 1$, $\langle w,u_t\rangle = 5$ and $\sum_ia_i+\sum_tu_t = 64w$, whose inner products are of the form given after \Cref{def:srg88-census-lattice}. In each of the two lattices, the vector $w$ is unique up to automorphisms, and the candidates for the vectors $a_i$ and $u_t$ form finite lists. The search for the configurations is expressed by pseudo-Boolean formulas, with one variable for each candidate, and it is divided into $12$ pieces for the first lattice and $180$ pieces for the second one. The solutions which a solver finds are listed in Lean, and each formula is extended by constraints which exclude the listed solutions of its piece.
+
+\begin{certificate}[The census in $E_8\oplus\langle 6\rangle$]
+\label{cert:srg88-census-e8}
+\lean{SRG88O5O11.Census.CertE8}
+\leanok
+\uses{lem:srg88-census-unimodular}
+Each of the $12$ formulas of the census in $E_8\oplus\langle 6\rangle$, with its listed solutions excluded, is unsatisfiable.
+\end{certificate}
+
+\begin{certificate}[The census in $A_2\oplus E_7$]
+\label{cert:srg88-census-a2e7}
+\lean{SRG88O5O11.Census.CertA2E7}
+\leanok
+\uses{lem:srg88-census-unimodular}
+Each of the $180$ formulas of the census in $A_2\oplus E_7$, with its listed solutions excluded, is unsatisfiable.
+\end{certificate}
+
+\begin{theorem}[The census of orbit matrices]
+\label{thm:srg88-census}
+\lean{SRG88O5O11.Census.orbit_matrix_census_complete}
+\leanok
+\uses{thm:srg88-three-fixed}
+Suppose that \Cref{cert:srg88-census-e8} and \Cref{cert:srg88-census-a2e7} hold. Then, after a renumbering of the fixed vertices and of the moving orbits, the orbit matrix of $\sigma$ is one of $138$ explicit matrices.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{lem:srg88-census-unimodular, cert:srg88-census-e8, cert:srg88-census-a2e7}
+By \Cref{lem:srg88-census-unimodular}, the generators of the census lattice form a configuration in one of the two lattices. By the certificates, the configuration is one of the listed solutions. For each listed solution, the kernel of Lean checks that the matrix of its inner products is one of the $138$ matrices, up to the numbering.
+\end{proof}
+
+\subsection{The lattice of the moving orbits}
+\label{ssec:srg88-structure}
+
+The census lattice only sees the sums over the orbits. We now use the part of the vertex vectors which the sums forget. For a moved vertex $x$, let
+$$
+w_x = s_x - \tfrac15\textstyle\sum_{j=0}^4 s_{\sigma^j(x)}
+$$
+Let $E\subseteq\Q^{88}$ be the span of the vectors $w_x$, with the form $B_0$ which is the restriction of the standard inner product. The permutation of the coordinates by $\sigma$ commutes with $S$ and maps $w_x$ to $w_{\sigma(x)}$. We write $\zeta$ for its restriction to $E$. Then, $\zeta$ is an isometry of $E$ with $1+\zeta+\zeta^2+\zeta^3+\zeta^4 = 0$, so it has no nonzero fixed vector. For $x \in O_s$ and $y\in O_t$, a direct calculation gives
+\begin{equation}
+\label{eq:srg88-b0}
+5B_0(w_x,w_y) = 15\delta_{xy} - 5A_{xy} - 3\delta_{st}+Q_{st}
+\end{equation}
+
+\begin{lemma}[The frame identity]
+\label{lem:srg88-frame}
+\lean{SRG88O5O11.Struct.frame, SRG88O5O11.Struct.finrank_Esp}
+\leanok
+\uses{lem:srg88-orbit-types}
+The space $E$ has dimension $24$, and $\sum_{y}B_0(u,w_y)\,w_y = 9u$ for all $u\in E$, where $y$ runs over the moved vertices.
+\end{lemma}
+\begin{proof}
+\leanok
+The space $E$ is the part of the eigenspace of $A$ for $-6$ on which $\sigma$ has no fixed vector. Its dimension is $32 - 8 = 24$, by the trace calculation of \Cref{lem:srg88-orbit-types}. A vector $u\in E$ is orthogonal to the sum of the $s_y$ over any orbit, so $\sum_yB_0(u,w_y)w_y = \sum_y\langle u,s_y\rangle s_y = S^2u = Tu = 9u$.
+\end{proof}
+
+\begin{definition}[The trace form and the lattice $L_0$]
+\label{def:srg88-L0}
+\lean{SRG88O5O11.Struct.bE, SRG88O5O11.Struct.L0}
+\leanok
+\uses{lem:srg88-frame}
+The \textit{trace form} on $E$ is $b(x,y) = 3B_0(x,y) + B_0(x,\zeta y) + B_0(x,\zeta^{-1}y)$. Let $L_0\subseteq E$ be the subgroup which is generated by the $85$ vectors $w_x$.
+\end{definition}
+
+The form $b$ is positive definite and $\zeta$ is an isometry for $b$. The reason for the choice of $b$ is that the space $E$ is a vector space of dimension $6$ over the field $\Q(\zeta_5)$, on which $B_0$ comes from a Hermitian form $h$, and $b$ is the trace of $h/(2-\zeta_5-\zeta_5^{-1})$. This remark is not used below. By \eqref{eq:srg88-b0}, the inner products $b(w_x,\zeta^dw_y)$ are integers which depend only on the adjacencies between the two orbits. For a base vertex $x$ of a moving orbit $O_t$, the triple $(b(w_x,w_x), b(w_x,\zeta w_x), b(w_x,\zeta^2w_x))$ is
+\begin{equation}
+\label{eq:srg88-self}
+(6,0,-3)\ \text{for a coclique},\qquad (6,-1,-2)\ \text{if } x\sim\sigma(x),\qquad (8,1,-5)\ \text{if } x\sim\sigma^2(x)
+\end{equation}
+For base vertices $x\in O_s$ and $y\in O_t$ of two different orbits, let $D = \{d\in\Z/5 : x\sim\sigma^d(y)\}$, so $|D| = Q_{st}$. Then, for all $d\in\Z/5$,
+\begin{equation}
+\label{eq:srg88-pair}
+b(w_x,\zeta^dw_y) = -2[d\in D] + |\{e\in D : e-d = \pm 2\}|
+\end{equation}
+In particular, $L_0$ is an even lattice for the form $b$, which is stable under $\zeta$.
+
+\begin{theorem}[The structure theorem]
+\label{thm:srg88-structure}
+\lean{SRG88O5O11.Struct.exists_unimodular}
+\leanok
+\uses{def:srg88-L0}
+There is an even unimodular lattice $N$ of rank $24$ in $(E,b)$ with $L_0\subseteq N$ and $\zeta(N) = N$.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{lem:srg88-frame, lem:srg88-no-five, lem:max-even, thm:milgram}
+We outline the proof. By \Cref{lem:srg88-frame}, the dual of $L_0$ for the form $b$ satisfies $45L_0^\#\subseteq L_0$. The prime $5$ is removed first. Let $\Psi$ be the lattice of all vertex vectors and let $M$ be a maximal even lattice which contains the census lattice. Then, $Z = (\Psi+M)\cap E$ is a lattice on which $B_0$ is integral, and its discriminant group is a $\{2,3\}$-group. This uses that the discriminant group of $M$ has no element of order $5$ (q.v.~\Cref{lem:srg88-no-five}). The lattice $L_1 = (1-\zeta)^{-1}Z$ contains $L_0$, it is even for $b$ and stable under $\zeta$, and $9L_1^\#\subseteq L_1$.
+
+Let $N\supseteq L_1$ be maximal among the even lattices which are stable under $\zeta$. Its discriminant group $D$ has no nonzero subgroup which is stable under $\zeta$ and on which the discriminant form vanishes. It follows that $3D = 0$, and, by the theorem of Chevalley and Warning applied to the three quadratic forms $x\mapsto b(x,\zeta^jx)$ for $j = 0,1,2$, that $|D|\leq 3^6$. The isometry $\zeta$ acts on $D\setminus\{0\}$ without fixed points, so the Gauss sum of the discriminant form is $a+b\omega+c\omega^2$ with integers $a\equiv 1$ and $b\equiv c\equiv 0 \pmod 5$, where $\omega$ is a primitive third root of unity. By \Cref{thm:milgram}, the Gauss sum equals $\sqrt{|D|}$, as the rank is $24$. These conditions force $|D| = 1$.
+\end{proof}
+
+\subsection{Even unimodular lattices of rank \texorpdfstring{$24$}{24} with an automorphism of order five}
+\label{ssec:srg88-niemeier}
+
+By \Cref{thm:srg88-structure}, the lattice $N$ is an even unimodular lattice of rank $24$, with an isometry $\zeta$ of order $5$ without nonzero fixed vectors. In this section, $(N,\zeta)$ is any such pair, in a space $E$ with a form $B$. We show that there are three possibilities, each of which is given by explicit coordinates. This is the part of the classification of Niemeier which is needed, together with the conjugacy of the relevant automorphisms.
+
+\begin{theorem}[Venkov: the roots form a design]
+\label{thm:srg88-venkov}
+\lean{SRG88O5O11.VenkovRoots.design_roots}
+\leanok
+\uses{def:lattice}
+Let $N$ be an even unimodular lattice of rank $24$ and let $R$ be the set of its roots. Then, $\sum_{r\in R}B(u,r)B(v,r) = \frac{|R|}{12}B(u,v)$ for all $u,v \in E$.
+\end{theorem}
+\begin{proof}
+\leanok
+For a harmonic polynomial $P$ of degree $2$, the theta series of $N$ with the coefficient $P$ is a modular form of weight $14$ for the full modular group, with constant term $0$. There is no such form other than $0$, so $\sum_{r\in R}P(r) = 0$. In Lean, the transformation law is proved by Poisson summation, and the dimension formula for modular forms is taken from a formalisation of the sphere packing problem.
+\end{proof}
+
+\begin{theorem}[The root system]
+\label{thm:srg88-roots-types}
+\lean{SRG88O5O11.ZetaRoots.roots_types}
+\leanok
+\uses{thm:srg88-venkov}
+Suppose that $N$ has a root. Then, the root system of $N$ is of type $A_4^6$ or of type $E_8^3$.
+\end{theorem}
+\begin{proof}
+\leanok
+By \Cref{thm:srg88-venkov}, the roots span $E$, and every irreducible component $R_c$ of the root system, of rank $k_c$, satisfies $|R_c|/k_c = |R|/24$. The isometry $\zeta$ maps every component to itself, as five components which are permuted cyclically would give a nonzero fixed vector, and $\zeta$ acts without fixed points on the roots of each component, so $5 \mid |R_c|$. An enumeration of the types $A_n$, $D_n$, $E_6$, $E_7$, $E_8$ with these properties and with total rank $24$ leaves $A_4^6$, $E_8^3$, and four systems which contain a component $A_9$, $D_6$, $A_{24}$ or $D_{16}$. A root system of type $A_9$, $D_6$, $A_{24}$ or $D_{16}$ has no automorphism of order $5$ without nonzero fixed vectors, which excludes the last four systems.
+\end{proof}
+
+\begin{theorem}[The lattices with roots]
+\label{thm:srg88-roots-model}
+\lean{SRG88O5O11.BlockGlue.roots_model_canon}
+\leanok
+\uses{thm:srg88-roots-types}
+Suppose that $N$ has a root. Then, there are roots $r_1,\ldots,r_6$ of $N$ with $B(r_a,\zeta r_a) = -1$, such that the $24$ vectors $\zeta^jr_a$, for $0\leq j\leq 3$, span six pairwise orthogonal copies of $A_4$, and such that the following holds. For $g\in E$, let $\psi(g)\in\Q^{24}$ be the vector of the numbers $\psi(g)_{a,j} = B(g,\zeta^jr_a)$, and, if $\psi(g)$ is integral, let $\kappa(g)\in\F_5^6$ be given by $\kappa(g)_a = \sum_{j=0}^3(j+1)\psi(g)_{a,j}$. Then,
+$$
+N = \{g\in E : \psi(g)\in\Z^{24} \text{ and } \kappa(g)\in C\}
+$$
+where $C\subseteq\F_5^6$ is one of two explicit subspaces of dimension $3$: the graph of a $3\times 3$ matrix $A_X$, or the graph of the multiplication by $2$.
+\end{theorem}
+\begin{proof}
+\leanok
+A root $r$ with $B(r,\zeta r) = -1$ is called a block. Six pairwise orthogonal blocks are found one after the other: as long as the blocks found so far do not span $E$, some root lies outside their span, by \Cref{thm:srg88-venkov}, and an explicit combination of it with its images under $\zeta$ is a new block, orthogonal to the earlier ones. The sublattice which is generated by the blocks is $A_4^6$, the map $\psi$ identifies its dual with $\Z^{24}$, and $\kappa$ identifies the discriminant group of $A_4^6$ with $\F_5^6$. So, $N$ corresponds to a subspace $C$ of $\F_5^6$ on which the discriminant form vanishes and which is its own orthogonal complement. Such a subspace is, after a permutation of the blocks and changes of their signs, one of two, by a finite check which the kernel of Lean evaluates. The two cases are the root systems $A_4^6$ and $E_8^3$.
+\end{proof}
+
+\begin{theorem}[The lattice without roots]
+\label{thm:srg88-leech}
+\lean{SRG88O5O11.LeechRootless.isometric_leech_of_rootless, SRG88O5O11.LeechStruct.leech_model}
+\leanok
+\uses{thm:srg88-roots-model}
+Suppose that $N$ has no root. Then, $N$ is isometric to the Leech lattice. Moreover, there are an even unimodular lattice $N'$ with $\zeta(N') = N'$, which has roots and whose subspace in \Cref{thm:srg88-roots-model} is the graph of $A_X$, and an explicit vector $\rho$, given by its coordinates $\psi(\rho)$, such that
+$$
+N = \{g \in E: g - k\rho\in N' \text{ and } B(\rho,g-k\rho)\in\Z \text{ for some } k\in\Z\}
+$$
+\end{theorem}
+\begin{proof}
+\leanok
+The uniqueness of the even unimodular lattice of rank $24$ without roots is taken from a formalisation of the sphere packing problem in dimension $24$: the $196{,}560$ vectors of norm $4$ of $N$ form a kissing configuration, which is unique by a theorem of Bannai and Sloane, and it determines the lattice. For the second statement, a counting argument in the Leech lattice gives a vector $x\in N$ of norm $4$ with $B(x,\zeta x) = -1$. The vector $v = (1-\zeta)^{-1}x$ has norm $2$, and $5v\in N$. The lattice $N' = \{y\in N : B(v,y)\in\Z\}+\Z v$ is even unimodular, it is stable under $\zeta$, and it contains the root $v$. So, $N'$ is described by \Cref{thm:srg88-roots-model}. The case of the root system $E_8^3$ is excluded, and $N$ is recovered from $N'$ as the lattice $\{y\in N' : B(\rho,y)\in\Z\}+\Z\rho$ for a vector $\rho$, which is brought to an explicit form by automorphisms of $N'$, through a finite check which the kernel of Lean evaluates.
+\end{proof}
+
+So, there are three models $N_A$, $N_E$, $N_L$ for the pair $(N,\zeta)$: in each of them, the lattice is an explicit subgroup of $\frac15\Z^{24}$ in the coordinates $\psi$, the form $B$ is an explicit quadratic form, and $\zeta$ is a shift of the coordinates of every block.
+
+\subsection{Lagrangians and the seven classes}
+\label{ssec:srg88-lagr}
+
+We return to the lattice $L_0\subseteq N$ of \Cref{thm:srg88-structure}. The lattice $N$ is too large to search in: a vector of $N$ of norm $6$ or $8$ is a candidate for many orbits. A smaller lattice between $L_0$ and $N$ is obtained as follows. On $E$, the map $1-\zeta$ is invertible. Let $\beta(x,y) = b((1-\zeta)^{-1}x,y)$ and let $\Lambda = L_0+(1-\zeta)N$.
+
+\begin{lemma}[The lattice $\Lambda$]
+\label{lem:srg88-lagrangian}
+\lean{SRG88O5O11.Struct.Lag_iso, SRG88O5O11.Struct.Lag_max}
+\leanok
+\uses{thm:srg88-structure}
+The form $\beta$ takes integral values on $\Lambda$, and $\Lambda = \{x\in N : \beta(x,y)\in\Z\text{ for all } y\in L_0\}$. Consequently, the image of $\Lambda$ in $N/(1-\zeta)N\cong\F_5^6$ is a \textit{Lagrangian}: a subspace of dimension $3$ which is its own orthogonal complement for the alternating form which is induced by $5\beta$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem:srg88-frame}
+The integrality on $L_0$ follows from \eqref{eq:srg88-b0}, and the integrality on $(1-\zeta)N$ from the integrality of $b$ on $N$. For the converse, the frame identity (q.v.~\Cref{lem:srg88-frame}) gives $9(1-\zeta)L_0^\#\subseteq L_0$, so a vector $x \in N$ with $\beta(x,L_0)\subseteq\Z$ lies in $L_0+(1-\zeta)N$.
+\end{proof}
+
+The symplectic space $\F_5^6$ has $19{,}656$ Lagrangians. In each of the three models, the automorphisms of $(N,\zeta)$ act on them.
+
+\begin{fact}[The orbits of the Lagrangians]
+\label{fact:srg88-lagr-orbits}
+\lean{SRG88O5O11.LagrSem.lagr_sound}
+\leanok
+\uses{lem:srg88-lagrangian, thm:srg88-roots-model, thm:srg88-leech}
+In each of the models $N_A$, $N_E$ and $N_L$, every Lagrangian of $N/(1-\zeta)N$ is mapped, by a product of explicit automorphisms of $(N,\zeta)$, to one of $10$, $3$ and $4$ representatives, respectively. For each of the $17$ representatives, the lattice $\Lambda$ has a basis in which the Gram matrix of $b$ and the matrix of $\zeta$ are those of one of seven explicit pairs $(G_C,Z_C)$ of integral $24\times 24$ matrices, the \textit{classes}.
+\end{fact}
+
+\Cref{fact:srg88-lagr-orbits} is a finite check, which is organised as follows. Every Lagrangian is the graph of a symmetric matrix in one of finitely many charts. A table contains, for every Lagrangian, a word in the generators which moves it to a representative, and the kernel of Lean checks the table. For each representative, the change of basis to its class is given by an integral matrix, and the identities which it has to satisfy are checked by the kernel as well. According to a computation outside Lean, the seven classes are the isometry classes of the unimodular Hermitian lattices of rank $6$ over $\Z[\zeta_5]$. This is not used: the classes enter the proof as seven concrete lattices.
+
+\subsection{The search and the proof of \texorpdfstring{\Cref{thm:srg88-main}}{the main theorem}}
+\label{ssec:srg88-search}
+
+\begin{definition}[Configurations]
+\label{def:srg88-conf}
+\lean{SRG88O5O11.ConfSearch.IsConf}
+\leanok
+Let $C$ be one of the seven classes, with the form $b$ and the isometry $\zeta$ on $\Z^{24}$ which are given by $G_C$ and $Z_C$, and let $Q$ be a symmetric $17\times 17$ matrix of natural numbers. A \textit{configuration} for $(C,Q)$ is a family of vectors $v_1,\ldots,v_{17}\in\Z^{24}$, such that:
+\begin{enumerate}
+\item For every $t$, the triple $(b(v_t,v_t),b(v_t,\zeta v_t),b(v_t,\zeta^2v_t))$ is $(6,0,-3)$ if $Q_{tt} = 0$, and it is $(6,-1,-2)$ or $(8,1,-5)$ if $Q_{tt} = 2$.
+\item For all $s\neq t$, there is a set $D\subseteq\Z/5$ with $|D| = Q_{st}$, such that $b(v_s,\zeta^dv_t) = -2[d\in D]+|\{e\in D : e-d = \pm 2\}|$ for all $d\in\Z/5$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[The graph gives a configuration]
+\label{prop:srg88-graph-conf}
+\lean{SRG88O5O11.ConfLink.isConf_of}
+\leanok
+\uses{def:srg88-conf, thm:srg88-census}
+Suppose that \Cref{cert:srg88-census-e8} and \Cref{cert:srg88-census-a2e7} hold. Then, there are a class $C$ and one of the $138$ matrices of \Cref{thm:srg88-census}, with the moving part $Q$, such that a configuration for $(C,Q)$ exists.
+\end{proposition}
+\begin{proof}
+\leanok
+\uses{thm:srg88-structure, thm:srg88-roots-model, thm:srg88-leech, fact:srg88-lagr-orbits, lem:srg88-lagrangian}
+By \Cref{thm:srg88-census}, we may number the orbits such that the orbit matrix is one of the $138$ matrices. By \Cref{thm:srg88-structure}, \Cref{thm:srg88-roots-model} and \Cref{thm:srg88-leech}, the pair $(N,\zeta)$ is one of the three models. By \Cref{lem:srg88-lagrangian} and \Cref{fact:srg88-lagr-orbits}, we may move $\Lambda$ by an automorphism of the model to one of the $17$ representatives, and then express the vectors of $\Lambda$ in the basis of its class. Let $v_t$ be the coordinates of $w_{x_t}$, for a base vertex $x_t$ of $O_t$. The two conditions of \Cref{def:srg88-conf} are \eqref{eq:srg88-self} and \eqref{eq:srg88-pair}.
+\end{proof}
+
+The search for configurations is again expressed by pseudo-Boolean formulas. For a class $C$ and a matrix $Q$, the candidates for $v_t$ are the vectors of $\Z^{24}$ of norm at most $8$ with one of the triples of the first condition. The lists of candidates are produced by an enumeration of the short vectors of the lattice whose completeness is proved in Lean. A formula has one variable for each pair of an orbit and a candidate, the constraints that every orbit receives exactly one candidate, and, for every candidate $c$ of an orbit $s$ and every other orbit $t$, the clause which says that if $c$ is chosen, then one of the candidates of $t$ which satisfy the second condition with $c$ is chosen. Symmetry is broken in the definition of the formulas: the first vector is taken least in its orbit under the automorphisms of $(C,\zeta)$, the second one is taken least under the stabiliser of the first, and the sets $D$ which relate the first vector to the others are taken least among their translates. So, there is one formula for each class, each matrix, and each admissible choice of the first two vectors.
+
+\begin{certificate}[The search in the seven classes]
+\label{cert:srg88-search}
+\lean{SRG88O5O11.ConfSearch.CertAll}
+\leanok
+\uses{def:srg88-conf}
+Each of the $75{,}331$ formulas of the search, for the seven classes and the $138$ matrices, is unsatisfiable.
+\end{certificate}
+
+\begin{theorem}[No configuration]
+\label{thm:srg88-no-conf}
+\lean{SRG88O5O11.ConfSearch.no_conf_all}
+\leanok
+\uses{def:srg88-conf}
+Suppose that \Cref{cert:srg88-search} holds. Then, for each of the seven classes $C$ and each of the $138$ matrices, with the moving part $Q$, there is no configuration for $(C,Q)$.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{cert:srg88-search}
+A configuration is moved by automorphisms of the class, and its vectors are replaced by their images under powers of $\zeta$, until it satisfies the conditions which break the symmetry. Then, the choice of its vectors satisfies the formula of its first two vectors. A formula one of whose constraints cannot be satisfied for trivial reasons is refuted in Lean and is not part of the certificate.
+\end{proof}
+
+\begin{theorem}[The prime $5$]
+\label{thm:srg88-five}
+\lean{SRG88O5O11.five_not_dvd_card_aut}
+\leanok
+Suppose that \Cref{cert:srg88-census-e8}, \Cref{cert:srg88-census-a2e7} and \Cref{cert:srg88-search} hold. Then, $5\nmid|\Aut\Gamma|$.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{lem:cauchy, prop:srg88-graph-conf, thm:srg88-no-conf}
+By \Cref{lem:cauchy}, it suffices to exclude an automorphism of order $5$. By \Cref{prop:srg88-graph-conf}, such an automorphism gives a configuration, which contradicts \Cref{thm:srg88-no-conf}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:srg88-main}]
+\proves{thm:srg88-main}
+\leanok
+\uses{thm:srg88-eleven, thm:srg88-five, cert:srg88-census-e8, cert:srg88-census-a2e7, cert:srg88-search}
+The statement is \Cref{thm:srg88-eleven} together with \Cref{thm:srg88-five}. In Lean, these are two theorems. The first one has no hypothesis on formulas. The second one has a single one, which says that every formula of one list is unsatisfiable; the list consists of the three certificates. They are checked by \cakepb.
+\end{proof}
+
+The formal proof rests on the kernel of Lean and the library mathlib, on a formalisation of the sphere packing problem, from which the dimension formula for modular forms and the uniqueness of the Leech lattice are taken, and on the checker \cakepb{} for the three certificates. The $75{,}331$ formulas of \Cref{cert:srg88-search} amount to about one terabyte of text, so they are not stored: the Lean program which defines them prints them again whenever they are checked.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{thebibliography}{9}
+
+\bibitem{behbahani2011}
+M.~Behbahani and C.~Lam.
+\newblock Strongly regular graphs with non-trivial automorphisms.
+\newblock {\em Discrete Mathematics}, 311(2--3):132--144, 2011.
+
+\bibitem{borcherds}
+R.~E.~Borcherds.
+\newblock {\em The {L}eech lattice and other lattices}.
+\newblock PhD thesis, University of Cambridge, 1985. arXiv:math/9911195.
+
+\bibitem{brouwercalderbank}
+A.~E.~Brouwer and A.~R.~Calderbank.
+\newblock An {E}rd\H{o}s--{K}o--{R}ado theorem for regular intersecting families of octads.
+\newblock {\em Graphs and Combinatorics}, 2:309--316, 1986.
+
+\bibitem{cakepb}
+S.~Gocht, C.~McCreesh, M.~O.~Myreen, J.~Nordstr\"om, A.~Oertel and Y.~K.~Tan.
+\newblock End-to-end verification for subgraph solving.
+\newblock In {\em Proceedings of the 38th AAAI Conference on Artificial Intelligence (AAAI 2024)}, 2024.
+
+\bibitem{koval}
+A.~Kova\v{l}.
+\newblock There is no strongly regular graph with parameters $(69,20,7,5)$.
+\newblock Preprint, version 1.1, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.23222946}{doi:10.5281/zenodo.23222946}.
+
+\bibitem{koval2026aut}
+A.~Kova\v{l}.
+\newblock Prime-order automorphisms of strongly regular graphs: an isotypic eigenlattice discriminant obstruction.
+\newblock Preprint, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.24653415}{doi:10.5281/zenodo.24653415}.
+
+\bibitem{lee}
+C.~Lee.
+\newblock Formalization of the {S}mith--{M}inkowski--{S}iegel mass formula.
+\newblock Lean library. \url{https://github.com/chlee-0/formalization-of-smith-minkowski-siegel-mass-formula}.
+
+\bibitem{machuca2026}
+A.~Machuca.
+\newblock A kernel-checked {L}ean 4 proof that {C}onway's 99-graph has no automorphism of order 7, with certified {SAT} cross-checks.
+\newblock Preprint, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.23307120}{doi:10.5281/zenodo.23307120}.
+
+\bibitem{cakelpr}
+Y.~K.~Tan, M.~J.~H.~Heule and M.~O.~Myreen.
+\newblock cake\_lpr: Verified propagation redundancy checking in {C}ake{ML}.
+\newblock In {\em Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2021)}, Lecture Notes in Computer Science 12652, Springer, 2021.
+
+\end{thebibliography}
+\end{document}

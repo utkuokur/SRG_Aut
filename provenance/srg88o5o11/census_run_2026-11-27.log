@@ -1,0 +1,47 @@
+
+== srg(88,27,6,9): option regenerate
+   work folder 3_srg88o5o11/runs/census_kept
+
+== Programs
+   RS       Common/ext/bin/roundingsat
+   VP       Common/ext/bin/veripb
+   CAKEPB   Common/ext/bin/cake_pb
+
+== Census hypotheses (CertE8, CertA2E7): 192 formulas
+   OK    Lean printed 192 formulas
+
+== srg(88,27,6,9): option regenerate
+   work folder 3_srg88o5o11/runs/census_kept
+
+== Programs
+   RS       Common/ext/bin/roundingsat
+   VP       Common/ext/bin/veripb
+   CAKEPB   Common/ext/bin/cake_pb
+
+== Census hypotheses (CertE8, CertA2E7): 192 formulas
+   OK    Lean printed 192 formulas
+
+== srg(88,27,6,9): option regenerate
+   work folder 3_srg88o5o11/runs/census_kept
+
+== Programs
+   RS       Common/ext/bin/roundingsat
+   VP       Common/ext/bin/veripb
+   CAKEPB   Common/ext/bin/cake_pb
+
+== Census hypotheses (CertE8, CertA2E7): 192 formulas
+   OK    Lean printed 192 formulas
+
+== srg(88,27,6,9): option regenerate
+   work folder 3_srg88o5o11/runs/census_kept
+
+== Programs
+   RS       Common/ext/bin/roundingsat
+   VP       Common/ext/bin/veripb
+   CAKEPB   Common/ext/bin/cake_pb
+
+== Census hypotheses (CertE8, CertA2E7): 192 formulas
+   OK    Lean printed 192 formulas
+   OK    CakePB verified 192 of 192 census formulas
+
+ALL CHECKS PASSED: srg(88,27,6,9), option regenerate, part census

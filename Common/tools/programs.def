@@ -1,0 +1,67 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+# The programs outside Lean that the referee scripts use, built from their published sources at fixed
+# versions.  Only the two checkers carry weight: cake_lpr and CakePB are verified in HOL4 down to machine
+# code.  The solvers (CaDiCaL, RoundingSat) and the proof elaborator (VeriPB) only write the proofs that
+# the checkers check.
+#   apptainer build --fakeroot programs.sif programs.def        (Common/tools/setup_programs.sh does this)
+
+%post
+    set -e
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get install -y --no-install-recommends gcc g++ libc6-dev make cmake git ca-certificates curl \
+        libboost-dev libboost-iostreams-dev zlib1g-dev libbz2-dev
+    mkdir -p /opt/src /opt/bin
+    cd /opt/src
+
+    # cake_lpr: verified checker for LRAT proofs of CNF formulas.  The assembly file is compared with the
+    # SHA-256 that its authors publish next to it.
+    git clone https://github.com/tanyongkiam/cake_lpr
+    cd cake_lpr && git checkout 033aad53d1733bd4b8ca41cf6f1b5fb5d84f8de2
+    grep 'cake_lpr.S$' cake_lpr.sha256 | sha256sum -c -
+    make cake_lpr && install -m755 cake_lpr /opt/bin/cake_lpr
+    cd /opt/src
+
+    # CakePB: verified checker for proofs of pseudo-Boolean formulas
+    git clone https://gitlab.com/MIAOresearch/software/cakepb.git
+    cd cakepb && git checkout 438b8f835f369014578223e0dd6c674e86733682
+    make cake_pb && install -m755 cake_pb /opt/bin/cake_pb
+    cd /opt/src
+
+    # CaDiCaL 3.0.1: SAT solver that writes LRAT proofs
+    git clone https://github.com/arminbiere/cadical
+    cd cadical && git checkout c60730422e758ef1cebe7aeddf2dda31c996bf04
+    ./configure && make -j4 && install -m755 build/cadical /opt/bin/cadical
+    cd /opt/src
+
+    # RoundingSat: pseudo-Boolean solver that writes proofs
+    git clone https://gitlab.com/MIAOresearch/software/roundingsat.git
+    cd roundingsat && git checkout d4edbf7908a9bb951fd181940919e0f3ac7ab1ee
+    mkdir -p build && cd build && cmake -DCMAKE_BUILD_TYPE=Release -Dsoplex=OFF .. && make -j4
+    install -m755 roundingsat /opt/bin/roundingsat
+    cd /opt/src
+
+    # VeriPB 3.0.2: rewrites ("elaborates") a solver proof into the form CakePB reads
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.92.0
+    . "$HOME/.cargo/env"
+    git clone https://gitlab.com/MIAOresearch/software/VeriPB.git
+    cd VeriPB && git checkout 202b3fdcd1e6a9a53c21cd5f63292a68d1a29b3f
+    CARGO_BUILD_JOBS=4 cargo install --locked --path . --root /opt/veripb
+    install -m755 /opt/veripb/bin/veripb /opt/bin/veripb
+    cd /
+
+    # keep the image small: the sources and the build tools are not needed to run the programs
+    rm -rf /opt/src /opt/veripb "$HOME/.cargo" "$HOME/.rustup"
+    apt-get purge -y cmake git curl && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
+
+%environment
+    export PATH=/opt/bin:$PATH
+
+%labels
+    Purpose "checkers and solvers for the referee scripts of the SRG_Aut repository"
+
+%help
+    cake_lpr, cake_pb (verified checkers); cadical, roundingsat (solvers); veripb (proof elaborator).
+    Run one of them:  apptainer exec programs.sif cake_pb FORMULA.opb PROOF.pbp

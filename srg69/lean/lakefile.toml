@@ -1,0 +1,45 @@
+name = "KovalSRG69_lean"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["KovalSRG69"]
+# Our files are ordinary Lean files, not files of Lean's module system; Mathlib uses the module system.  Without
+# this line Lake prints one warning per import of a Mathlib file ("consider adding `module`"); proofs are unaffected.
+allowNonModules = true
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "Common_lean"
+path = "../../Common/lean"
+
+# The Smith–Minkowski–Siegel mass formula (C. Lee's library; `mass_typeI`), ported to Lean v4.36.
+[[require]]
+name = "SMSFormulaProject"
+git = "https://github.com/utkuokur/formalization-of-smith-minkowski-siegel-mass-formula"
+rev = "82c3ec3832a9b8e49183eeb332f2ef2ba27b5aca"
+
+# mathlib comes last, so that its versions of the shared dependencies are the ones used
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "KovalSRG69"
+
+# The uniqueness of the Golay code, vendored from math-inc/Sphere-Packing-Lean (Apache 2.0, see SpherePacking/README.md).
+[[lean_lib]]
+name = "SpherePacking"
+
+# The printer of the 186 pseudo-Boolean formulas `pbFormulas` (compiled, no Mathlib): `octadsopb OUTDIR [NAME …]`.
+[[lean_exe]]
+name = "octadsopb"
+root = "OctadsOPB"
+
+# The printer of the six formulas `Det8.PoolCNF.Pools.formulas` (compiled, no Mathlib): `poolscnf OUTDIR [NAME …]`.
+[[lean_exe]]
+name = "poolscnf"
+root = "PoolsDimacs"

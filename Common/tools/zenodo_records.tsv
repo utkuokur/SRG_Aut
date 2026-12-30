@@ -1,0 +1,6 @@
+# The proof archives of SRG_Aut on Zenodo, one per line: record number, project folder, name (the prefix of the
+# record's files), graph and prime, what the record holds.  The referee commands find their records here by name
+# (referee_lib.sh: record_id NAME); zenodo_index.py writes the index record from this list.  Number 0: not on Zenodo yet.
+25776838	srg69	srg69	srg(69,20,7,5), non-existence	the 1,384 generated Lean files of the catalogue, the proofs of the 186 octad formulas and of the 6 pool formulas
+24512025	srg88o5o11	srg88o5_census	srg(88,27,6,9), order 5	the census of orbit matrices: 192 proofs
+24512004	srg88o5o11	srg88o5_search	srg(88,27,6,9), order 5	the search in the seven class lattices: 75,331 proofs

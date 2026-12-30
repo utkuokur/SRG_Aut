@@ -1,0 +1,51 @@
+name = "SRG88O5O11_lean"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["SRG88O5O11"]
+# Our files are ordinary Lean files, not files of Lean's module system; Mathlib uses the module system.  Without
+# this line Lake prints one warning per import of a Mathlib file ("consider adding `module`"); proofs are unaffected.
+allowNonModules = true
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "Common_lean"
+path = "../../Common/lean"
+
+# mathlib comes last, so that its versions of the shared dependencies are the ones used
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SRG88O5O11"
+
+# The building blocks of the search and the census (no Mathlib); the kernel version `SRG88K` and the proofs build on them.
+[[lean_lib]]
+name = "SRG88Check"
+
+# The kernel version of the search: lists only, evaluated by `decide +kernel`.
+[[lean_lib]]
+name = "SRG88K"
+
+# The generator of the kernel computations and the computations themselves (`decide +kernel`).
+[[lean_exe]]
+name = "srg88gen"
+root = "Gen"
+
+[[lean_lib]]
+name = "SRG88Kernel"
+
+# The uniqueness of the rootless even unimodular lattice of rank 24 (Leech lattice): the import closure of
+# the needed theorems of math-inc/Sphere-Packing-Lean, vendored (Apache 2.0, see SpherePacking/README.md).
+[[lean_lib]]
+name = "SpherePacking"
+
+# The emitter of the configuration search: compiled to native code, imports only the Mathlib-free core.
+[[lean_exe]]
+name = "emitconfsearch"
+root = "EmitConfSearch"

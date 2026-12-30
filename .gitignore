@@ -1,0 +1,46 @@
+# The only ignore file of the repository.  Paths that start with "/" are relative to this folder.
+
+# ---- top level: local links and working files
+/preprint
+/zenodo_staging
+# the authors' roadmap, its log and the work list (working notes)
+/ROADMAP.md
+/ROADMAP_log_*.md
+/roadmap_november.md
+# installed third-party programs (RoundingSat, VeriPB, CakePB and the toolchain to build them)
+/Common/ext/
+
+# ---- artifact folders: the proof archives on Zenodo, one folder per record with the record's manifest (proofs,
+# receipts, checksum lists).  The scripts that work on them are in the tools folders.
+/srg69/artifact/
+/srg88o5o11/artifact/
+
+# ---- blueprint: the sources are tracked (blueprint.tex, build.sh, lean_index.py, plastex.cfg, plastex_pkg/, and
+# lean_links.tex, so that blueprint.tex compiles with pdflatex alone); what ./build.sh makes is not
+/blueprint/*.aux
+/blueprint/*.log
+/blueprint/*.out
+/blueprint/*.toc
+/blueprint/*.paux
+/blueprint/*.synctex.gz
+/blueprint/blueprint.pdf
+/blueprint/lean_links.json
+/blueprint/web/
+
+# ---- run outputs (the work folders of tools/referee.sh and of the builds)
+/srg69/runs/
+/srg88o5o11/runs/
+
+# ---- srg69: the generated Lean files of the catalogue (files of the record srg69 on Zenodo; tools/referee.sh fetches
+# them or writes them again)
+/srg69/lean/KovalSRG69/Catalogue/Rows/
+/srg69/lean/KovalSRG69/Catalogue/Facts/
+
+# ---- everywhere (kept last, so that the exceptions above do not bring them back)
+# Lean build outputs
+.lake
+# Python environments and caches
+.venv/
+__pycache__/
+# editor state
+.claude/

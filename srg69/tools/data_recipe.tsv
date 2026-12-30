@@ -1,0 +1,68 @@
+# How the certificates of the 56 harder catalogue rows are computed (option B, tools/regen_data.sh).  The other 609 rows
+# get the stabilizer chain of tools/g8/chains.py with the vectors of norm <= 3, which is exact for them.  Every
+# certificate goes to DATA/certs/rowNNN.json and is accepted only if its bound equals the order of Borcherds' table.
+# Fields: row, commands separated by ";".  {PY}: the python of the Sage environment, run with -I; {G8}: tools/g8;
+# {TABLE}: Borcherds' table; {CERTS}: DATA/certs.  The scripts in tools/g8/search find the table and keep the groups
+# below DATA (environment variable).
+# integrality tests, vectors of norm <= 3
+435	{PY} {G8}/chains.py {TABLE} {CERTS} 435
+570	{PY} {G8}/chains.py {TABLE} {CERTS} 570
+608	{PY} {G8}/chains.py {TABLE} {CERTS} 608
+609	{PY} {G8}/chains.py {TABLE} {CERTS} 609
+619	{PY} {G8}/chains.py {TABLE} {CERTS} 619
+620	{PY} {G8}/chains.py {TABLE} {CERTS} 620
+# vectors of norm <= 4
+24	{PY} {G8}/chains.py {TABLE} {CERTS} --c4 24
+82	{PY} {G8}/chains.py {TABLE} {CERTS} --c4 82
+160	{PY} {G8}/chains.py {TABLE} {CERTS} --c4 160
+519	{PY} {G8}/chains.py {TABLE} {CERTS} --c4 519
+522	{PY} {G8}/chains.py {TABLE} {CERTS} --c4 522
+# the driver of the search: strategies plain, refl, colour, colour+refl, profile, each with a time limit
+59	{PY} {G8}/search/drive.py {CERTS} 59
+108	{PY} {G8}/search/drive.py {CERTS} 108
+185	{PY} {G8}/search/drive.py {CERTS} 185
+242	{PY} {G8}/search/drive.py {CERTS} 242
+326	{PY} {G8}/search/drive.py {CERTS} 326
+383	{PY} {G8}/search/drive.py {CERTS} 383
+466	{PY} {G8}/search/drive.py {CERTS} 466
+502	{PY} {G8}/search/drive.py {CERTS} 502
+526	{PY} {G8}/search/drive.py {CERTS} 526
+545	{PY} {G8}/search/drive.py {CERTS} 545
+565	{PY} {G8}/search/drive.py {CERTS} 565
+572	{PY} {G8}/search/drive.py {CERTS} 572
+575	{PY} {G8}/search/drive.py {CERTS} 575
+580	{PY} {G8}/search/drive.py {CERTS} 580
+601	{PY} {G8}/search/drive.py {CERTS} 601
+613	{PY} {G8}/search/drive.py {CERTS} 613
+625	{PY} {G8}/search/drive.py {CERTS} 625
+632	{PY} {G8}/search/drive.py {CERTS} 632
+634	{PY} {G8}/search/drive.py {CERTS} 634
+636	{PY} {G8}/search/drive.py {CERTS} 636
+637	{PY} {G8}/search/drive.py {CERTS} 637
+639	{PY} {G8}/search/drive.py {CERTS} 639
+641	{PY} {G8}/search/drive.py {CERTS} 641
+644	{PY} {G8}/search/drive.py {CERTS} 644
+645	{PY} {G8}/search/drive.py {CERTS} 645
+648	{PY} {G8}/search/drive.py {CERTS} 648
+656	{PY} {G8}/search/drive.py {CERTS} 656
+657	{PY} {G8}/search/drive.py {CERTS} 657
+659	{PY} {G8}/search/drive.py {CERTS} 659
+662	{PY} {G8}/search/drive.py {CERTS} 662
+# depth-first search over base choices, vectors of norm <= 3
+618	{PY} {G8}/search/chain.py {CERTS} --budget 300 --seed 0 --order large --branch 3 618
+624	{PY} {G8}/search/chain.py {CERTS} --budget 60 --seed 0 --order large --branch 3 --refl 624
+650	{PY} {G8}/search/chain.py {CERTS} --budget 300 --seed 0 --order large --branch 3 650
+663	{PY} {G8}/search/chain.py {CERTS} --budget 300 --seed 0 --order large --branch 3 663
+# vectors of norm <= 4: the group on them from the one on the vectors of norm <= 3 (aut4.py), then the search
+0	{PY} {G8}/search/chain.py {CERTS} --c4 --budget 40 --seed 0 --order small --branch 3 --max-cand 100 0
+272	{PY} {G8}/search/aut4.py 272; {PY} {G8}/search/chain.py {CERTS} --c4 --budget 40 --seed 0 --order small --branch 3 --max-cand 200 272
+431	{PY} {G8}/search/aut4.py 431; {PY} {G8}/search/chain.py {CERTS} --c4 --budget 40 --seed 0 --order small --branch 3 --max-cand 200 431
+592	{PY} {G8}/search/aut4.py 592; {PY} {G8}/search/chain.py {CERTS} --c4 --budget 40 --seed 0 --order small --branch 3 --max-cand 200 592
+349	{PY} {G8}/search/aut4.py 349; {PY} {G8}/search/chain.py {CERTS} --c4 --budget 40 --seed 0 --order small --branch 3 --max-cand 200 --colour size 349
+482	{PY} {G8}/search/aut4.py 482; {PY} {G8}/search/chain.py {CERTS} --c4 --budget 40 --seed 0 --order small --branch 3 --max-cand 200 --colour size 482
+554	{PY} {G8}/search/aut4.py 554; {PY} {G8}/search/chain.py {CERTS} --c4 --budget 40 --seed 0 --order large --branch 3 --max-cand 300 --colour size --colour-first 554
+590	{PY} {G8}/search/aut4.py 590; {PY} {G8}/search/chain.py {CERTS} --c4 --budget 40 --seed 0 --order small --branch 3 --max-cand 300 --colour size --colour-first 590
+# end-block certificates, vectors of norm <= 3
+350	{PY} {G8}/search/block.py {CERTS} --budget 30 --branch 2 --multirefl 350
+555	{PY} {G8}/search/block.py {CERTS} --budget 30 --branch 2 --multirefl 555
+605	{PY} {G8}/search/block.py {CERTS} --budget 30 --branch 2 --multirefl 605
