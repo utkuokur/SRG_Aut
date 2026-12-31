@@ -1,0 +1,2911 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dependency graph</title>
+  <meta name="generator" content="plasTeX" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles/theme-white.css" />
+  <link rel="stylesheet" href="styles/dep_graph.css" />
+  
+  <script type="text/x-mathjax-config">
+  
+    MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+  
+  </script>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">  </script>
+
+
+</head>
+
+<body>
+<header>
+  <a class="toc" href="index.html">Home</a>
+  <h1 id="doc_title">Dependencies</h1>
+</header>
+<div class="wrapper">
+<div class="content">
+  <div id="Legend">
+    <span id="legend_title" class="title">Legend
+    <div class="btn">
+       <div class="bar"></div>
+       <div class="bar"></div>
+       <div class="bar"></div>
+    </div></span> 
+    <dl class="legend">
+      
+      <dt>Boxes</dt><dd>definitions</dd>
+      
+      <dt>Ellipses</dt><dd>theorems, lemmas and facts</dd>
+      
+      <dt>Double circles, lavender</dt><dd>the two main theorems</dd>
+      
+      <dt>Octagons</dt><dd>certificates: formulas which Lean prints and whose unsatisfiability is checked outside Lean by a verified checker</dd>
+      
+      <dt>Green ellipses</dt><dd>proved in Lean; the certificates from which a path of arrows leads to them, if any, are hypotheses</dd>
+      
+      <dt>Dashed arrow</dt><dd>used in the statement</dd>
+      
+      <dt>Solid arrow</dt><dd>used in the proof</dd>
+      
+    </dl>
+  </div>
+    <div id="graph"></div>
+<div id="statements">
+
+    
+    <div class="dep-modal-container" id="cert:srg69-classes_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="cert:srg69-classes" style="display: none">
+    <div class="thm_thmheading">
+      <span class="certificate_thmcaption">
+      Certificate
+      </span>
+      <span class="certificate_thmlabel">3.30</span><span class="certificate_thmtitle">The six classes</span></div>
+    <div class="thm_thmcontent"><p>    Each of the six formulas of <a href="sec-srg69.html#def:srg69-class-formulas">Definition 13</a> is unsatisfiable. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#cert:srg69-classes">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Conditional.lean#L70">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="cert:srg69-octads_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="cert:srg69-octads" style="display: none">
+    <div class="thm_thmheading">
+      <span class="certificate_thmcaption">
+      Certificate
+      </span>
+      <span class="certificate_thmlabel">3.16</span><span class="certificate_thmtitle">The octad formulas</span></div>
+    <div class="thm_thmcontent"><p>    Each of the \(186\) pseudo-Boolean formulas above is unsatisfiable: the formula for the \(35\) partitions, the five formulas for the \(70\) tetrads, and the \(180\) formulas for the cases. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#cert:srg69-octads">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Conditional.lean#L61">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="cert:srg88-census-a2e7_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="cert:srg88-census-a2e7" style="display: none">
+    <div class="thm_thmheading">
+      <span class="certificate_thmcaption">
+      Certificate
+      </span>
+      <span class="certificate_thmlabel">4.16</span><span class="certificate_thmtitle">The census in \(A_2\oplus E_7\)</span></div>
+    <div class="thm_thmcontent"><p>    Each of the \(180\) formulas of the census in \(A_2\oplus E_7\), with its listed solutions excluded, is unsatisfiable. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#cert:srg88-census-a2e7">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusA2E7/Census.lean#L38">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="cert:srg88-census-e8_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="cert:srg88-census-e8" style="display: none">
+    <div class="thm_thmheading">
+      <span class="certificate_thmcaption">
+      Certificate
+      </span>
+      <span class="certificate_thmlabel">4.15</span><span class="certificate_thmtitle">The census in \(E_8\oplus \langle 6\rangle \)</span></div>
+    <div class="thm_thmcontent"><p>    Each of the \(12\) formulas of the census in \(E_8\oplus \langle 6\rangle \), with its listed solutions excluded, is unsatisfiable. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#cert:srg88-census-e8">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusE8.lean#L39">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="cert:srg88-search_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="cert:srg88-search" style="display: none">
+    <div class="thm_thmheading">
+      <span class="certificate_thmcaption">
+      Certificate
+      </span>
+      <span class="certificate_thmlabel">4.27</span><span class="certificate_thmtitle">The search in the seven classes</span></div>
+    <div class="thm_thmcontent"><p>    Each of the \(75{,}331\) formulas of the search, for the seven classes and the \(138\) matrices, is unsatisfiable. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#cert:srg88-search">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/ConfSearchAll.lean#L25">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lattice_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lattice" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">8</span><span class="definition_thmtitle">Lattices</span></div>
+    <div class="thm_thmcontent"><p>   Let \(E\) be a vector space over \(\mathbb {Q}\) of finite dimension \(n\), with a positive definite symmetric bilinear form \(B\). A <i class="itshape">lattice</i> in \(E\) is a subgroup \(L \subseteq E\) which is generated by a basis of \(E\). The number \(B(x,x)\) is the <i class="itshape">norm</i> of a vector \(x\). </p>
+<ol class="enumerate">
+  <li><p>The <i class="itshape">dual</i> of \(L\) is the lattice \(L^\#  = \{  x\in E : B(x,y) \in \mathbb {Z}\text{ for all } y \in L\} \). The lattice \(L\) is <i class="itshape">integral</i>, if \(L\subseteq L^\# \), and <i class="itshape">unimodular</i>, if \(L = L^\# \). </p>
+</li>
+  <li><p>The lattice \(L\) is <i class="itshape">even</i>, if \(B(x,x) \in 2\mathbb {Z}\) for all \(x \in L\). An even lattice is integral. </p>
+</li>
+  <li><p>For an integral lattice \(L\), the finite abelian group \(L^\# /L\) is the <i class="itshape">discriminant group</i> of \(L\). If \(L\) is even, then \(q(x + L) = \tfrac 12 B(x,x) \bmod 1\) is a well-defined quadratic form on \(L^\# /L\) with values in \(\mathbb {Q}/\mathbb {Z}\), the <i class="itshape">discriminant form</i>. </p>
+</li>
+  <li><p>A <i class="itshape">root</i> of an even lattice is a vector of norm \(2\). </p>
+</li>
+</ol>
+<p> We say that \(L\) is an <i class="itshape">even unimodular lattice of rank \(n\)</i>, if it is even and unimodular. </p>
+</div>
+
+    <a class="latex_link" href="sec-common.html#def:lattice">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/IntegralLattices/EvenUnimodular.lean#L50">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:srg_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:srg" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1</span><span class="definition_thmtitle">Strongly regular graph</span></div>
+    <div class="thm_thmcontent"><p>   A graph \(\Gamma \) on \(n\) vertices is <i class="itshape">strongly regular with parameters \((n,k,\lambda ,\mu )\)</i>, if it is \(k\)-regular, any two adjacent vertices have exactly \(\lambda \) common neighbours, and any two distinct non-adjacent vertices have exactly \(\mu \) common neighbours. We write \(\mathrm{srg}(n,k,\lambda ,\mu )\) for such a graph. </p>
+</div>
+
+    <a class="latex_link" href="sec-common.html#def:srg">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=SimpleGraph.IsSRGWith#doc">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:srg69-class-formulas_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:srg69-class-formulas" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">13</span><span class="definition_thmtitle">The formulas of the six classes</span></div>
+    <div class="thm_thmcontent"><p>    Let \((t,z)\) be the representative of one of the six classes, and let \(P = P(t,z)\). The <i class="itshape">formula of the class</i> is a CNF formula with one variable for each vector \(p\in P\), which expresses the condition \(p\in X\), and with auxiliary variables. Its clauses express the following conditions: </p>
+<ol class="enumerate">
+  <li><p>two vectors of \(P\) whose inner product is neither \(1\) nor \(2\) do not both belong to \(X\); </p>
+</li>
+  <li><p>the set \(X\) has exactly \(69\) elements; </p>
+</li>
+  <li><p>the sums \(\sum _{p\in X}\langle e,p\rangle \) and \(\sum _{p\in X}\langle e,p\rangle ^2\) are equal to \(23\langle e,u\rangle \) and \(8\langle e,e\rangle +7\langle e,u\rangle ^2\), for every \(e\in P\), and for some further vectors \(e\) in the span of the configurations whose inner products with the elements of \(P\) are integers. </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#def:srg69-class-formulas">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/PoolData.lean#L4743">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:srg69-config-2z_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:srg69-config-2z" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">12</span><span class="definition_thmtitle">Configurations with \(u = 2z\)</span></div>
+    <div class="thm_thmcontent"><p>    Let \((v_x)\) be a configuration in an integral lattice \(U\) with a positive definite form, and let \(u = \frac1{23}\sum _xv_x\). We say that it is a configuration <i class="itshape">with \(u = 2z\)</i>, if \(z = \frac12u\) lies in \(U\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#def:srg69-config-2z">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/ZLemmas.lean#L34">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:srg69-configuration_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:srg69-configuration" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">10</span><span class="definition_thmtitle">Configurations</span></div>
+    <div class="thm_thmcontent"><p>    A <i class="itshape">configuration</i> in a lattice \(N\) is a family of vectors \(v_x\in N\), indexed by the vertices \(x\) of a strongly regular graph with parameters \((69,20,7,5)\), such that \(\langle v_x,v_x\rangle = 4\), \(\langle v_x,v_y\rangle = 2\) for \(x\sim y\), and \(\langle v_x,v_y\rangle = 1\) for all other pairs \(x\neq y\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#def:srg69-configuration">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Reduction.lean#L25">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:srg69-octad-design_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:srg69-octad-design" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">11</span><span class="definition_thmtitle">Designs of octads</span></div>
+    <div class="thm_thmcontent"><p>   A <i class="itshape">design of octads</i> is a finite family \(F = (S_x)\) of octads, such that every point of \([24]\) lies in exactly \(23\) of them, and every two points lie together in exactly \(7\) of them. The octads \(S_x\) are the <i class="itshape">members</i> of \(F\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#def:srg69-octad-design">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Design.lean#L140">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:srg69-vectors_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:srg69-vectors" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">9</span><span class="definition_thmtitle">The vertex vectors</span></div>
+    <div class="thm_thmcontent"><p>    Let \(E\) be the space of the vectors \(e\in \mathbb {Q}^V\) with \(Ae = 5e+\frac5{23}(\Sigma e)\mathbf1\), with the symmetric bilinear form \(\langle e,e'\rangle = \frac18\sum _{x\in V}e_xe'_x-\frac7{4232}(\Sigma e)(\Sigma e')\). The <i class="itshape">vertex vector</i> \(v_x\) of a vertex \(x\in V\) is the column of \(G\) at \(x\). The <i class="itshape">vertex lattice</i> \(L\) is the group which is generated by the vertex vectors. Let \(u = \frac1{23}\sum _{x\in V}v_x\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#def:srg69-vectors">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L123" class="lean_decl">KovalSRG69.space</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L51" class="lean_decl">KovalSRG69.form</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L102" class="lean_decl">KovalSRG69.vertex</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L145" class="lean_decl">KovalSRG69.lattice</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:srg88-census-lattice_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:srg88-census-lattice" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">14</span><span class="definition_thmtitle">The census lattice</span></div>
+    <div class="thm_thmcontent"><p>    The <i class="itshape">census lattice</i> \(\Phi \) of \(\sigma \) is the subgroup of \(\mathbb {Q}^{88}\) which is generated by the vectors \(a_i = s_{f_i}\) of the fixed vertices and by the sums \(u_t = \sum _{x\in O_t}s_x\) over the moving orbits. Let \(w = \frac18\mathbf{1}\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#def:srg88-census-lattice">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusLattice.lean#L249">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:srg88-conf_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:srg88-conf" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">16</span><span class="definition_thmtitle">Configurations</span></div>
+    <div class="thm_thmcontent"><p>   Let \(C\) be one of the seven classes, with the form \(b\) and the isometry \(\zeta \) on \(\mathbb {Z}^{24}\) which are given by \(G_C\) and \(Z_C\), and let \(Q\) be a symmetric \(17\times 17\) matrix of natural numbers. A <i class="itshape">configuration</i> for \((C,Q)\) is a family of vectors \(v_1,\ldots ,v_{17}\in \mathbb {Z}^{24}\), such that: </p>
+<ol class="enumerate">
+  <li><p>For every \(t\), the triple \((b(v_t,v_t),b(v_t,\zeta v_t),b(v_t,\zeta ^2v_t))\) is \((6,0,-3)\) if \(Q_{tt} = 0\), and it is \((6,-1,-2)\) or \((8,1,-5)\) if \(Q_{tt} = 2\). </p>
+</li>
+  <li><p>For all \(s\neq t\), there is a set \(D\subseteq \mathbb {Z}/5\) with \(|D| = Q_{st}\), such that \(b(v_s,\zeta ^dv_t) = -2[d\in D]+|\{ e\in D : e-d = \pm 2\} |\) for all \(d\in \mathbb {Z}/5\). </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#def:srg88-conf">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/ConfSearchCore.lean#L148">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:srg88-L0_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:srg88-L0" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">15</span><span class="definition_thmtitle">The trace form and the lattice \(L_0\)</span></div>
+    <div class="thm_thmcontent"><p>    The <i class="itshape">trace form</i> on \(E\) is \(b(x,y) = 3B_0(x,y) + B_0(x,\zeta y) + B_0(x,\zeta ^{-1}y)\). Let \(L_0\subseteq E\) be the subgroup which is generated by the \(85\) vectors \(w_x\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#def:srg88-L0">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/StructForm.lean#L116" class="lean_decl">SRG88O5O11.Struct.bE</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/StructForm.lean#L207" class="lean_decl">SRG88O5O11.Struct.L0</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="fact:srg69-aut_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="fact:srg69-aut" style="display: none">
+    <div class="thm_thmheading">
+      <span class="fact_thmcaption">
+      Fact
+      </span>
+      <span class="fact_thmlabel">3.26</span><span class="fact_thmtitle">The orders of the automorphism groups</span></div>
+    <div class="thm_thmcontent"><p>   For \(1\leq k\leq 665\), the matrix \(G_k\) is a Gram matrix of an odd unimodular lattice of rank \(25\), and \(|\operatorname {Aut}G_k|\leq \nu _k\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#fact:srg69-aut">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Catalogue/Completeness.lean#L203" class="lean_decl">KovalSRG69.Catalogue.RowData.gramAt_isTypeI</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Catalogue/Final.lean#L703" class="lean_decl">KovalSRG69.Catalogue.RowData.card_aut_le_rowOK</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Catalogue/Colour.lean#L657" class="lean_decl">KovalSRG69.Catalogue.ColData.card_aut_le_colour</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Catalogue/Block.lean#L306" class="lean_decl">KovalSRG69.Catalogue.BlkData.card_aut_le_block</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="fact:srg69-distinct_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="fact:srg69-distinct" style="display: none">
+    <div class="thm_thmheading">
+      <span class="fact_thmcaption">
+      Fact
+      </span>
+      <span class="fact_thmlabel">3.27</span><span class="fact_thmtitle">The lattices of the table are different</span></div>
+    <div class="thm_thmcontent"><p>   No two of the matrices \(G_1,\ldots ,G_{665}\) are isometric. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#fact:srg69-distinct">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/Assembly.lean#L237" class="lean_decl">KovalSRG69.Det8.Assembly.invFp_iso</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Catalogue/AutLower.lean#L403" class="lean_decl">KovalSRG69.Catalogue.AutLower.card_ge_of_checks</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/Assembly.lean#L438" class="lean_decl">KovalSRG69.Det8.Assembly.sep_spec</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="fact:srg69-positions_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="fact:srg69-positions" style="display: none">
+    <div class="thm_thmheading">
+      <span class="fact_thmcaption">
+      Fact
+      </span>
+      <span class="fact_thmlabel">3.28</span><span class="fact_thmtitle">The remaining positions</span></div>
+    <div class="thm_thmcontent"><p>    For the \(663\) lattices with a root, all pairs \((t,z)\), up to reflections and signs, are excluded by a vector of one of the three kinds, except for \(1{,}821\) pairs, which belong to seven of the lattices. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#fact:srg69-positions">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/HostCheck.lean#L435" class="lean_decl">KovalSRG69.Det8.Host.rowHostsOK</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/HostLemmas.lean#L217" class="lean_decl">KovalSRG69.Det8.Host.false_of_unit</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/HostLemmas.lean#L245" class="lean_decl">KovalSRG69.Det8.Host.false_of_hostrank</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/HostLemmas.lean#L236" class="lean_decl">KovalSRG69.Det8.Host.false_of_pool_rank</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/HostLemmas.lean#L270" class="lean_decl">KovalSRG69.Det8.Host.false_of_char</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="fact:srg88-census11_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="fact:srg88-census11" style="display: none">
+    <div class="thm_thmheading">
+      <span class="fact_thmcaption">
+      Fact
+      </span>
+      <span class="fact_thmlabel">4.5</span><span class="fact_thmtitle">The orbit matrices for the prime \(11\)</span></div>
+    <div class="thm_thmcontent"><p>    After a renumbering of the orbits, the orbit matrix of \(\sigma \) is one of two explicit \(8\times 8\) matrices \(Q^{(1)}\) and \(Q^{(3)}\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#fact:srg88-census11">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusSound.lean#L281">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="fact:srg88-lagr-orbits_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="fact:srg88-lagr-orbits" style="display: none">
+    <div class="thm_thmheading">
+      <span class="fact_thmcaption">
+      Fact
+      </span>
+      <span class="fact_thmlabel">4.25</span><span class="fact_thmtitle">The orbits of the Lagrangians</span></div>
+    <div class="thm_thmcontent"><p>    In each of the models \(N_A\), \(N_E\) and \(N_L\), every Lagrangian of \(N/(1-\zeta )N\) is mapped, by a product of explicit automorphisms of \((N,\zeta )\), to one of \(10\), \(3\) and \(4\) representatives, respectively. For each of the \(17\) representatives, the lattice \(\Lambda \) has a basis in which the Gram matrix of \(b\) and the matrix of \(\zeta \) are those of one of seven explicit pairs \((G_C,Z_C)\) of integral \(24\times 24\) matrices, the <i class="itshape">classes</i>. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#fact:srg88-lagr-orbits">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/LagrSem.lean#L295">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="fact:srg88-search11_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="fact:srg88-search11" style="display: none">
+    <div class="thm_thmheading">
+      <span class="fact_thmcaption">
+      Fact
+      </span>
+      <span class="fact_thmlabel">4.6</span><span class="fact_thmtitle">No graph in standard form</span></div>
+    <div class="thm_thmcontent"><p>    There is no strongly regular graph with parameters \((88,27,6,9)\) on the vertex set \([8]\times \mathbb {Z}/11\) which is invariant under the shift \((i,a)\mapsto (i,a+1)\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#fact:srg88-search11">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/ElevenAssembly.lean#L273">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:cauchy_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:cauchy" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">2.2</span><span class="lemma_thmtitle">Reduction to an automorphism of prime order</span></div>
+    <div class="thm_thmcontent"><p>   Let \(\Gamma \) be a finite graph and let \(p\) be a prime with \(p \mid |\operatorname {Aut}\Gamma |\). Then, \(\Gamma \) has an automorphism of order \(p\). </p>
+</div>
+
+    <a class="latex_link" href="sec-common.html#lem:cauchy">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/GraphCert/Automorphism.lean#L35">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:glue_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:glue" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">2.10</span><span class="lemma_thmtitle">Gluing</span></div>
+    <div class="thm_thmcontent"><p>    Let \(L_1 \subseteq E_1\) and \(L_2\subseteq E_2\) be even lattices, and suppose that there is an isomorphism \(\gamma \) between their discriminant groups with \(q_2(\gamma (x)) = -q_1(x)\) for all \(x\). Then, \(\Lambda = \{  (x,y) \in L_1^\#  \times L_2^\#  : \gamma (x + L_1) = y + L_2\} \) is an even unimodular lattice in \(E_1 \times E_2\), of rank \(\dim E_1 + \dim E_2\), which contains \(L_1 \times L_2\). </p>
+</div>
+
+    <a class="latex_link" href="sec-common.html#lem:glue">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/IntegralLattices/SelfDualOverlattice.lean#L40">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:grp-fixed-congruence_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:grp-fixed-congruence" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">2.3</span><span class="lemma_thmtitle">Fixed-point congruence</span></div>
+    <div class="thm_thmcontent"><p>   Let \(\pi \) be a permutation of a set \(X\), such that \(\pi ^p = 1\) for a prime \(p\). Let \(t \subseteq X\) be a finite subset with \(\pi (t) \subseteq t\). Then, </p>
+<div class="displaymath" id="a0000000013">
+  \[  | t \cap \operatorname {Fix}\pi | \equiv |t| \pmod p  \]
+</div>
+</div>
+
+    <a class="latex_link" href="sec-common.html#lem:grp-fixed-congruence">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/GraphCert/Strata.lean#L84">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:idempotent_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:idempotent" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">2.6</span><span class="lemma_thmtitle">Trace and rank of an idempotent</span></div>
+    <div class="thm_thmcontent"><p>   Let \(E\) be a square matrix over a field \(K\) with \(E^2 = E\). Then, \(\operatorname {tr}E = \operatorname {rank}E\) in \(K\). </p>
+</div>
+
+    <a class="latex_link" href="sec-common.html#lem:idempotent">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/GraphCert/LinearAlgebra.lean#L16">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:max-even_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:max-even" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">2.7</span><span class="lemma_thmtitle">Maximal even overlattices</span></div>
+    <div class="thm_thmcontent"><p>    Every even lattice \(L\) is contained in an even lattice \(M\) in the same space which is maximal with this property. For such a lattice \(M\), every \(x \in M^\# \) with \(B(x,x)\in 2\mathbb {Z}\) lies in \(M\). In other words, the discriminant form of \(M\) takes the value \(0\) only at \(0\). </p>
+</div>
+
+    <a class="latex_link" href="sec-common.html#lem:max-even">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/IntegralLattices/MaximalEvenEnlargement.lean#L69" class="lean_decl">IntegralLattices.MaximalEvenEnlargement.exists_maximal_even</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/IntegralLattices/MaximalEvenEnlargement.lean#L77" class="lean_decl">IntegralLattices.MaximalEvenEnlargement.maximal_even_dual_mem</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:orbit-matrix_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:orbit-matrix" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">2.4</span><span class="lemma_thmtitle">Equations of the orbit matrix</span></div>
+    <div class="thm_thmcontent"><p>    Let \(\Gamma \) be an \(\mathrm{srg}(n,k,\lambda ,\mu )\) and let \(Q\) be the orbit matrix of a group of automorphisms, with orbit sizes \(n_1,\ldots ,n_m\). Then: </p>
+<ol class="enumerate">
+  <li><p>Every row of \(Q\) sums to \(k\), and \(0\leq Q_{ij} \leq n_j\). </p>
+</li>
+  <li><p>We have \(n_i Q_{ij} = n_j Q_{ji}\), for all \(i,j\). </p>
+</li>
+  <li><p>We have \(Q^2 = (k-\mu ) I + (\lambda -\mu ) Q + \mu N\), where \(N\) is the \(m\times m\) matrix with \(N_{ij} = n_j\). </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="sec-common.html#lem:orbit-matrix">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Blocks.lean#L80" class="lean_decl">SRG88O5O11.sum_card_blk</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/ElevenOrdering.lean#L29" class="lean_decl">SRG88O5O11.card_blk_comm</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Blocks.lean#L158" class="lean_decl">SRG88O5O11.orbit_eq</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg69-eight_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg69-eight" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.4</span><span class="lemma_thmtitle">The dual of the vertex lattice</span></div>
+    <div class="thm_thmcontent"><p>    We have \(8L^\# \subseteq L\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#lem:srg69-eight">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L349">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg69-frame_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg69-frame" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.10</span><span class="lemma_thmtitle">The frame of the roots</span></div>
+    <div class="thm_thmcontent"><p>    If \(R\neq \emptyset \), then \(P\) is an orthogonal basis of \(E\), and we have \(\sigma (P) = u\) and \(\sigma (S_x) = v_x\) for all \(x\in V\). Every set \(S_x\) has exactly \(8\) elements, and for \(x\neq y\), the set \(S_x\cap S_y\) has \(4\) elements if \(x\sim y\), and \(2\) elements otherwise. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#lem:srg69-frame">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L221" class="lean_decl">KovalSRG69.RootHost.posRoots_form</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L243" class="lean_decl">KovalSRG69.RootHost.expand</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L295" class="lean_decl">KovalSRG69.RootHost.uIn_eq_half</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L287" class="lean_decl">KovalSRG69.RootHost.vertexIn_eq_half</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L301" class="lean_decl">KovalSRG69.RootHost.card_block</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L309" class="lean_decl">KovalSRG69.RootHost.card_block_inter</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg69-glue_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg69-glue" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.22</span><span class="lemma_thmtitle">An odd unimodular lattice of rank \(25\)</span></div>
+    <div class="thm_thmcontent"><p>    There is exactly one unimodular lattice \(U\) in \(\widehat E\) which contains \(N\oplus \mathbb {Z}t\). The lattice \(U\) is <em>odd</em>, i.e., it has a vector of odd norm, and \(N\) is the set of the vectors of \(U\) which are orthogonal to \(t\) and have an even norm. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#lem:srg69-glue">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/Bijection.lean#L502">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg69-golay_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg69-golay" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.12</span><span class="lemma_thmtitle">The Golay code</span></div>
+    <div class="thm_thmcontent"><p>   Let \(P\) be a set with \(24\) elements, and let \(C\) be a set of subsets of \(P\) which contains the empty set and a set with \(8\) elements. Suppose that \(C\) is closed under symmetric differences, that every set \(T\subseteq P\) such that \(|T\cap T'|\) is even for all \(T'\in C\) belongs to \(C\), and that the number of elements of every set in \(C\) is divisible by \(4\) and different from \(4\). Then, there is a bijection of \(P\) with \([24]\) which maps \(C\) onto \(\mathcal G\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#lem:srg69-golay">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Concrete.lean#L113" class="lean_decl">KovalSRG69.Octads.codeVia_golay</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/GolayTransport.lean#L21" class="lean_decl">KovalSRG69.Octads.exists_perm_eq_concrete</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg69-mod-two_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg69-mod-two" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.20</span><span class="lemma_thmtitle">Classes modulo two</span></div>
+    <div class="thm_thmcontent"><p>    Let \(N\) be an even positive definite lattice of rank \(24\) without roots, whose numbers of vectors of norm \(4\), \(6\) and \(8\) are those of <a href="sec-srg69.html#thm:srg69-shells">Theorem 3.19</a>. Then, for every \(e\in N\), there is some \(e'\in N\) with \(e-e'\in 2N\) and \(\langle e',e'\rangle \leq 8\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#lem:srg69-mod-two">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Leech/Classes.lean#L308">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg69-moments_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg69-moments" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.3</span><span class="lemma_thmtitle">The moments</span></div>
+    <div class="thm_thmcontent"><p>    Let \(e\in E\) and \(h = \langle e,u\rangle \). Then, </p>
+<div class="displaymath" id="a0000000023">
+  \[  \sum _{x\in V}\langle e,v_x\rangle = 23h,\qquad \sum _{x\in V}\langle e,v_x\rangle ^2 = 8\langle e,e\rangle +7h^2  \]
+</div>
+<p> If all the numbers \(\langle e,v_x\rangle \) are integers, i.e., if \(e\in L^\# \), then \(8\langle e,e\rangle +7h^2\geq 23|h|\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#lem:srg69-moments">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L363" class="lean_decl">KovalSRG69.moment_sum</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L368" class="lean_decl">KovalSRG69.moment_sq</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L373" class="lean_decl">KovalSRG69.moment_bound</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg69-neighbours_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg69-neighbours" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.15</span><span class="lemma_thmtitle">The neighbours of a member</span></div>
+    <div class="thm_thmcontent"><p>    Let \(B\) be a member of \(F\), and let \(\mathcal A\) be the set of the tetrads \(S_x\cap B\) for the \(20\) members \(S_x\) which meet \(B\) in \(4\) points. </p>
+<ol class="enumerate">
+  <li><p>The set \(\mathcal A\) has \(20\) elements, and it contains at most one of the tetrads \(a\) and \(B\setminus a\), for every tetrad \(a\subseteq B\). </p>
+</li>
+  <li><p>For every tetrad \(a\subseteq B\), the number of members which meet \(a\) in exactly three points is \(6\) if \(B\setminus a\in \mathcal A\), and it is \(4\) otherwise. </p>
+</li>
+  <li><p>Every octad which is disjoint from \(B\) is disjoint from exactly two of the \(20\) members which meet \(B\) in \(4\) points. </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#lem:srg69-neighbours">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Nbhd.lean#L55" class="lean_decl">KovalSRG69.Octads.nbr_bisection</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Nbhd.lean#L100" class="lean_decl">KovalSRG69.Octads.nbr_N3</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Nbhd.lean#L188" class="lean_decl">KovalSRG69.Octads.nbr_disjoint</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg69-octad-counts_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg69-octad-counts" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.13</span><span class="lemma_thmtitle">Intersections</span></div>
+    <div class="thm_thmcontent"><p>    Any two different members of \(F\) meet in \(2\) or \(4\) points, and every member meets exactly \(20\) other members in \(4\) points. An octad which is not a member of \(F\) is disjoint from exactly \(3\) members, and it meets exactly \(26\) members in \(4\) points. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#lem:srg69-octad-counts">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Design.lean#L221" class="lean_decl">KovalSRG69.Octads.inter_card_of_ne</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Fourier.lean#L332" class="lean_decl">KovalSRG69.Octads.card_nbrs</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Design.lean#L252" class="lean_decl">KovalSRG69.Octads.card_disjoint</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg69-root-pairs_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg69-root-pairs" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.9</span><span class="lemma_thmtitle">The roots</span></div>
+    <div class="thm_thmcontent"><p>    Let \(N\supseteq L\) be an even unimodular lattice in \(E\). Then, \(\langle r,u\rangle = \pm 1\) for every root \(r\) of \(N\). Moreover, two roots \(r\) and \(s\) of \(N\) with \(s\neq \pm r\) are orthogonal. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#lem:srg69-root-pairs">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L114" class="lean_decl">KovalSRG69.RootHost.root_pair_u</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L134" class="lean_decl">KovalSRG69.RootHost.root_orth</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg69-roots_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg69-roots" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.5</span><span class="lemma_thmtitle">Vectors of norm two</span></div>
+    <div class="thm_thmcontent"><p>    Let \(N\subseteq E\) be an integral lattice with \(L\subseteq N\), let \(r\in N\) be a vector of norm \(2\), and let \(h = \langle r,u\rangle \). Then, \(h\in \{ 0,1,-1\} \). If \(h = 0\), then \(\langle r,v_x\rangle \in \{ 0,1,-1\} \) for all \(x\in V\). If \(h = \pm 1\), then \(\langle r,v_x\rangle \in \{ 0,h\} \) for all \(x\in V\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#lem:srg69-roots">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/HostRoots.lean#L212">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg69-short_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg69-short" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.24</span><span class="lemma_thmtitle">Short vectors</span></div>
+    <div class="thm_thmcontent"><p>    Let \(U\) be an integral lattice of rank \(25\) with a positive definite form, which contains a configuration with \(u = 2z\). Let \(t\in U\) be a nonzero vector which is orthogonal to this configuration. </p>
+<ol class="enumerate">
+  <li><p>Every vector of \(U\) of norm \(1\) or \(2\) is orthogonal to \(z\). </p>
+</li>
+  <li><p>There is no vector of norm \(1\) in \(U\) which is orthogonal to \(t\). </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#lem:srg69-short">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/ZLemmas.lean#L78" class="lean_decl">KovalSRG69.Det8.HalfHost.zperp</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/ZLemmas.lean#L159" class="lean_decl">KovalSRG69.Det8.HalfHost.no_unit_of_orth</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg69-signature_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg69-signature" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.6</span><span class="lemma_thmtitle">Forms with a positive Gauss sum</span></div>
+    <div class="thm_thmcontent"><p>   Let \(q\) be a quadratic form with values in \(\mathbb {Q}/\mathbb {Z}\) on a finite abelian group \(D\) with \(4D = 0\). Suppose that the bilinear form of \(q\) is nondegenerate, that \(q\) vanishes only at \(0\), and that the Gauss sum \(\sum _{d\in D}e^{2\pi iq(d)}\) is a positive real number. Then, \(D = 0\), or \(q\) is isometric to \(q_8\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#lem:srg69-signature">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/IntegralLattices/ElementaryClassification.lean#L104" class="lean_decl">IntegralLattices.ElementaryClassification.two_primary_models</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/SignatureZero.lean#L167" class="lean_decl">KovalSRG69.zero_direction_model</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg69-space_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg69-space" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.1</span><span class="lemma_thmtitle">The space of the vertex vectors</span></div>
+    <div class="thm_thmcontent"><p>    The vertex vectors lie in \(E\) and span it, \(E\) has dimension \(24\), and the form \(\langle \cdot ,\cdot \rangle \) is positive definite. We have \(\langle v_x,v_x\rangle = 4\), and for \(x\neq y\), we have \(\langle v_x,v_y\rangle = 2\) if \(x\sim y\), and \(\langle v_x,v_y\rangle = 1\) otherwise. Moreover, \(\langle v_x,e\rangle = e_x\) for all \(e\in E\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#lem:srg69-space">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L234" class="lean_decl">KovalSRG69.vertex_mem_space</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Rank.lean#L104" class="lean_decl">KovalSRG69.finrank_space</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Rank.lean#L113" class="lean_decl">KovalSRG69.eq_sum_vertex</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Rank.lean#L34" class="lean_decl">KovalSRG69.form_self_pos</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L263" class="lean_decl">KovalSRG69.form_vertex_vertex</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L258" class="lean_decl">KovalSRG69.form_vertex</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg69-tetrads_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg69-tetrads" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.14</span><span class="lemma_thmtitle">Tetrads and sextets</span></div>
+    <div class="thm_thmcontent"><p>    Let \(a\) be a tetrad. Let \(m(a)\) be the number of members of \(F\) which meet \(a\) in exactly three points, let \(s(a)\) be the number of members which contain \(a\), and let \(e(a)\) be the number of members which are edges of the sextet of \(a\). Then, \(m(a)+2s(a) = 2e(a)+4\). Moreover, \(e(a)\leq 2\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#lem:srg69-tetrads">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Sextets.lean#L296" class="lean_decl">KovalSRG69.Octads.tetrad_identity</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Fourier.lean#L384" class="lean_decl">KovalSRG69.Octads.edges_le_two</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg69-u_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg69-u" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">3.2</span><span class="lemma_thmtitle">The vector \(u\)</span></div>
+    <div class="thm_thmcontent"><p>    We have \(u\in L\), \(\langle u,u\rangle = 12\), and \(\langle v_x,u\rangle = 4\) for all \(x\in V\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#lem:srg69-u">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L292" class="lean_decl">KovalSRG69.u_mem_lattice</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L284" class="lean_decl">KovalSRG69.form_u_u</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L287" class="lean_decl">KovalSRG69.form_vertex_u</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg88-block_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg88-block" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.2</span><span class="lemma_thmtitle">The equation of the block matrix</span></div>
+    <div class="thm_thmcontent"><p>   Let \(K\) be a field and let \(\chi : \mathbb {Z}/11 \rightarrow K^\times \) be a non-trivial character. Let \(B_\chi \) be the \(8\times 8\) matrix over \(K\) with the entries \((B_\chi )_{ij} = \sum _{d\in D_{ij}}\chi (d)\). Then, \(B_\chi ^2 = 18 - 3B_\chi \). Equivalently, the matrix \(M_\chi = 3 - B_\chi \) satisfies \(M_\chi ^2 = 9M_\chi \). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#lem:srg88-block">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/BlockForm.lean#L102">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg88-census-dual_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg88-census-dual" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.12</span><span class="lemma_thmtitle">Properties of the census lattice</span></div>
+    <div class="thm_thmcontent"><p>    The census lattice \(\Phi \) is an even lattice of rank \(9\) in the space which it spans, and \(360\, \Phi ^\# \subseteq \Phi \). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#lem:srg88-census-dual">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusLattice.lean#L487" class="lean_decl">SRG88O5O11.Census.lattice_dual</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusLattice.lean#L689" class="lean_decl">SRG88O5O11.Census.finrank_space</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg88-census-unimodular_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg88-census-unimodular" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.14</span><span class="lemma_thmtitle">The two overlattices</span></div>
+    <div class="thm_thmcontent"><p>    Let \(M\) be a maximal even lattice which contains \(\Phi \). Then, \(M \oplus (E_6\oplus A_1)\) is contained in an even unimodular lattice of rank \(16\). Consequently, \(M\) is isometric to \(E_8\oplus \langle 6\rangle \) or to \(A_2\oplus E_7\), where \(\langle 6\rangle \) is the lattice of rank one which is generated by a vector of norm \(6\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#lem:srg88-census-unimodular">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusGlue.lean#L35">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg88-edge-bound_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg88-edge-bound" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.8</span><span class="lemma_thmtitle">Edges inside a set of vertices</span></div>
+    <div class="thm_thmcontent"><p>   Let \(S\) be a set of \(f\) vertices of \(\Gamma \). Then, \(11\sum _{v\in S} d_S(v) \leq 33f + 3f^2\). Moreover, for every vertex \(v\), we have \(\sum _{u\sim v} d_S(u) = 9f + 18[v\in S] - 3d_S(v)\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#lem:srg88-edge-bound">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Hoffman.lean#L98">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg88-frame_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg88-frame" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.18</span><span class="lemma_thmtitle">The frame identity</span></div>
+    <div class="thm_thmcontent"><p>    The space \(E\) has dimension \(24\), and \(\sum _{y}B_0(u,w_y)\, w_y = 9u\) for all \(u\in E\), where \(y\) runs over the moved vertices. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#lem:srg88-frame">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/StructSpace.lean#L273" class="lean_decl">SRG88O5O11.Struct.frame</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/StructLattice.lean#L50" class="lean_decl">SRG88O5O11.Struct.finrank_Esp</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg88-k5_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg88-k5" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.10</span><span class="lemma_thmtitle">No clique of size five</span></div>
+    <div class="thm_thmcontent"><p>   The graph \(\Gamma \) has no clique of size \(5\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#lem:srg88-k5">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Clique.lean#L77">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg88-lagrangian_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg88-lagrangian" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.24</span><span class="lemma_thmtitle">The lattice \(\Lambda \)</span></div>
+    <div class="thm_thmcontent"><p>    The form \(\beta \) takes integral values on \(\Lambda \), and \(\Lambda = \{ x\in N : \beta (x,y)\in \mathbb {Z}\text{ for all } y\in L_0\} \). Consequently, the image of \(\Lambda \) in \(N/(1-\zeta )N\cong \mathbb {F}_5^6\) is a <i class="itshape">Lagrangian</i>: a subspace of dimension \(3\) which is its own orthogonal complement for the alternating form which is induced by \(5\beta \). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#lem:srg88-lagrangian">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/StructLagr.lean#L217" class="lean_decl">SRG88O5O11.Struct.Lag_iso</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/StructLagr.lean#L263" class="lean_decl">SRG88O5O11.Struct.Lag_max</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg88-large-primes_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg88-large-primes" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.1</span><span class="lemma_thmtitle">Prime orders at least \(11\)</span></div>
+    <div class="thm_thmcontent"><p>   Let \(\sigma \in \operatorname {Aut}\Gamma \) be an automorphism of prime order \(p \geq 11\), with \(\varphi \) fixed vertices. Then, either \(p = 11\) and \(\varphi = 0\), or \(p = 17\) and \(\varphi = 3\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#lem:srg88-large-primes">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/FixedPoints.lean#L225">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg88-no-five_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg88-no-five" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.13</span><span class="lemma_thmtitle">The determinant is six</span></div>
+    <div class="thm_thmcontent"><p>    Let \(M\) be a maximal even lattice which contains \(\Phi \) (q.v.&#160;<a href="sec-common.html#lem:max-even">Lemma 2.7</a>). Then, the discriminant group of \(M\) is cyclic of order \(6\), with the discriminant form \(q(x) = x^2/12\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#lem:srg88-no-five">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Det150Close.lean#L218">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg88-orbit-types_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg88-orbit-types" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.11</span><span class="lemma_thmtitle">The moving orbits</span></div>
+    <div class="thm_thmcontent"><p>    Exactly \(15\) vertices \(x\) are adjacent to \(\sigma (x)\), and exactly \(15\) vertices are adjacent to \(\sigma ^2(x)\). Consequently, among the \(17\) moving orbits, three are \(5\)-cycles with \(x\sim \sigma (x)\), three are \(5\)-cycles with \(x\sim \sigma ^2(x)\), and eleven are cocliques. In particular, the diagonal entry of the orbit matrix at a moving orbit is \(2\) for six orbits and \(0\) for eleven orbits. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#lem:srg88-orbit-types">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/FiveCycles.lean#L225">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg88-positivity_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg88-positivity" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.4</span><span class="lemma_thmtitle">Positivity</span></div>
+    <div class="thm_thmcontent"><p>    Let \(\zeta \in \mathbb {C}\) be a primitive \(11\)th root of unity, and let \(\chi _k(d) = \zeta ^{kd}\). </p>
+<ol class="enumerate">
+  <li><p>For \(k\neq 0\), every principal minor of \(M_{\chi _k}\) and of \(9 - M_{\chi _k}\) is a non-negative real number. </p>
+</li>
+  <li><p>Let \(\beta \) and \(\mu \) be elements of the group ring \(\mathbb {Z}[\mathbb {Z}/11]\), such that \(\chi _k(\mu )\) is a non-negative real number for every \(k \neq 0\). Let \(\beta ^*\) be the image of \(\beta \) under the inversion of the group. Then, \(11\cdot (\beta \beta ^*\mu )_0 \geq \chi _0(\beta \beta ^*)\, \chi _0(\mu )\), where \((\cdot )_0\) denotes the coefficient of \(0\in \mathbb {Z}/11\). </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#lem:srg88-positivity">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Positivity.lean#L152" class="lean_decl">SRG88O5O11.det_submatrix_Mmat_nonneg</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Witness.lean#L108" class="lean_decl">SRG88O5O11.witness_nonneg</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:srg88-rank3_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:srg88-rank3" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">4.3</span><span class="lemma_thmtitle">Rank three</span></div>
+    <div class="thm_thmcontent"><p>    Let \(K = \mathbb {F}_{67}\), in which \(64\) has multiplicative order \(11\), and let \(\chi _k(d) = 64^{kd}\) for \(k\in \mathbb {Z}/11\). Then: </p>
+<ol class="enumerate">
+  <li><p>Every nonzero \(d\in \mathbb {Z}/11\) lies in exactly three of the eight sets \(D_{ii}\). </p>
+</li>
+  <li><p>For every \(k\neq 0\), the matrix \(M_{\chi _k}\) has rank \(3\) over \(\mathbb {F}_{67}\). In particular, all of its \(4\times 4\) minors vanish. </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#lem:srg88-rank3">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/RankThree.lean#L385" class="lean_decl">SRG88O5O11.rank_Emat</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/RankThree.lean#L410" class="lean_decl">SRG88O5O11.minor_eq_zero</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:srg69-class-sound_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:srg69-class-sound" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">3.29</span><span class="proposition_thmtitle">Completeness of the formulas</span></div>
+    <div class="thm_thmcontent"><p>    Suppose that a configuration with \(u = 2z\) exists for one of the \(1{,}821\) remaining pairs \((t,z)\). Then, the formula of its class is satisfiable. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#prop:srg69-class-sound">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/PoolCover.lean#L212" class="lean_decl">KovalSRG69.Det8.PoolCover.Tree.root</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/PoolCover.lean#L686" class="lean_decl">KovalSRG69.Det8.PoolCover.space_map</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/PoolCover.lean#L290" class="lean_decl">KovalSRG69.Det8.PoolCover.pool_complete</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/PoolCover.lean#L443" class="lean_decl">KovalSRG69.Det8.PoolCover.holds_of_space</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/PoolSound.lean#L1009" class="lean_decl">KovalSRG69.Det8.PoolCNF.Spec.sat_of_holds</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:srg69-design_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:srg69-design" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">3.11</span><span class="proposition_thmtitle">A design in a binary code</span></div>
+    <div class="thm_thmcontent"><p>    Suppose that \(R\neq \emptyset \). Let \(C\) be the set of the subsets \(T\subseteq P\) with \(\sigma (T)\in N\). </p>
+<ol class="enumerate">
+  <li><p>The set \(C\) contains the empty set and all sets \(S_x\), and it is closed under symmetric differences. Every set \(T\subseteq P\) such that \(|T\cap T'|\) is even for all \(T'\in C\) belongs to \(C\). The number of elements of every set in \(C\) is divisible by \(4\) and different from \(4\). </p>
+</li>
+  <li><p>Every \(r\in P\) lies in exactly \(23\) of the sets \(S_x\), and any two different elements of \(P\) lie together in exactly \(7\) of them. </p>
+</li>
+</ol>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#prop:srg69-design">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L429" class="lean_decl">KovalSRG69.RootHost.count_point</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L447" class="lean_decl">KovalSRG69.RootHost.count_pair</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L330" class="lean_decl">KovalSRG69.RootHost.symmDiff_mem_glue</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L348" class="lean_decl">KovalSRG69.RootHost.mem_glue_of_even</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L406" class="lean_decl">KovalSRG69.RootHost.glue_card</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:srg69-half_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:srg69-half" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">3.23</span><span class="proposition_thmtitle">The reduction to \(u = 2z\)</span></div>
+    <div class="thm_thmcontent"><p>    Suppose that \(N\) contains a configuration. Then, there is an odd unimodular lattice \(U\) in \(\widehat E\) which contains the vector \(t\), and in which the vectors of this configuration form a configuration with \(u = 2z\). In particular, \(t\) is a root of \(U\) which is orthogonal to the configuration. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#prop:srg69-half">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/Neighbour.lean#L219">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:srg69-hosts_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:srg69-hosts" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">3.7</span><span class="proposition_thmtitle">The two cases</span></div>
+    <div class="thm_thmcontent"><p>    There is an even lattice \(N\) in \(E\) with \(L\subseteq N\) which is maximal among the even lattices in \(E\) that contain \(L\), and which is unimodular or has the discriminant form \(q_8\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#prop:srg69-hosts">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/MaximalHost.lean#L136">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:srg69-mass_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:srg69-mass" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">3.25</span><span class="proposition_thmtitle">Completeness by the mass</span></div>
+    <div class="thm_thmcontent"><p>   Let \(G_1,\ldots ,G_m\) be Gram matrices of odd unimodular lattices of rank \(n\), no two of which are isometric, and let \(\nu _1,\ldots ,\nu _m\) be natural numbers with \(|\operatorname {Aut}G_k|\leq \nu _k\) for all \(k\) and \(\sum _{k=1}^m1/\nu _k = M_n\). Then, the Gram matrices of every odd unimodular lattice of rank \(n\) are isometric to one of the matrices \(G_k\), and \(|\operatorname {Aut}G_k| = \nu _k\) for all \(k\). Moreover, the numbers \(\nu _1,\ldots ,\nu _{665}\) of the table satisfy \(\sum _{k=1}^{665}1/\nu _k = M_{25}\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#prop:srg69-mass">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Catalogue/Completeness.lean#L166" class="lean_decl">KovalSRG69.Catalogue.typeI_complete</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Catalogue/Orders.lean#L740" class="lean_decl">KovalSRG69.Catalogue.sum_inv_autOrder</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:srg69-no-design_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:srg69-no-design" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">3.17</span><span class="proposition_thmtitle">No design of octads</span></div>
+    <div class="thm_thmcontent"><p>    Suppose that <a href="sec-srg69.html#cert:srg69-octads">Certificate 3.16</a> holds. Then, there is no design of octads. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#prop:srg69-no-design">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Bridge.lean#L360">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:srg88-graph-conf_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:srg88-graph-conf" style="display: none">
+    <div class="thm_thmheading">
+      <span class="proposition_thmcaption">
+      Proposition
+      </span>
+      <span class="proposition_thmlabel">4.26</span><span class="proposition_thmtitle">The graph gives a configuration</span></div>
+    <div class="thm_thmcontent"><p>    Suppose that <a href="sec-srg88.html#cert:srg88-census-e8">Certificate 4.15</a> and <a href="sec-srg88.html#cert:srg88-census-a2e7">Certificate 4.16</a> hold. Then, there are a class \(C\) and one of the \(138\) matrices of <a href="sec-srg88.html#thm:srg88-census">Theorem 4.17</a>, with the moving part \(Q\), such that a configuration for \((C,Q)\) exists. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#prop:srg88-graph-conf">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/ConfLink.lean#L108">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:milgram_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:milgram" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2.8</span><span class="theorem_thmtitle">Milgram’s identity</span></div>
+    <div class="thm_thmcontent"><p>    Let \(L\) be an even lattice of rank \(n\) with discriminant group \(D\) and discriminant form \(q\). Then, </p>
+<div class="displaymath" id="a0000000018">
+  \[  \frac{1}{\sqrt{|D|}} \sum _{x\in D} e^{2\pi i q(x)} = e^{2\pi i n/8}  \]
+</div>
+</div>
+
+    <a class="latex_link" href="sec-common.html#thm:milgram">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/IntegralLattices/Milgram.lean#L26">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:rank16_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:rank16" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2.9</span><span class="theorem_thmtitle">Even unimodular lattices of rank \(16\)</span></div>
+    <div class="thm_thmcontent"><p>    Every even unimodular lattice of rank \(16\) is isometric to \(E_8\oplus E_8\) or to \(D_{16}^+\). </p>
+</div>
+
+    <a class="latex_link" href="sec-common.html#thm:rank16">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusRank16.lean#L29">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg69-det8_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg69-det8" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3.31</span><span class="theorem_thmtitle">Lattices with the discriminant form \(q_8\)</span></div>
+    <div class="thm_thmcontent"><p>    Suppose that <a href="sec-srg69.html#cert:srg69-classes">Certificate 3.30</a> holds. Then, no even positive definite lattice of rank \(24\) with the discriminant form \(q_8\) contains a configuration. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#thm:srg69-det8">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/Assembly.lean#L483">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg69-main_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg69-main" style="display: none">
+    <div class="thm_thmheading">
+      <span class="maintheorem_thmcaption">
+      Theorem
+      </span>
+      <span class="maintheorem_thmlabel">1.1</span><span class="maintheorem_thmtitle">Kovaľ: no \(\mathrm{srg}(69,20,7,5)\)</span></div>
+    <div class="thm_thmcontent"><p>    There is no strongly regular graph with parameters \((69,20,7,5)\). </p>
+</div>
+
+    <a class="latex_link" href="sec-intro.html#thm:srg69-main">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Main.lean#L35">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg69-root-host_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg69-root-host" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3.18</span><span class="theorem_thmtitle">Even unimodular lattices with roots</span></div>
+    <div class="thm_thmcontent"><p>    Suppose that <a href="sec-srg69.html#cert:srg69-octads">Certificate 3.16</a> holds. Then, no even unimodular lattice \(N\supseteq L\) in \(E\) has a root. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#thm:srg69-root-host">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Conditional.lean#L78" class="lean_decl">KovalSRG69.noOctadFamily_of_pb</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L482" class="lean_decl">KovalSRG69.RootHost.false_of_octads</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg69-rootless_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg69-rootless" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3.21</span><span class="theorem_thmtitle">Even unimodular lattices without roots</span></div>
+    <div class="thm_thmcontent"><p>    Suppose that <a href="sec-srg69.html#cert:srg69-octads">Certificate 3.16</a> holds. Then, every even unimodular lattice \(N\supseteq L\) in \(E\) has a root. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#thm:srg69-rootless">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Leech/Rootless.lean#L420">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg69-shells_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg69-shells" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3.19</span><span class="theorem_thmtitle">The numbers of short vectors</span></div>
+    <div class="thm_thmcontent"><p>    An even unimodular lattice of rank \(24\) without roots has exactly \(196{,}560\) vectors of norm \(4\), \(16{,}773{,}120\) vectors of norm \(6\), and \(398{,}034{,}000\) vectors of norm \(8\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#thm:srg69-shells">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Leech/Theta.lean#L224">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg69-venkov_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg69-venkov" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3.8</span><span class="theorem_thmtitle">Venkov</span></div>
+    <div class="thm_thmcontent"><p>    Let \(N\) be an even unimodular lattice of rank \(24\), and let \(R\) be the set of its roots. Then, \(\sum _{r\in R}\langle r,e\rangle ^2 = \frac{|R|}{12}\langle e,e\rangle \) for all vectors \(e\) in the space of \(N\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg69.html#thm:srg69-venkov">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Venkov/Lattice.lean#L149">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg88-census_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg88-census" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">4.17</span><span class="theorem_thmtitle">The census of orbit matrices</span></div>
+    <div class="thm_thmcontent"><p>    Suppose that <a href="sec-srg88.html#cert:srg88-census-e8">Certificate 4.15</a> and <a href="sec-srg88.html#cert:srg88-census-a2e7">Certificate 4.16</a> hold. Then, after a renumbering of the fixed vertices and of the moving orbits, the orbit matrix of \(\sigma \) is one of \(138\) explicit matrices. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#thm:srg88-census">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusComplete.lean#L19">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg88-eleven_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg88-eleven" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">4.7</span><span class="theorem_thmtitle">The prime \(11\)</span></div>
+    <div class="thm_thmcontent"><p>   We have \(11\nmid |\operatorname {Aut}\Gamma |\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#thm:srg88-eleven">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Main.lean#L32">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg88-five_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg88-five" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">4.29</span><span class="theorem_thmtitle">The prime \(5\)</span></div>
+    <div class="thm_thmcontent"><p>   Suppose that <a href="sec-srg88.html#cert:srg88-census-e8">Certificate 4.15</a>, <a href="sec-srg88.html#cert:srg88-census-a2e7">Certificate 4.16</a> and <a href="sec-srg88.html#cert:srg88-search">Certificate 4.27</a> hold. Then, \(5\nmid |\operatorname {Aut}\Gamma |\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#thm:srg88-five">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Main.lean#L40">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg88-leech_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg88-leech" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">4.23</span><span class="theorem_thmtitle">The lattice without roots</span></div>
+    <div class="thm_thmcontent"><p>    Suppose that \(N\) has no root. Then, \(N\) is isometric to the Leech lattice. Moreover, there are an even unimodular lattice \(N'\) with \(\zeta (N') = N'\), which has roots and whose subspace in <a href="sec-srg88.html#thm:srg88-roots-model">Theorem 4.22</a> is the graph of \(A_X\), and an explicit vector \(\rho \), given by its coordinates \(\psi (\rho )\), such that </p>
+<div class="displaymath" id="a0000000075">
+  \[  N = \{ g \in E: g - k\rho \in N' \text{ and } B(\rho ,g-k\rho )\in \mathbb {Z}\text{ for some } k\in \mathbb {Z}\}   \]
+</div>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#thm:srg88-leech">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/LeechRootless.lean#L29" class="lean_decl">SRG88O5O11.LeechRootless.isometric_leech_of_rootless</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/LeechModel.lean#L709" class="lean_decl">SRG88O5O11.LeechStruct.leech_model</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg88-main_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg88-main" style="display: none">
+    <div class="thm_thmheading">
+      <span class="maintheorem_thmcaption">
+      Theorem
+      </span>
+      <span class="maintheorem_thmlabel">1.2</span><span class="maintheorem_thmtitle">Orders \(5\) and \(11\) for \(\mathrm{srg}(88,27,6,9)\)</span></div>
+    <div class="thm_thmcontent"><p>    Let \(\Gamma \) be a strongly regular graph with parameters \((88,27,6,9)\). Then, \(5 \nmid |\operatorname {Aut}\Gamma |\) and \(11 \nmid |\operatorname {Aut}\Gamma |\). </p>
+</div>
+
+    <a class="latex_link" href="sec-intro.html#thm:srg88-main">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Main.lean#L40" class="lean_decl">SRG88O5O11.five_not_dvd_card_aut</a></li>
+        
+           <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Main.lean#L32" class="lean_decl">SRG88O5O11.eleven_not_dvd_card_aut</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg88-no-conf_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg88-no-conf" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">4.28</span><span class="theorem_thmtitle">No configuration</span></div>
+    <div class="thm_thmcontent"><p>    Suppose that <a href="sec-srg88.html#cert:srg88-search">Certificate 4.27</a> holds. Then, for each of the seven classes \(C\) and each of the \(138\) matrices, with the moving part \(Q\), there is no configuration for \((C,Q)\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#thm:srg88-no-conf">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/ConfSearchAll.lean#L40">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg88-roots-model_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg88-roots-model" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">4.22</span><span class="theorem_thmtitle">The lattices with roots</span></div>
+    <div class="thm_thmcontent"><p>    Suppose that \(N\) has a root. Then, there are roots \(r_1,\ldots ,r_6\) of \(N\) with \(B(r_a,\zeta r_a) = -1\), such that the \(24\) vectors \(\zeta ^jr_a\), for \(0\leq j\leq 3\), span six pairwise orthogonal copies of \(A_4\), and such that the following holds. For \(g\in E\), let \(\psi (g)\in \mathbb {Q}^{24}\) be the vector of the numbers \(\psi (g)_{a,j} = B(g,\zeta ^jr_a)\), and, if \(\psi (g)\) is integral, let \(\kappa (g)\in \mathbb {F}_5^6\) be given by \(\kappa (g)_a = \sum _{j=0}^3(j+1)\psi (g)_{a,j}\). Then, </p>
+<div class="displaymath" id="a0000000073">
+  \[  N = \{ g\in E : \psi (g)\in \mathbb {Z}^{24} \text{ and } \kappa (g)\in C\}   \]
+</div>
+<p> where \(C\subseteq \mathbb {F}_5^6\) is one of two explicit subspaces of dimension \(3\): the graph of a \(3\times 3\) matrix \(A_X\), or the graph of the multiplication by \(2\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#thm:srg88-roots-model">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/BlockCanon.lean#L37">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg88-roots-types_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg88-roots-types" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">4.21</span><span class="theorem_thmtitle">The root system</span></div>
+    <div class="thm_thmcontent"><p>    Suppose that \(N\) has a root. Then, the root system of \(N\) is of type \(A_4^6\) or of type \(E_8^3\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#thm:srg88-roots-types">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/ZetaRoots.lean#L134">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg88-structure_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg88-structure" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">4.19</span><span class="theorem_thmtitle">The structure theorem</span></div>
+    <div class="thm_thmcontent"><p>    There is an even unimodular lattice \(N\) of rank \(24\) in \((E,b)\) with \(L_0\subseteq N\) and \(\zeta (N) = N\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#thm:srg88-structure">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/StructMax.lean#L173">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg88-three-fixed_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg88-three-fixed" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">4.9</span><span class="theorem_thmtitle">Exactly three fixed vertices</span></div>
+    <div class="thm_thmcontent"><p>   An automorphism of order \(5\) of \(\Gamma \) fixes exactly three vertices, and these are pairwise adjacent. </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#thm:srg88-three-fixed">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/FiveRow.lean#L328">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:srg88-venkov_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:srg88-venkov" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">4.20</span><span class="theorem_thmtitle">Venkov: the roots form a design</span></div>
+    <div class="thm_thmcontent"><p>    Let \(N\) be an even unimodular lattice of rank \(24\) and let \(R\) be the set of its roots. Then, \(\sum _{r\in R}B(u,r)B(v,r) = \frac{|R|}{12}B(u,v)\) for all \(u,v \in E\). </p>
+</div>
+
+    <a class="latex_link" href="sec-srg88.html#thm:srg88-venkov">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/VenkovRoots.lean#L62">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+</div>
+</div> <!-- content -->
+</div> <!-- wrapper -->
+<script src="js/jquery.min.js" type="text/javascript"></script>
+
+<script src="js/d3.min.js"></script>
+<script src="js/hpcc.min.js"></script>
+<script src="js/d3-graphviz.js"></script>
+
+<script type="text/javascript">
+const graphContainer = d3.select("#graph");
+const width = graphContainer.node().clientWidth;
+const height = graphContainer.node().clientHeight;
+
+
+graphContainer.graphviz({useWorker: true})
+    .width(width)
+    .height(height)
+    .fit(true)
+    .renderDot(`strict digraph "" {	graph [bgcolor=transparent,		newrank=true	];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	subgraph cluster_common {		graph [color="#B8B8B8",			fontcolor="#555555",			label=Common,			style=rounded		];		"lem:grp-fixed-congruence"	[color=green,			fillcolor="#1CAC78",			label="grp-fixed-congruence",			shape=ellipse,			style=filled];		"lem:max-even"	[color=green,			fillcolor="#1CAC78",			label="max-even",			shape=ellipse,			style=filled];		"lem:cauchy"	[color=green,			fillcolor="#1CAC78",			label=cauchy,			shape=ellipse,			style=filled];		"lem:orbit-matrix"	[color=green,			fillcolor="#1CAC78",			label="orbit-matrix",			shape=ellipse,			style=filled];		"thm:milgram"	[color=green,			fillcolor="#1CAC78",			label=milgram,			shape=ellipse,			style=filled];		"lem:glue"	[color=green,			fillcolor="#1CAC78",			label=glue,			shape=ellipse,			style=filled];		"thm:rank16"	[color=green,			fillcolor="#1CAC78",			label=rank16,			shape=ellipse,			style=filled];		"def:srg"	[color=green,			fillcolor="#B0ECA3",			label=srg,			shape=box,			style=filled];		"def:srg" -> "lem:orbit-matrix"	[style=dashed];		"def:lattice"	[color=green,			fillcolor="#B0ECA3",			label=lattice,			shape=box,			style=filled];		"def:lattice" -> "lem:max-even"	[style=dashed];		"def:lattice" -> "thm:milgram"	[style=dashed];		"def:lattice" -> "lem:glue"	[style=dashed];		"def:lattice" -> "thm:rank16"	[style=dashed];		"lem:idempotent"	[color=green,			fillcolor="#1CAC78",			label=idempotent,			shape=ellipse,			style=filled];	}	subgraph cluster_srg69 {		graph [color="#B8B8B8",			fontcolor="#555555",			label="srg(69,20,7,5)",			style=rounded		];		"lem:srg69-neighbours"	[color=green,			fillcolor="#1CAC78",			label="srg69-neighbours",			shape=ellipse,			style=filled];		"cert:srg69-octads"	[color=green,			label="srg69-octads",			shape=octagon];		"lem:srg69-neighbours" -> "cert:srg69-octads"	[style=dashed];		"lem:srg69-root-pairs"	[color=green,			fillcolor="#1CAC78",			label="srg69-root-pairs",			shape=ellipse,			style=filled];		"lem:srg69-frame"	[color=green,			fillcolor="#1CAC78",			label="srg69-frame",			shape=ellipse,			style=filled];		"lem:srg69-root-pairs" -> "lem:srg69-frame";		"lem:srg69-glue"	[color=green,			fillcolor="#1CAC78",			label="srg69-glue",			shape=ellipse,			style=filled];		"prop:srg69-half"	[color=green,			fillcolor="#1CAC78",			label="srg69-half",			shape=ellipse,			style=filled];		"lem:srg69-glue" -> "prop:srg69-half";		"prop:srg69-no-design"	[color=green,			fillcolor="#1CAC78",			label="srg69-no-design",			shape=ellipse,			style=filled];		"thm:srg69-root-host"	[color=green,			fillcolor="#1CAC78",			label="srg69-root-host",			shape=ellipse,			style=filled];		"prop:srg69-no-design" -> "thm:srg69-root-host";		"thm:srg69-shells"	[color=green,			fillcolor="#1CAC78",			label="srg69-shells",			shape=ellipse,			style=filled];		"thm:srg69-rootless"	[color=green,			fillcolor="#1CAC78",			label="srg69-rootless",			shape=ellipse,			style=filled];		"thm:srg69-shells" -> "thm:srg69-rootless";		"lem:srg69-moments"	[color=green,			fillcolor="#1CAC78",			label="srg69-moments",			shape=ellipse,			style=filled];		"lem:srg69-roots"	[color=green,			fillcolor="#1CAC78",			label="srg69-roots",			shape=ellipse,			style=filled];		"lem:srg69-moments" -> "lem:srg69-roots";		"def:srg69-class-formulas"	[color=green,			fillcolor="#B0ECA3",			label="srg69-class-formulas",			shape=box,			style=filled];		"lem:srg69-moments" -> "def:srg69-class-formulas"	[style=dashed];		"lem:srg69-eight"	[color=green,			fillcolor="#1CAC78",			label="srg69-eight",			shape=ellipse,			style=filled];		"lem:srg69-moments" -> "lem:srg69-eight";		"lem:srg69-short"	[color=green,			fillcolor="#1CAC78",			label="srg69-short",			shape=ellipse,			style=filled];		"lem:srg69-moments" -> "lem:srg69-short";		"lem:srg69-tetrads"	[color=green,			fillcolor="#1CAC78",			label="srg69-tetrads",			shape=ellipse,			style=filled];		"lem:srg69-tetrads" -> "lem:srg69-neighbours";		"lem:srg69-roots" -> "lem:srg69-root-pairs";		"lem:srg69-mod-two"	[color=green,			fillcolor="#1CAC78",			label="srg69-mod-two",			shape=ellipse,			style=filled];		"lem:srg69-mod-two" -> "thm:srg69-rootless";		"fact:srg69-positions"	[color=green,			fillcolor="#1CAC78",			label="srg69-positions",			shape=ellipse,			style=filled];		"prop:srg69-class-sound"	[color=green,			fillcolor="#1CAC78",			label="srg69-class-sound",			shape=ellipse,			style=filled];		"fact:srg69-positions" -> "prop:srg69-class-sound";		"def:srg69-vectors"	[color=green,			fillcolor="#B0ECA3",			label="srg69-vectors",			shape=box,			style=filled];		"lem:srg69-space"	[color=green,			fillcolor="#1CAC78",			label="srg69-space",			shape=ellipse,			style=filled];		"def:srg69-vectors" -> "lem:srg69-space"	[style=dashed];		"thm:srg69-det8"	[color=green,			fillcolor="#1CAC78",			label="srg69-det8",			shape=ellipse,			style=filled];		"prop:srg69-half" -> "thm:srg69-det8";		"lem:srg69-octad-counts"	[color=green,			fillcolor="#1CAC78",			label="srg69-octad-counts",			shape=ellipse,			style=filled];		"lem:srg69-octad-counts" -> "lem:srg69-tetrads";		"def:srg69-class-formulas" -> "prop:srg69-class-sound"	[style=dashed];		"cert:srg69-classes"	[color=green,			label="srg69-classes",			shape=octagon];		"def:srg69-class-formulas" -> "cert:srg69-classes"	[style=dashed];		"prop:srg69-hosts"	[color=green,			fillcolor="#1CAC78",			label="srg69-hosts",			shape=ellipse,			style=filled];		"lem:srg69-eight" -> "prop:srg69-hosts";		"lem:srg69-signature"	[color=green,			fillcolor="#1CAC78",			label="srg69-signature",			shape=ellipse,			style=filled];		"lem:srg69-signature" -> "prop:srg69-hosts";		"prop:srg69-design"	[color=green,			fillcolor="#1CAC78",			label="srg69-design",			shape=ellipse,			style=filled];		"prop:srg69-design" -> "thm:srg69-root-host";		"prop:srg69-class-sound" -> "thm:srg69-det8";		"def:srg69-config-2z"	[color=green,			fillcolor="#B0ECA3",			label="srg69-config-2z",			shape=box,			style=filled];		"def:srg69-config-2z" -> "prop:srg69-half"	[style=dashed];		"def:srg69-config-2z" -> "def:srg69-class-formulas"	[style=dashed];		"def:srg69-config-2z" -> "lem:srg69-short"	[style=dashed];		"lem:srg69-frame" -> "prop:srg69-design";		"thm:srg69-main"	[color=green,			fillcolor="#E4DAF2",			label="srg69-main",			shape=doublecircle,			style=filled];		"thm:srg69-rootless" -> "thm:srg69-main";		"lem:srg69-u"	[color=green,			fillcolor="#1CAC78",			label="srg69-u",			shape=ellipse,			style=filled];		"lem:srg69-u" -> "lem:srg69-moments";		"lem:srg69-u" -> "prop:srg69-half";		"thm:srg69-det8" -> "thm:srg69-main";		"def:srg69-configuration"	[color=green,			fillcolor="#B0ECA3",			label="srg69-configuration",			shape=box,			style=filled];		"def:srg69-configuration" -> "def:srg69-config-2z"	[style=dashed];		"def:srg69-octad-design"	[color=green,			fillcolor="#B0ECA3",			label="srg69-octad-design",			shape=box,			style=filled];		"def:srg69-octad-design" -> "lem:srg69-octad-counts"	[style=dashed];		"prop:srg69-hosts" -> "thm:srg69-main";		"lem:srg69-space" -> "lem:srg69-u";		"thm:srg69-venkov"	[color=green,			fillcolor="#1CAC78",			label="srg69-venkov",			shape=ellipse,			style=filled];		"thm:srg69-venkov" -> "lem:srg69-root-pairs";		"thm:srg69-root-host" -> "thm:srg69-rootless";		"cert:srg69-classes" -> "thm:srg69-det8";		"lem:srg69-short" -> "fact:srg69-positions"	[style=dashed];		"cert:srg69-octads" -> "prop:srg69-no-design";		"prop:srg69-mass"	[color=green,			fillcolor="#1CAC78",			label="srg69-mass",			shape=ellipse,			style=filled];		"prop:srg69-mass" -> "thm:srg69-det8";		"fact:srg69-aut"	[color=green,			fillcolor="#1CAC78",			label="srg69-aut",			shape=ellipse,			style=filled];		"fact:srg69-aut" -> "thm:srg69-det8";		"fact:srg69-distinct"	[color=green,			fillcolor="#1CAC78",			label="srg69-distinct",			shape=ellipse,			style=filled];		"fact:srg69-distinct" -> "thm:srg69-det8";		"lem:srg69-golay"	[color=green,			fillcolor="#1CAC78",			label="srg69-golay",			shape=ellipse,			style=filled];		"lem:srg69-golay" -> "thm:srg69-root-host";	}	subgraph cluster_srg88 {		graph [color="#B8B8B8",			fontcolor="#555555",			label="srg(88,27,6,9), orders 5 and 11",			style=rounded		];		"def:srg88-conf"	[color=green,			fillcolor="#B0ECA3",			label="srg88-conf",			shape=box,			style=filled];		"cert:srg88-search"	[color=green,			label="srg88-search",			shape=octagon];		"def:srg88-conf" -> "cert:srg88-search"	[style=dashed];		"prop:srg88-graph-conf"	[color=green,			fillcolor="#1CAC78",			label="srg88-graph-conf",			shape=ellipse,			style=filled];		"def:srg88-conf" -> "prop:srg88-graph-conf"	[style=dashed];		"lem:srg88-large-primes"	[color=green,			fillcolor="#1CAC78",			label="srg88-large-primes",			shape=ellipse,			style=filled];		"thm:srg88-eleven"	[color=green,			fillcolor="#1CAC78",			label="srg88-eleven",			shape=ellipse,			style=filled];		"lem:srg88-large-primes" -> "thm:srg88-eleven";		"fact:srg88-census11"	[color=green,			fillcolor="#1CAC78",			label="srg88-census11",			shape=ellipse,			style=filled];		"fact:srg88-search11"	[color=green,			fillcolor="#1CAC78",			label="srg88-search11",			shape=ellipse,			style=filled];		"fact:srg88-census11" -> "fact:srg88-search11"	[style=dashed];		"lem:srg88-rank3"	[color=green,			fillcolor="#1CAC78",			label="srg88-rank3",			shape=ellipse,			style=filled];		"lem:srg88-rank3" -> "fact:srg88-census11"	[style=dashed];		"thm:srg88-leech"	[color=green,			fillcolor="#1CAC78",			label="srg88-leech",			shape=ellipse,			style=filled];		"fact:srg88-lagr-orbits"	[color=green,			fillcolor="#1CAC78",			label="srg88-lagr-orbits",			shape=ellipse,			style=filled];		"thm:srg88-leech" -> "fact:srg88-lagr-orbits"	[style=dashed];		"lem:srg88-census-dual"	[color=green,			fillcolor="#1CAC78",			label="srg88-census-dual",			shape=ellipse,			style=filled];		"lem:srg88-no-five"	[color=green,			fillcolor="#1CAC78",			label="srg88-no-five",			shape=ellipse,			style=filled];		"lem:srg88-census-dual" -> "lem:srg88-no-five"	[style=dashed];		"lem:srg88-census-unimodular"	[color=green,			fillcolor="#1CAC78",			label="srg88-census-unimodular",			shape=ellipse,			style=filled];		"cert:srg88-census-e8"	[color=green,			label="srg88-census-e8",			shape=octagon];		"lem:srg88-census-unimodular" -> "cert:srg88-census-e8"	[style=dashed];		"cert:srg88-census-a2e7"	[color=green,			label="srg88-census-a2e7",			shape=octagon];		"lem:srg88-census-unimodular" -> "cert:srg88-census-a2e7"	[style=dashed];		"thm:srg88-roots-model"	[color=green,			fillcolor="#1CAC78",			label="srg88-roots-model",			shape=ellipse,			style=filled];		"thm:srg88-roots-model" -> "thm:srg88-leech"	[style=dashed];		"fact:srg88-search11" -> "thm:srg88-eleven";		"thm:srg88-structure"	[color=green,			fillcolor="#1CAC78",			label="srg88-structure",			shape=ellipse,			style=filled];		"lem:srg88-lagrangian"	[color=green,			fillcolor="#1CAC78",			label="srg88-lagrangian",			shape=ellipse,			style=filled];		"thm:srg88-structure" -> "lem:srg88-lagrangian"	[style=dashed];		"def:srg88-census-lattice"	[color=green,			fillcolor="#B0ECA3",			label="srg88-census-lattice",			shape=box,			style=filled];		"def:srg88-census-lattice" -> "lem:srg88-census-dual"	[style=dashed];		"lem:srg88-no-five" -> "lem:srg88-census-unimodular"	[style=dashed];		"lem:srg88-no-five" -> "thm:srg88-structure";		"thm:srg88-census"	[color=green,			fillcolor="#1CAC78",			label="srg88-census",			shape=ellipse,			style=filled];		"cert:srg88-census-e8" -> "thm:srg88-census";		"lem:srg88-block"	[color=green,			fillcolor="#1CAC78",			label="srg88-block",			shape=ellipse,			style=filled];		"lem:srg88-block" -> "lem:srg88-rank3"	[style=dashed];		"lem:srg88-positivity"	[color=green,			fillcolor="#1CAC78",			label="srg88-positivity",			shape=ellipse,			style=filled];		"lem:srg88-block" -> "lem:srg88-positivity"	[style=dashed];		"thm:srg88-no-conf"	[color=green,			fillcolor="#1CAC78",			label="srg88-no-conf",			shape=ellipse,			style=filled];		"thm:srg88-five"	[color=green,			fillcolor="#1CAC78",			label="srg88-five",			shape=ellipse,			style=filled];		"thm:srg88-no-conf" -> "thm:srg88-five";		"thm:srg88-venkov"	[color=green,			fillcolor="#1CAC78",			label="srg88-venkov",			shape=ellipse,			style=filled];		"thm:srg88-roots-types"	[color=green,			fillcolor="#1CAC78",			label="srg88-roots-types",			shape=ellipse,			style=filled];		"thm:srg88-venkov" -> "thm:srg88-roots-types"	[style=dashed];		"lem:srg88-k5"	[color=green,			fillcolor="#1CAC78",			label="srg88-k5",			shape=ellipse,			style=filled];		"lem:srg88-orbit-types"	[color=green,			fillcolor="#1CAC78",			label="srg88-orbit-types",			shape=ellipse,			style=filled];		"lem:srg88-k5" -> "lem:srg88-orbit-types"	[style=dashed];		"thm:srg88-main"	[color=green,			fillcolor="#E4DAF2",			label="srg88-main",			shape=doublecircle,			style=filled];		"lem:srg88-orbit-types" -> "lem:srg88-census-dual"	[style=dashed];		"lem:srg88-frame"	[color=green,			fillcolor="#1CAC78",			label="srg88-frame",			shape=ellipse,			style=filled];		"lem:srg88-orbit-types" -> "lem:srg88-frame"	[style=dashed];		"cert:srg88-census-a2e7" -> "thm:srg88-census";		"thm:srg88-five" -> "thm:srg88-main";		"lem:srg88-lagrangian" -> "fact:srg88-lagr-orbits"	[style=dashed];		"cert:srg88-search" -> "thm:srg88-no-conf";		"lem:srg88-positivity" -> "fact:srg88-search11"	[style=dashed];		"fact:srg88-lagr-orbits" -> "prop:srg88-graph-conf";		"thm:srg88-eleven" -> "thm:srg88-main";		"def:srg88-L0"	[color=green,			fillcolor="#B0ECA3",			label="srg88-L0",			shape=box,			style=filled];		"def:srg88-L0" -> "thm:srg88-structure"	[style=dashed];		"lem:srg88-frame" -> "def:srg88-L0"	[style=dashed];		"prop:srg88-graph-conf" -> "thm:srg88-five";		"thm:srg88-roots-types" -> "thm:srg88-roots-model"	[style=dashed];		"thm:srg88-census" -> "prop:srg88-graph-conf"	[style=dashed];		"thm:srg88-three-fixed"	[color=green,			fillcolor="#1CAC78",			label="srg88-three-fixed",			shape=ellipse,			style=filled];		"thm:srg88-three-fixed" -> "def:srg88-census-lattice"	[style=dashed];		"thm:srg88-three-fixed" -> "lem:srg88-orbit-types"	[style=dashed];		"lem:srg88-edge-bound"	[color=green,			fillcolor="#1CAC78",			label="srg88-edge-bound",			shape=ellipse,			style=filled];		"lem:srg88-edge-bound" -> "thm:srg88-three-fixed";	}	subgraph layout_anchors {		graph [rank=same];		layout_srg69	[height=0,			label="",			shape=point,			style=invis,			width=0];		layout_srg88	[height=0,			label="",			shape=point,			style=invis,			width=0];	}	"lem:grp-fixed-congruence" -> "lem:srg88-large-primes";	"lem:grp-fixed-congruence" -> "thm:srg88-three-fixed";	layout_floor	[height=0,		label="",		shape=point,		style=invis,		width=0];	"lem:grp-fixed-congruence" -> layout_floor	[style=invis];	"lem:max-even" -> "lem:srg88-no-five"	[style=dashed];	"lem:max-even" -> "prop:srg69-hosts";	"lem:max-even" -> layout_floor	[style=invis];	"lem:cauchy" -> "thm:srg88-five";	"lem:cauchy" -> "thm:srg88-eleven";	"lem:cauchy" -> layout_floor	[style=invis];	"lem:orbit-matrix" -> "fact:srg88-census11"	[style=dashed];	"lem:orbit-matrix" -> layout_floor	[style=invis];	"thm:milgram" -> "lem:srg88-no-five"	[style=dashed];	"thm:milgram" -> "prop:srg69-hosts";	"thm:milgram" -> layout_floor	[style=invis];	"lem:glue" -> "lem:srg88-census-unimodular"	[style=dashed];	"lem:glue" -> layout_floor	[style=invis];	"thm:rank16" -> "lem:srg88-no-five"	[style=dashed];	"thm:rank16" -> layout_floor	[style=invis];	"def:srg" -> "def:srg69-configuration"	[style=dashed];	"def:srg" -> layout_floor	[style=invis];	"def:lattice" -> "lem:srg69-glue"	[style=dashed];	"def:lattice" -> "thm:srg69-shells"	[style=dashed];	"def:lattice" -> "lem:srg69-mod-two"	[style=dashed];	"def:lattice" -> "def:srg69-vectors"	[style=dashed];	"def:lattice" -> "thm:srg88-venkov"	[style=dashed];	"def:lattice" -> "thm:srg69-venkov"	[style=dashed];	"def:lattice" -> layout_floor	[style=invis];	"lem:idempotent" -> "lem:srg88-rank3";	"lem:idempotent" -> "lem:srg69-space";	"lem:idempotent" -> layout_floor	[style=invis];	layout_floor -> layout_srg69	[style=invis];	layout_floor -> layout_srg88	[style=invis];	layout_srg69 -> "lem:srg69-glue"	[style=invis,		weight=0];	layout_srg69 -> "thm:srg69-shells"	[style=invis,		weight=0];	layout_srg69 -> "lem:srg69-mod-two"	[style=invis,		weight=0];	layout_srg69 -> "def:srg69-vectors"	[style=invis,		weight=0];	layout_srg69 -> "lem:srg69-signature"	[style=invis,		weight=0];	layout_srg69 -> "def:srg69-configuration"	[style=invis,		weight=0];	layout_srg69 -> "def:srg69-octad-design"	[style=invis,		weight=0];	layout_srg69 -> "thm:srg69-venkov"	[style=invis,		weight=0];	layout_srg69 -> "prop:srg69-mass"	[style=invis,		weight=0];	layout_srg69 -> "fact:srg69-aut"	[style=invis,		weight=0];	layout_srg69 -> "fact:srg69-distinct"	[style=invis,		weight=0];	layout_srg69 -> "lem:srg69-golay"	[style=invis,		weight=0];	layout_srg69 -> layout_srg88	[style=invis];	layout_srg88 -> "def:srg88-conf"	[style=invis,		weight=0];	layout_srg88 -> "lem:srg88-large-primes"	[style=invis,		weight=0];	layout_srg88 -> "lem:srg88-block"	[style=invis,		weight=0];	layout_srg88 -> "thm:srg88-venkov"	[style=invis,		weight=0];	layout_srg88 -> "lem:srg88-k5"	[style=invis,		weight=0];	layout_srg88 -> "lem:srg88-edge-bound"	[style=invis,		weight=0];}`)
+    .on("end", interactive);
+
+latexLabelEscaper = function(label) {
+  return label.replace(/\./g, '\\.').replace(/:/g, '\\:')
+}
+
+clickNode = function() {
+  $("#statements div").hide()
+  var node_id = $('text', this).text();
+  $('.thm').hide();
+  $('#'+latexLabelEscaper(node_id)).show().children().show();
+}
+function interactive() {
+    $("span#legend_title").on("click", function () {
+           $(this).siblings('dl').toggle();
+        })
+
+    d3.selectAll('.node')
+        .attr('pointer-events', 'fill')
+        .on('click', function () {
+           var title = d3.select(this).selectAll('title').text().trim();
+           $('#statements > div').hide()
+           $('.thm').hide();
+           $('#'+latexLabelEscaper(title)+'_modal').show().children().show().children().show();
+           $('#statements').show()
+        });
+
+    d3.selectAll('.dep-closebtn').on('click', function() {
+        var modal =
+            d3.select(this).node().parentNode.parentNode.parentNode ;
+        d3.select(modal).style('display', 'none');
+    });
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The parameters \((88,27,6,9)\): no automorphism of order five or eleven</title>
+<link rel="prev" href="sec-srg69.html" title="The parameters : no strongly regular graph" />
+<link rel="up" href="index.html" title="Blueprint" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Blueprint</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sec-intro.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sec-intro.html#a0000000004"><span class="toc_ref"></span> <span class="toc_entry">The method.</span></a>
+ </li>
+<li class="">
+  <a href="sec-intro.html#a0000000005"><span class="toc_ref"></span> <span class="toc_entry">How to read this document.</span></a>
+ </li>
+<li class="">
+  <a href="sec-intro.html#a0000000006"><span class="toc_ref"></span> <span class="toc_entry">Organisation.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sec-common.html"><span class="toc_ref">2</span> <span class="toc_entry">Common notions and tools</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sec-common.html#ssec:common-srg"><span class="toc_ref">2.1</span> <span class="toc_entry">Strongly regular graphs and their automorphisms</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#ssec:common-perm"><span class="toc_ref">2.2</span> <span class="toc_entry">Permutations of prime order</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#ssec:common-orbit"><span class="toc_ref">2.3</span> <span class="toc_entry">Orbit matrices</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#sec:cnf"><span class="toc_ref">2.4</span> <span class="toc_entry">Formulas and certificates</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#ssec:common-linalg"><span class="toc_ref">2.5</span> <span class="toc_entry">A fact of linear algebra</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#ssec:common-lattices"><span class="toc_ref">2.6</span> <span class="toc_entry">Lattices</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sec-srg69.html"><span class="toc_ref">3</span> <span class="toc_entry">The parameters \((69,20,7,5)\): no strongly regular graph</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sec-srg69.html#ssec:srg69-vectors"><span class="toc_ref">3.1</span> <span class="toc_entry">The vectors of the vertices</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-hosts"><span class="toc_ref">3.2</span> <span class="toc_entry">A maximal even lattice, and two cases</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-roots"><span class="toc_ref">3.3</span> <span class="toc_entry">Even unimodular lattices with roots</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-octads"><span class="toc_ref">3.4</span> <span class="toc_entry">No design of octads</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-leech"><span class="toc_ref">3.5</span> <span class="toc_entry">Even unimodular lattices without roots</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-genus"><span class="toc_ref">3.6</span> <span class="toc_entry">Lattices with the discriminant form \(q_8\)</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-catalogue"><span class="toc_ref">3.7</span> <span class="toc_entry">The odd unimodular lattices of rank \(25\)</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-positions"><span class="toc_ref">3.8</span> <span class="toc_entry">The positions of the root and of \(z\)</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-classes"><span class="toc_ref">3.9</span> <span class="toc_entry">Six classes of positions</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#a0000000007"><span class="toc_ref">3.10</span> <span class="toc_entry">The proof of <a href="sec-intro.html#thm:srg69-main">Theorem 1.1</a></span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-rests"><span class="toc_ref">3.11</span> <span class="toc_entry">What the proof rests on, and the proof of Kovaľ</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sec-srg88.html"><span class="toc_ref">4</span> <span class="toc_entry">The parameters \((88,27,6,9)\): no automorphism of order five or eleven</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sec-srg88.html#ssec:srg88-large"><span class="toc_ref">4.1</span> <span class="toc_entry">Automorphisms of prime order at least eleven</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-eleven"><span class="toc_ref">4.2</span> <span class="toc_entry">The prime eleven</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-fixed"><span class="toc_ref">4.3</span> <span class="toc_entry">The prime five: three fixed vertices</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-census"><span class="toc_ref">4.4</span> <span class="toc_entry">The census of orbit matrices</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-structure"><span class="toc_ref">4.5</span> <span class="toc_entry">The lattice of the moving orbits</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-niemeier"><span class="toc_ref">4.6</span> <span class="toc_entry">Even unimodular lattices of rank \(24\) with an automorphism of order five</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-lagr"><span class="toc_ref">4.7</span> <span class="toc_entry">Lagrangians and the seven classes</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-search"><span class="toc_ref">4.8</span> <span class="toc_entry">The search and the proof of <a href="sec-intro.html#thm:srg88-main">Theorem 1.2</a></span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="sec:srg88">4 The parameters \((88,27,6,9)\): no automorphism of order five or eleven</h1>
+
+<p>In this section, we prove <a href="sec-intro.html#thm:srg88-main">Theorem 1.2</a>. Throughout, \(\Gamma \) is an \(\mathrm{srg}(88,27,6,9)\) with vertex set \(V\) and adjacency matrix \(A\). By <a href="sec-common.html#lem:srg-matrix">Lemma 2.1</a>, the eigenvalues of \(A\) are \(27\), \(3\) and \(-6\), with multiplicities \(1\), \(55\) and \(32\), and on the orthogonal complement of the all-ones vector we have \((A - 3)(A+6) = 0\). </p>
+<p>The two primes are treated in different ways. For the prime \(11\), an automorphism has no fixed vertex, and the graph is described by \(64\) subsets of \(\mathbb {Z}/11\). The search for these subsets is carried out by a program whose correctness is proved in Lean and which is evaluated by the kernel of Lean, so this part has no certificate (<a href="sec-srg88.html#ssec:srg88-eleven">Section 4.2</a>). For the prime \(5\), we first show that an automorphism has exactly three fixed vertices (<a href="sec-srg88.html#ssec:srg88-fixed">Section 4.3</a>). Then, the orbit matrix is one of \(138\) matrices (<a href="sec-srg88.html#ssec:srg88-census">Section 4.4</a>), the moving orbits give \(85\) vectors in an even unimodular lattice of rank \(24\) on which the automorphism acts without nonzero fixed vectors (<a href="sec-srg88.html#ssec:srg88-structure">Section 4.5</a>), such a lattice with its automorphism is one of three explicit ones (<a href="sec-srg88.html#ssec:srg88-niemeier">Section 4.6</a>), and a search in \(17\) sublattices of these three lattices finds no system of vectors with the required inner products (<a href="sec-srg88.html#ssec:srg88-lagr">Section 4.7</a> and <a href="sec-srg88.html#ssec:srg88-search">Section 4.8</a>). </p>
+<h2 id="ssec:srg88-large">4.1 Automorphisms of prime order at least eleven</h2>
+
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg88-large-primes">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.1</span>
+    <span class="lemma_thmtitle">Prime orders at least \(11\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#lem:srg88-large-primes">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000052"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/FixedPoints.lean#L225" class="lean_decl">SRG88O5O11.order_cases</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\sigma \in \operatorname {Aut}\Gamma \) be an automorphism of prime order \(p \geq 11\), with \(\varphi \) fixed vertices. Then, either \(p = 11\) and \(\varphi = 0\), or \(p = 17\) and \(\varphi = 3\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000052">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> First, a moved vertex \(x\) has at most one fixed neighbour: two distinct fixed neighbours \(u, v\) of \(x\) would have the \(p \geq 11\) vertices \(\sigma ^i(x)\) as common neighbours, whereas two distinct vertices have at most \(9\) common neighbours. Second, every fixed vertex \(u\) has a moved neighbour. Otherwise, take a moved vertex \(x\). It is not adjacent to \(u\), so \(u\) and \(x\) have \(9\) common neighbours, all of which are fixed, as they are neighbours of \(u\). This contradicts the first statement. </p>
+<p>Suppose that \(\varphi {\gt} 0\). The moved neighbours of a fixed vertex form a nonempty union of cycles of \(\sigma \), so \(p \leq 27\), and they are at least \(p\) in number. By the first statement, the sets of moved neighbours of distinct fixed vertices are disjoint. Hence, \(p\varphi \leq 88 - \varphi \). Together with \(\varphi \equiv 88 \pmod p\) (q.v.&#160;<a href="sec-common.html#lem:grp-fixed-congruence">Lemma 2.3</a>), this excludes \(p = 11, 13, 19, 23\) and leaves \(\varphi = 3\) for \(p = 17\). If \(\varphi = 0\), then \(p \mid 88\), so \(p = 11\). </p>
+
+  </div>
+</div>
+<p>In particular, no prime \(p \geq 11\) other than \(11\) and \(17\) divides \(|\operatorname {Aut}\Gamma |\), and an automorphism of order \(11\) has no fixed vertex. </p>
+<h2 id="ssec:srg88-eleven">4.2 The prime eleven</h2>
+
+<p>Let \(\sigma \in \operatorname {Aut}\Gamma \) be an automorphism of order \(11\). By <a href="sec-srg88.html#lem:srg88-large-primes">Lemma 4.1</a>, it has \(8\) orbits of length \(11\). We choose a base vertex in every orbit. This identifies \(V\) with \([8]\times \mathbb {Z}/11\), in such a way that \(\sigma (i,a) = (i,a+1)\). We say that \(\Gamma \) is in <i class="itshape">standard form</i>. For \(i,j\in [8]\), let </p>
+<div class="displaymath" id="a0000000053">
+  \[  D_{ij} = \{  d \in \mathbb {Z}/11 : (i,0)\sim (j,d)\}   \]
+</div>
+<p> Since \(\sigma \) is an automorphism, we have \((i,a)\sim (j,b)\) if and only if \(b - a\in D_{ij}\). So, the graph is described by the \(64\) sets \(D_{ij}\), the <i class="itshape">blocks</i>, which satisfy \(D_{ji} = -D_{ij}\) and \(0\notin D_{ii}\). The orbit matrix is \(Q_{ij} = |D_{ij}|\). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg88-block">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.2</span>
+    <span class="lemma_thmtitle">The equation of the block matrix</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#lem:srg88-block">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000054"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/BlockForm.lean#L102" class="lean_decl">SRG88O5O11.blockHat_sq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(K\) be a field and let \(\chi : \mathbb {Z}/11 \rightarrow K^\times \) be a non-trivial character. Let \(B_\chi \) be the \(8\times 8\) matrix over \(K\) with the entries \((B_\chi )_{ij} = \sum _{d\in D_{ij}}\chi (d)\). Then, \(B_\chi ^2 = 18 - 3B_\chi \). Equivalently, the matrix \(M_\chi = 3 - B_\chi \) satisfies \(M_\chi ^2 = 9M_\chi \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000054">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Let \(F\) be the linear map which sends \(v\in K^8\) to the function \((j,d)\mapsto \chi (d)v_j\) on \(V\). Then, \((AFv)(i,a) = \sum _j\sum _{e \in D_{ij}} \chi (a+e)v_j = (FB_\chi v)(i,a)\), so \(AF = FB_\chi \). Moreover, \(JF = 0\), because \(\chi \) is non-trivial, and \(F\) is injective. By <a href="sec-common.html#lem:srg-matrix">Lemma 2.1</a>, we have \(FB_\chi ^2 = A^2F = (18 - 3A + 9J)F = F(18 - 3B_\chi )\). </p>
+
+  </div>
+</div>
+<p>The search for the blocks uses two consequences of <a href="sec-srg88.html#lem:srg88-block">Lemma 4.2</a>: one over a finite field, which bounds the rank of \(M_\chi \), and one over the complex numbers, where \(M_\chi \) is positive semidefinite. </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg88-rank3">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.3</span>
+    <span class="lemma_thmtitle">Rank three</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#lem:srg88-rank3">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000055"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#lem:srg88-block">Lemma 4.2</a></li>
+          
+          <li><a href="sec-common.html#lem:idempotent">Lemma 2.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/RankThree.lean#L385" class="lean_decl">SRG88O5O11.rank_Emat</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/RankThree.lean#L410" class="lean_decl">SRG88O5O11.minor_eq_zero</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(K = \mathbb {F}_{67}\), in which \(64\) has multiplicative order \(11\), and let \(\chi _k(d) = 64^{kd}\) for \(k\in \mathbb {Z}/11\). Then: </p>
+<ol class="enumerate">
+  <li><p>Every nonzero \(d\in \mathbb {Z}/11\) lies in exactly three of the eight sets \(D_{ii}\). </p>
+</li>
+  <li><p>For every \(k\neq 0\), the matrix \(M_{\chi _k}\) has rank \(3\) over \(\mathbb {F}_{67}\). In particular, all of its \(4\times 4\) minors vanish. </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000055">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> In \(\mathbb {F}_{67}\), we have \(9\cdot 15 = 1\), so \(E_k = 15M_{\chi _k}\) is idempotent, by <a href="sec-srg88.html#lem:srg88-block">Lemma 4.2</a>. By <a href="sec-common.html#lem:idempotent">Lemma 2.6</a>, its trace is its rank, which is one of the numbers \(0,\ldots ,8\). The trace is \(15(24 - \sum _{d} c_d\, \chi _k(d))\), where \(c_d\) is the number of indices \(i\) with \(d\in D_{ii}\). We have \(c_0 = 0\) and \(c_{-d} = c_d\leq 8\). A finite check of the \(9^5\) possible values of \((c_1,\ldots ,c_5)\) shows that the five traces for \(k = 1,\ldots ,5\) all lie in \(\{ 0,\ldots ,8\} \) only for \((3,3,3,3,3)\), and then every trace is \(3\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg88-positivity">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.4</span>
+    <span class="lemma_thmtitle">Positivity</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#lem:srg88-positivity">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000056"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#lem:srg88-block">Lemma 4.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Positivity.lean#L152" class="lean_decl">SRG88O5O11.det_submatrix_Mmat_nonneg</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Witness.lean#L108" class="lean_decl">SRG88O5O11.witness_nonneg</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(\zeta \in \mathbb {C}\) be a primitive \(11\)th root of unity, and let \(\chi _k(d) = \zeta ^{kd}\). </p>
+<ol class="enumerate">
+  <li><p>For \(k\neq 0\), every principal minor of \(M_{\chi _k}\) and of \(9 - M_{\chi _k}\) is a non-negative real number. </p>
+</li>
+  <li><p>Let \(\beta \) and \(\mu \) be elements of the group ring \(\mathbb {Z}[\mathbb {Z}/11]\), such that \(\chi _k(\mu )\) is a non-negative real number for every \(k \neq 0\). Let \(\beta ^*\) be the image of \(\beta \) under the inversion of the group. Then, \(11\cdot (\beta \beta ^*\mu )_0 \geq \chi _0(\beta \beta ^*)\, \chi _0(\mu )\), where \((\cdot )_0\) denotes the coefficient of \(0\in \mathbb {Z}/11\). </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000056">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The matrix \(M_{\chi _k}\) is Hermitian, because \(D_{ji} = -D_{ij}\), and it satisfies \(M^2 = 9M\), so its eigenvalues are \(0\) and \(9\). Hence, \(M_{\chi _k}\) and \(9 - M_{\chi _k}\) are positive semidefinite. For the second part, the sum of the values of an element of the group ring at all characters is \(11\) times its coefficient at \(0\). So, \(11(\beta \beta ^*\mu )_0 = \sum _k |\chi _k(\beta )|^2\chi _k(\mu )\), and all terms with \(k\neq 0\) are non-negative. </p>
+
+  </div>
+</div>
+<p>A principal minor of \(M_\chi \) is the value at \(\chi \) of an element \(\mu \) of the group ring, which is computed from the blocks. So, the second part of <a href="sec-srg88.html#lem:srg88-positivity">Lemma 4.4</a> turns the positivity of the minors into inequalities between integers, one for each choice of \(\beta \), which a program can test. </p>
+<div class="fact_thmwrapper theorem-style-plain" id="fact:srg88-census11">
+  <div class="fact_thmheading">
+    <span class="fact_thmcaption">
+    Fact
+    </span>
+    <span class="fact_thmlabel">4.5</span>
+    <span class="fact_thmtitle">The orbit matrices for the prime \(11\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#fact:srg88-census11">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-common.html#lem:orbit-matrix">Lemma 2.4</a></li>
+          
+          <li><a href="sec-srg88.html#lem:srg88-rank3">Lemma 4.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusSound.lean#L281" class="lean_decl">SRG88O5O11.census_sound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="fact_thmcontent">
+  <p>    After a renumbering of the orbits, the orbit matrix of \(\sigma \) is one of two explicit \(8\times 8\) matrices \(Q^{(1)}\) and \(Q^{(3)}\). </p>
+
+  </div>
+</div>
+<p>The orbit matrix \(Q\) is symmetric with row sums \(27\), it satisfies \(Q^2 = 18 - 3Q+99J\) by <a href="sec-common.html#lem:orbit-matrix">Lemma 2.4</a>, and its trace is \(30\) by the first part of <a href="sec-srg88.html#lem:srg88-rank3">Lemma 4.3</a>. A program enumerates, row by row, all matrices with these properties, up to the numbering. Its soundness is proved in Lean, and it is evaluated by the kernel. </p>
+<div class="fact_thmwrapper theorem-style-plain" id="fact:srg88-search11">
+  <div class="fact_thmheading">
+    <span class="fact_thmcaption">
+    Fact
+    </span>
+    <span class="fact_thmlabel">4.6</span>
+    <span class="fact_thmtitle">No graph in standard form</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#fact:srg88-search11">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#fact:srg88-census11">Fact 4.5</a></li>
+          
+          <li><a href="sec-srg88.html#lem:srg88-rank3">Lemma 4.3</a></li>
+          
+          <li><a href="sec-srg88.html#lem:srg88-positivity">Lemma 4.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/ElevenAssembly.lean#L273" class="lean_decl">SRG88O5O11.noStandardGraph_of_kchecks</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="fact_thmcontent">
+  <p>    There is no strongly regular graph with parameters \((88,27,6,9)\) on the vertex set \([8]\times \mathbb {Z}/11\) which is invariant under the shift \((i,a)\mapsto (i,a+1)\). </p>
+
+  </div>
+</div>
+<p><a href="sec-srg88.html#fact:srg88-search11">Fact 4.6</a> is established by a search over the blocks, for each of the two orbit matrices. Symmetry is used first: the multiplication of \(\mathbb {Z}/11\) by a unit maps a graph in standard form to a graph in standard form, another choice of the base vertices translates the blocks, and orbits with equal rows of \(Q\) can be exchanged. So, the block \(D_{00}\) may be taken from two representatives, the blocks \(D_{0t}\) may be taken least among their translates, and the blocks of interchangeable orbits may be taken in increasing order. This leaves \(240\) cases for the first three blocks of each matrix. In each case, the candidates for the remaining blocks are filtered by the inequalities of <a href="sec-srg88.html#lem:srg88-positivity">Lemma 4.4</a> for two and three orbits, and by the vanishing of the \(4\times 4\) minors over \(\mathbb {F}_{67}\) for four orbits (q.v.&#160;<a href="sec-srg88.html#lem:srg88-rank3">Lemma 4.3</a>). No candidate survives. The search is a Lean program on natural numbers. The theorem that a graph in standard form would survive every test is proved in Lean, and the runs of the program are evaluated by the kernel of Lean (about four core-hours). </p>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:srg88-eleven">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4.7</span>
+    <span class="theorem_thmtitle">The prime \(11\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#thm:srg88-eleven">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000057"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Main.lean#L32" class="lean_decl">SRG88O5O11.eleven_not_dvd_card_aut</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   We have \(11\nmid |\operatorname {Aut}\Gamma |\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000057">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> By <a href="sec-common.html#lem:cauchy">Lemma 2.2</a>, it suffices to exclude an automorphism of order \(11\). Such an automorphism has no fixed vertex, by <a href="sec-srg88.html#lem:srg88-large-primes">Lemma 4.1</a>, so \(\Gamma \) is isomorphic to a graph in standard form, which contradicts <a href="sec-srg88.html#fact:srg88-search11">Fact 4.6</a>. </p>
+
+  </div>
+</div>
+<h2 id="ssec:srg88-fixed">4.3 The prime five: three fixed vertices</h2>
+
+<p>For the rest of this section, \(\sigma \in \operatorname {Aut}\Gamma \) is an automorphism of order \(5\), with \(\varphi \) fixed vertices. By <a href="sec-common.html#lem:grp-fixed-congruence">Lemma 2.3</a>, we have \(\varphi \equiv 3\pmod5\). For a set \(S\) of vertices and a vertex \(v\), we write \(d_S(v) = |N(v)\cap S|\). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg88-edge-bound">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.8</span>
+    <span class="lemma_thmtitle">Edges inside a set of vertices</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#lem:srg88-edge-bound">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000058"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Hoffman.lean#L98" class="lean_decl">SRG88O5O11.sum_nbrIn_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(S\) be a set of \(f\) vertices of \(\Gamma \). Then, \(11\sum _{v\in S} d_S(v) \leq 33f + 3f^2\). Moreover, for every vertex \(v\), we have \(\sum _{u\sim v} d_S(u) = 9f + 18[v\in S] - 3d_S(v)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000058">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Let \(y = 88\chi _S - f\mathbf{1}\), where \(\chi _S\) is the indicator vector of \(S\) and \(\mathbf{1}\) is the all-ones vector. Then, \(y\) is orthogonal to \(\mathbf{1}\), and on such vectors \((3 - A)^2 = 9(3-A)\). So, \(0\leq |(3-A)y|^2 = 9\, \langle y, (3-A)y\rangle \). Expanding \(\langle y,y\rangle = 88f(88-f)\) and \(\langle y, Ay\rangle = 88^2\sum _{v\in S}d_S(v) - 27\cdot 88 f^2\) gives the inequality. The second statement is the row of \(v\) of the identity \(A^2\chi _S = (18 - 3A + 9J)\chi _S\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:srg88-three-fixed">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4.9</span>
+    <span class="theorem_thmtitle">Exactly three fixed vertices</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#thm:srg88-three-fixed">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000059"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/FiveRow.lean#L328" class="lean_decl">SRG88O5O11.phi_eq_three_of_orderOf_eq_five</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   An automorphism of order \(5\) of \(\Gamma \) fixes exactly three vertices, and these are pairwise adjacent. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000059">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> Let \(F\) be the set of fixed vertices, so \(|F| = \varphi \). </p>
+<p><em>Step 1: \(\varphi \leq 33\).</em> A moved vertex \(z\) has at most \(9\) fixed neighbours, since they are common neighbours of \(z\) and \(\sigma (z)\). Counting the edges between \(F\) and its complement, we obtain \(\sum _{u\in F}(27 - d_F(u)) \leq 9(88-\varphi )\). With <a href="sec-srg88.html#lem:srg88-edge-bound">Lemma 4.8</a>, this gives \((\varphi - 33)(\varphi -88)\geq 0\). So, \(\varphi \in \{ 3,8,13,18,23,28,33\} \). </p>
+<p><em>Step 2: \(\varphi = 3\) or \(\varphi \geq 15\).</em> By <a href="sec-common.html#lem:grp-fixed-congruence">Lemma 2.3</a>, applied to the neighbourhood of a fixed vertex and to the common neighbourhood of two fixed vertices, a fixed vertex has \(d_F(u)\equiv 27\equiv 2 \pmod5\) fixed neighbours, and two non-adjacent fixed vertices have at least \(4\) common fixed neighbours. If some fixed vertex \(u\) has exactly two fixed neighbours, then every other fixed vertex is adjacent to \(u\), so \(\varphi = 3\), and the three fixed vertices are pairwise adjacent. Otherwise, \(d_F(u)\geq 7\) for all \(u \in F\), and <a href="sec-srg88.html#lem:srg88-edge-bound">Lemma 4.8</a> gives \(77\varphi \leq 33\varphi +3\varphi ^2\), so \(\varphi \geq 15\). </p>
+<p><em>Step 3: an inequality for a moved vertex.</em> Let \(z\) be a moved vertex with orbit \(O\), let \(\varphi _z = d_F(z)\), and let \(e = \sum _{w\in O}d_O(w)\). Let \(T\) be the set of the \(83 - \varphi \) moved vertices outside \(O\), and let \(c(x) = d_O(x)\). Counting the edges which leave \(O\), we obtain \(\sum _{x\in T}c(x) = 135 - 5\varphi _z - e\). Counting the pairs of vertices of \(O\) with a common neighbour, we obtain \(\sum _{x\in V}c(x)^2 = 135 + 6e + 9(20-e)\), in which the fixed vertices contribute \(25\varphi _z\) and the vertices of \(O\) contribute at least \(e\). So, \(\sum _{x \in T} c(x)^2\leq 315 - 25\varphi _z - 4e\), and the Cauchy–Schwarz inequality gives </p>
+<div class="displaymath" id="a0000000060">
+  \[  (135 - 5\varphi _z - e)^2\leq (83-\varphi )(315 - 25\varphi _z-4e)  \]
+</div>
+<p><em>Step 4: the remaining values.</em> For \(\varphi \geq 28\), no pair \((\varphi _z, e)\) with \(\varphi _z\leq 9\) and \(e\leq 25\) satisfies the inequality of Step 3. For \(\varphi = 23\), the inequality forces \(\varphi _z\leq 3\) for every moved vertex, so \(\sum _{u\in F}d_F(u)\geq 27\cdot 23 - 3\cdot 65 = 426\), whereas <a href="sec-srg88.html#lem:srg88-edge-bound">Lemma 4.8</a> allows at most \(213\). For \(\varphi = 18\), it forces \(\varphi _z\leq 5\), so \(\sum _{u\in F}d_F(u)\geq 136\), whereas <a href="sec-srg88.html#lem:srg88-edge-bound">Lemma 4.8</a> allows at most \(142\). This sum is even and congruent to \(18\cdot 2\equiv 1\pmod5\), so it equals \(136\), and every moved vertex has exactly \(5\) fixed neighbours. Then, for a moved vertex \(v\), the second part of <a href="sec-srg88.html#lem:srg88-edge-bound">Lemma 4.8</a> gives \(\sum _{u\sim v}d_F(u) = 9\cdot 18 - 15 = 147\). On the other hand, the \(22\) moved neighbours of \(v\) contribute \(5\) each, and the \(5\) fixed neighbours contribute a number congruent to \(2\) modulo \(5\) each, so the sum is divisible by \(5\), which is a contradiction. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg88-k5">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.10</span>
+    <span class="lemma_thmtitle">No clique of size five</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#lem:srg88-k5">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000061"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Clique.lean#L77" class="lean_decl">SRG88O5O11.not_isNClique_five</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   The graph \(\Gamma \) has no clique of size \(5\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000061">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Let \(C\) be a clique of size \(5\) and let \(a_x = d_C(x)\). Counting edges and paths of length two which start in \(C\), we obtain \(\sum _x a_x = 5\cdot 27\) and \(\sum _x a_x^2 = 5\cdot (27+4\cdot 6)\). The vertices of \(C\) have \(a_x = 4\), so over the \(83\) vertices outside \(C\), the two sums are \(115\) and \(175\). Then, \(\sum _{x\notin C}(a_x-1)(a_x-2) = 175 - 3\cdot 115 + 2\cdot 83 {\lt} 0\), although every term is non-negative. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg88-orbit-types">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.11</span>
+    <span class="lemma_thmtitle">The moving orbits</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#lem:srg88-orbit-types">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000062"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#thm:srg88-three-fixed">Theorem 4.9</a></li>
+          
+          <li><a href="sec-srg88.html#lem:srg88-k5">Lemma 4.10</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/FiveCycles.lean#L225" class="lean_decl">SRG88O5O11.card_adj_apply_eq_fifteen</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Exactly \(15\) vertices \(x\) are adjacent to \(\sigma (x)\), and exactly \(15\) vertices are adjacent to \(\sigma ^2(x)\). Consequently, among the \(17\) moving orbits, three are \(5\)-cycles with \(x\sim \sigma (x)\), three are \(5\)-cycles with \(x\sim \sigma ^2(x)\), and eleven are cocliques. In particular, the diagonal entry of the orbit matrix at a moving orbit is \(2\) for six orbits and \(0\) for eleven orbits. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000062">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Let \(E\) be the orthogonal projection onto the eigenspace of \(A\) for the eigenvalue \(3\), which has dimension \(55\). It is a polynomial in \(A\) and \(J\), and for an automorphism \(\tau \) with three fixed vertices, of which \(a\) are adjacent to their image, a direct calculation gives \(\operatorname {tr}(P_\tau E) = (a - 15)/9\), where \(P_\tau \) is the permutation matrix of \(\tau \). Let \(c\) be a primitive fifth root of unity. The matrix \(\frac15\sum _{j}c^jP_\sigma ^jE\) is idempotent, so its trace is a natural number \(r\), by <a href="sec-common.html#lem:idempotent">Lemma 2.6</a>. With \(a_1\) and \(a_2\) the numbers of vertices which are adjacent to their image under \(\sigma \) and under \(\sigma ^2\), this reads \(5r = 55 + \frac{a_1-15}{9}(c+c^4) + \frac{a_2-15}{9}(c^2+c^3)\). As \(c + c^4\) is irrational, we obtain \(a_1 = a_2 = 510 - 45r\). No vertex is adjacent to both \(\sigma (x)\) and \(\sigma ^2(x)\), as its orbit would be a clique of size \(5\), against <a href="sec-srg88.html#lem:srg88-k5">Lemma 4.10</a>. So, \(a_1 + a_2\leq 85\), which leaves \(a_1 = a_2 = 15\). </p>
+
+  </div>
+</div>
+<h2 id="ssec:srg88-census">4.4 The census of orbit matrices</h2>
+
+<p>By <a href="sec-srg88.html#thm:srg88-three-fixed">Theorem 4.9</a>, the orbits of \(\sigma \) are three fixed vertices \(f_1, f_2, f_3\) and seventeen moving orbits \(O_1,\ldots ,O_{17}\) of length \(5\). In this section, we determine the possible orbit matrices. The idea is to attach to \(\sigma \) a lattice of rank \(9\), which depends only on the orbit matrix, and to show that it lies in one of two explicit lattices. </p>
+<p>Let \(T = 3I - A + J\). By <a href="sec-common.html#lem:srg-matrix">Lemma 2.1</a>, the matrix \(T\) acts as \(64\) on the all-ones vector, as \(0\) on the eigenspace of \(A\) for \(3\), and as \(9\) on the eigenspace for \(-6\). So, \(T\) is positive semidefinite, and \(S = (11T - 5J)/33\) is a symmetric matrix with rational entries and \(S^2 = T\). The <i class="itshape">vertex vectors</i> are the columns \(s_x = Se_x \in \mathbb {Q}^{88}\) of \(S\). Their inner products are the entries of \(T\): we have \(\langle s_x,s_x\rangle = 4\), and \(\langle s_x,s_y\rangle \) is \(0\) if \(x\sim y\) and \(1\) otherwise. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:srg88-census-lattice">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">14</span>
+    <span class="definition_thmtitle">The census lattice</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#def:srg88-census-lattice">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#thm:srg88-three-fixed">Theorem 4.9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusLattice.lean#L249" class="lean_decl">SRG88O5O11.Census.lattice</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    The <i class="itshape">census lattice</i> \(\Phi \) of \(\sigma \) is the subgroup of \(\mathbb {Q}^{88}\) which is generated by the vectors \(a_i = s_{f_i}\) of the fixed vertices and by the sums \(u_t = \sum _{x\in O_t}s_x\) over the moving orbits. Let \(w = \frac18\mathbf{1}\). </p>
+
+  </div>
+</div>
+<p>The inner products of the generators are read off from the orbit matrix \(Q\) and conversely: we have \(\langle a_i,a_j\rangle = 4\delta _{ij}\), \(\langle a_i,u_t\rangle = 5 - Q_{f_i,O_t}\) and \(\langle u_s,u_t\rangle = 15\delta _{st} - 5Q_{st}+25\). Moreover, \(\langle w,a_i\rangle = 1\), \(\langle w,u_t\rangle = 5\) and \(\sum _i a_i+\sum _t u_t = 64w\). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg88-census-dual">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.12</span>
+    <span class="lemma_thmtitle">Properties of the census lattice</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#lem:srg88-census-dual">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000063"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#def:srg88-census-lattice">Definition 14</a></li>
+          
+          <li><a href="sec-srg88.html#lem:srg88-orbit-types">Lemma 4.11</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusLattice.lean#L487" class="lean_decl">SRG88O5O11.Census.lattice_dual</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusLattice.lean#L689" class="lean_decl">SRG88O5O11.Census.finrank_space</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    The census lattice \(\Phi \) is an even lattice of rank \(9\) in the space which it spans, and \(360\, \Phi ^\# \subseteq \Phi \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000063">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The space spanned by \(\Phi \) is the space of the vectors \(Sc\) for the functions \(c\) on \(V\) which are constant on the orbits of \(\sigma \). Its dimension is the multiplicity of the eigenvalue \(1\) of \(\sigma \) on the image of \(T\), which is \(9\) by the trace calculation of <a href="sec-srg88.html#lem:srg88-orbit-types">Lemma 4.11</a>. The norms of the generators are even, and their inner products are integers. For the last statement, let \(x = Sc\) be in the dual, and put \(t = Tc\). Then, \(5t\) is an integral function, and the identity \(T^2 = 9T+40J\) expresses \(360x\) as an integral combination of the generators. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg88-no-five">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.13</span>
+    <span class="lemma_thmtitle">The determinant is six</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#lem:srg88-no-five">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000064"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#lem:srg88-census-dual">Lemma 4.12</a></li>
+          
+          <li><a href="sec-common.html#lem:max-even">Lemma 2.7</a></li>
+          
+          <li><a href="sec-common.html#thm:milgram">Theorem 2.8</a></li>
+          
+          <li><a href="sec-common.html#thm:rank16">Theorem 2.9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Det150Close.lean#L218" class="lean_decl">SRG88O5O11.Census.no_five_torsion</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(M\) be a maximal even lattice which contains \(\Phi \) (q.v.&#160;<a href="sec-common.html#lem:max-even">Lemma 2.7</a>). Then, the discriminant group of \(M\) is cyclic of order \(6\), with the discriminant form \(q(x) = x^2/12\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000064">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>By <a href="sec-srg88.html#lem:srg88-census-dual">Lemma 4.12</a>, the discriminant group \(D\) of \(M\) is killed by \(360\). Its \(2\)-part and its \(3\)-part are determined as follows. The vectors \(4w\) and \(2w\) lie in \(M\) and in \(M^\# \), respectively, which pins down the elements of order \(2\). By <a href="sec-common.html#lem:max-even">Lemma 2.7</a>, the form \(q\) vanishes only at zero, and by <a href="sec-common.html#thm:milgram">Theorem 2.8</a>, its Gauss sum is \(e^{2\pi i/8}\sqrt{|D|}\), as the rank is \(9\). If \(D\) has no element of order \(5\), then these conditions leave only the cyclic group of order \(6\) with \(q(x) = x^2/12\). If \(D\) had an element of order \(5\), then \(M\) could be glued to the lattice \(A_4\oplus A_2\oplus \langle 10\rangle \) into an even unimodular lattice of rank \(16\) (q.v.&#160;<a href="sec-common.html#lem:glue">Lemma 2.10</a>), which is known by <a href="sec-common.html#thm:rank16">Theorem 2.9</a>. In it, the vectors \(4w\), \(a_i\) and \(u_t\) would form a configuration which is excluded by a Gauss sum modulo \(5\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg88-census-unimodular">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.14</span>
+    <span class="lemma_thmtitle">The two overlattices</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#lem:srg88-census-unimodular">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000065"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#lem:srg88-no-five">Lemma 4.13</a></li>
+          
+          <li><a href="sec-common.html#lem:glue">Lemma 2.10</a></li>
+          
+          <li><a href="sec-common.html#thm:rank16">Theorem 2.9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusGlue.lean#L35" class="lean_decl">SRG88O5O11.Census.exists_unimodular</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(M\) be a maximal even lattice which contains \(\Phi \). Then, \(M \oplus (E_6\oplus A_1)\) is contained in an even unimodular lattice of rank \(16\). Consequently, \(M\) is isometric to \(E_8\oplus \langle 6\rangle \) or to \(A_2\oplus E_7\), where \(\langle 6\rangle \) is the lattice of rank one which is generated by a vector of norm \(6\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000065">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The discriminant form of \(E_6\oplus A_1\) is the negative of the form of <a href="sec-srg88.html#lem:srg88-no-five">Lemma 4.13</a>, so <a href="sec-common.html#lem:glue">Lemma 2.10</a> applies. By <a href="sec-common.html#thm:rank16">Theorem 2.9</a>, the glued lattice is \(E_8\oplus E_8\) or \(D_{16}^+\), and \(M\) is the orthogonal complement of a copy of \(E_6\oplus A_1\) in it. The lattice \(D_{16}^+\) contains no copy of \(E_6\). In \(E_8\oplus E_8\), the copies of \(E_6\) and \(A_1\) lie either in one summand, with the complement \(E_8\oplus \langle 6\rangle \), or in different summands, with the complement \(A_2\oplus E_7\). </p>
+
+  </div>
+</div>
+<p>So, the vectors \(4w\), \(a_1,a_2,a_3\), \(u_1,\ldots ,u_{17}\) form a <i class="itshape">configuration</i> in one of two explicit lattices: vectors with prescribed norms, with \(\langle w, a_i\rangle = 1\), \(\langle w,u_t\rangle = 5\) and \(\sum _ia_i+\sum _tu_t = 64w\), whose inner products are of the form given after <a href="sec-srg88.html#def:srg88-census-lattice">Definition 14</a>. In each of the two lattices, the vector \(w\) is unique up to automorphisms, and the candidates for the vectors \(a_i\) and \(u_t\) form finite lists. The search for the configurations is expressed by pseudo-Boolean formulas, with one variable for each candidate, and it is divided into \(12\) pieces for the first lattice and \(180\) pieces for the second one. The solutions which a solver finds are listed in Lean, and each formula is extended by constraints which exclude the listed solutions of its piece. </p>
+<div class="certificate_thmwrapper theorem-style-plain" id="cert:srg88-census-e8">
+  <div class="certificate_thmheading">
+    <span class="certificate_thmcaption">
+    Certificate
+    </span>
+    <span class="certificate_thmlabel">4.15</span>
+    <span class="certificate_thmtitle">The census in \(E_8\oplus \langle 6\rangle \)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#cert:srg88-census-e8">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#lem:srg88-census-unimodular">Lemma 4.14</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusE8.lean#L39" class="lean_decl">SRG88O5O11.Census.CertE8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="certificate_thmcontent">
+  <p>    Each of the \(12\) formulas of the census in \(E_8\oplus \langle 6\rangle \), with its listed solutions excluded, is unsatisfiable. </p>
+
+  </div>
+</div>
+<div class="certificate_thmwrapper theorem-style-plain" id="cert:srg88-census-a2e7">
+  <div class="certificate_thmheading">
+    <span class="certificate_thmcaption">
+    Certificate
+    </span>
+    <span class="certificate_thmlabel">4.16</span>
+    <span class="certificate_thmtitle">The census in \(A_2\oplus E_7\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#cert:srg88-census-a2e7">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#lem:srg88-census-unimodular">Lemma 4.14</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusA2E7/Census.lean#L38" class="lean_decl">SRG88O5O11.Census.CertA2E7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="certificate_thmcontent">
+  <p>    Each of the \(180\) formulas of the census in \(A_2\oplus E_7\), with its listed solutions excluded, is unsatisfiable. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:srg88-census">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4.17</span>
+    <span class="theorem_thmtitle">The census of orbit matrices</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#thm:srg88-census">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000066"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#thm:srg88-three-fixed">Theorem 4.9</a></li>
+          
+          <li><a href="sec-srg88.html#lem:srg88-census-unimodular">Lemma 4.14</a></li>
+          
+          <li><a href="sec-srg88.html#cert:srg88-census-e8">Certificate 4.15</a></li>
+          
+          <li><a href="sec-srg88.html#cert:srg88-census-a2e7">Certificate 4.16</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusComplete.lean#L19" class="lean_decl">SRG88O5O11.Census.orbit_matrix_census_complete</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose that <a href="sec-srg88.html#cert:srg88-census-e8">Certificate 4.15</a> and <a href="sec-srg88.html#cert:srg88-census-a2e7">Certificate 4.16</a> hold. Then, after a renumbering of the fixed vertices and of the moving orbits, the orbit matrix of \(\sigma \) is one of \(138\) explicit matrices. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000066">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> By <a href="sec-srg88.html#lem:srg88-census-unimodular">Lemma 4.14</a>, the generators of the census lattice form a configuration in one of the two lattices. By the certificates, the configuration is one of the listed solutions. For each listed solution, the kernel of Lean checks that the matrix of its inner products is one of the \(138\) matrices, up to the numbering. </p>
+
+  </div>
+</div>
+<h2 id="ssec:srg88-structure">4.5 The lattice of the moving orbits</h2>
+
+<p>The census lattice only sees the sums over the orbits. We now use the part of the vertex vectors which the sums forget. For a moved vertex \(x\), let </p>
+<div class="displaymath" id="a0000000067">
+  \[  w_x = s_x - \tfrac 15\textstyle \sum _{j=0}^4 s_{\sigma ^j(x)}  \]
+</div>
+<p> Let \(E\subseteq \mathbb {Q}^{88}\) be the span of the vectors \(w_x\), with the form \(B_0\) which is the restriction of the standard inner product. The permutation of the coordinates by \(\sigma \) commutes with \(S\) and maps \(w_x\) to \(w_{\sigma (x)}\). We write \(\zeta \) for its restriction to \(E\). Then, \(\zeta \) is an isometry of \(E\) with \(1+\zeta +\zeta ^2+\zeta ^3+\zeta ^4 = 0\), so it has no nonzero fixed vector. For \(x \in O_s\) and \(y\in O_t\), a direct calculation gives </p>
+<div class="equation" id="eq:srg88-b0">
+<p>
+  <div class="equation_content">
+    \begin{equation}  \label{eq:srg88-b0} 5B_0(w_x,w_y) = 15\delta _{xy} - 5A_{xy} - 3\delta _{st}+Q_{st} \end{equation}
+  </div>
+  <span class="equation_label">4.1</span>
+</p>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg88-frame">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.18</span>
+    <span class="lemma_thmtitle">The frame identity</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#lem:srg88-frame">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000068"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#lem:srg88-orbit-types">Lemma 4.11</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/StructSpace.lean#L273" class="lean_decl">SRG88O5O11.Struct.frame</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/StructLattice.lean#L50" class="lean_decl">SRG88O5O11.Struct.finrank_Esp</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    The space \(E\) has dimension \(24\), and \(\sum _{y}B_0(u,w_y)\, w_y = 9u\) for all \(u\in E\), where \(y\) runs over the moved vertices. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000068">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The space \(E\) is the part of the eigenspace of \(A\) for \(-6\) on which \(\sigma \) has no fixed vector. Its dimension is \(32 - 8 = 24\), by the trace calculation of <a href="sec-srg88.html#lem:srg88-orbit-types">Lemma 4.11</a>. A vector \(u\in E\) is orthogonal to the sum of the \(s_y\) over any orbit, so \(\sum _yB_0(u,w_y)w_y = \sum _y\langle u,s_y\rangle s_y = S^2u = Tu = 9u\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:srg88-L0">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">15</span>
+    <span class="definition_thmtitle">The trace form and the lattice \(L_0\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#def:srg88-L0">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#lem:srg88-frame">Lemma 4.18</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/StructForm.lean#L116" class="lean_decl">SRG88O5O11.Struct.bE</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/StructForm.lean#L207" class="lean_decl">SRG88O5O11.Struct.L0</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    The <i class="itshape">trace form</i> on \(E\) is \(b(x,y) = 3B_0(x,y) + B_0(x,\zeta y) + B_0(x,\zeta ^{-1}y)\). Let \(L_0\subseteq E\) be the subgroup which is generated by the \(85\) vectors \(w_x\). </p>
+
+  </div>
+</div>
+<p>The form \(b\) is positive definite and \(\zeta \) is an isometry for \(b\). The reason for the choice of \(b\) is that the space \(E\) is a vector space of dimension \(6\) over the field \(\mathbb {Q}(\zeta _5)\), on which \(B_0\) comes from a Hermitian form \(h\), and \(b\) is the trace of \(h/(2-\zeta _5-\zeta _5^{-1})\). This remark is not used below. By <a href="sec-srg88.html#eq:srg88-b0" class="eqref">4.1</a>, the inner products \(b(w_x,\zeta ^dw_y)\) are integers which depend only on the adjacencies between the two orbits. For a base vertex \(x\) of a moving orbit \(O_t\), the triple \((b(w_x,w_x), b(w_x,\zeta w_x), b(w_x,\zeta ^2w_x))\) is </p>
+<div class="equation" id="eq:srg88-self">
+<p>
+  <div class="equation_content">
+    \begin{equation}  \label{eq:srg88-self} (6,0,-3)\  \text{for a coclique},\qquad (6,-1,-2)\  \text{if } x\sim \sigma (x),\qquad (8,1,-5)\  \text{if } x\sim \sigma ^2(x) \end{equation}
+  </div>
+  <span class="equation_label">4.2</span>
+</p>
+</div>
+<p> For base vertices \(x\in O_s\) and \(y\in O_t\) of two different orbits, let \(D = \{ d\in \mathbb {Z}/5 : x\sim \sigma ^d(y)\} \), so \(|D| = Q_{st}\). Then, for all \(d\in \mathbb {Z}/5\), </p>
+<div class="equation" id="eq:srg88-pair">
+<p>
+  <div class="equation_content">
+    \begin{equation}  \label{eq:srg88-pair} b(w_x,\zeta ^dw_y) = -2[d\in D] + |\{ e\in D : e-d = \pm 2\} | \end{equation}
+  </div>
+  <span class="equation_label">4.3</span>
+</p>
+</div>
+<p> In particular, \(L_0\) is an even lattice for the form \(b\), which is stable under \(\zeta \). </p>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:srg88-structure">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4.19</span>
+    <span class="theorem_thmtitle">The structure theorem</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#thm:srg88-structure">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000069"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#def:srg88-L0">Definition 15</a></li>
+          
+          <li><a href="sec-srg88.html#lem:srg88-frame">Lemma 4.18</a></li>
+          
+          <li><a href="sec-srg88.html#lem:srg88-no-five">Lemma 4.13</a></li>
+          
+          <li><a href="sec-common.html#lem:max-even">Lemma 2.7</a></li>
+          
+          <li><a href="sec-common.html#thm:milgram">Theorem 2.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/StructMax.lean#L173" class="lean_decl">SRG88O5O11.Struct.exists_unimodular</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    There is an even unimodular lattice \(N\) of rank \(24\) in \((E,b)\) with \(L_0\subseteq N\) and \(\zeta (N) = N\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000069">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> We outline the proof. By <a href="sec-srg88.html#lem:srg88-frame">Lemma 4.18</a>, the dual of \(L_0\) for the form \(b\) satisfies \(45L_0^\# \subseteq L_0\). The prime \(5\) is removed first. Let \(\Psi \) be the lattice of all vertex vectors and let \(M\) be a maximal even lattice which contains the census lattice. Then, \(Z = (\Psi +M)\cap E\) is a lattice on which \(B_0\) is integral, and its discriminant group is a \(\{ 2,3\} \)-group. This uses that the discriminant group of \(M\) has no element of order \(5\) (q.v.&#160;<a href="sec-srg88.html#lem:srg88-no-five">Lemma 4.13</a>). The lattice \(L_1 = (1-\zeta )^{-1}Z\) contains \(L_0\), it is even for \(b\) and stable under \(\zeta \), and \(9L_1^\# \subseteq L_1\). </p>
+<p>Let \(N\supseteq L_1\) be maximal among the even lattices which are stable under \(\zeta \). Its discriminant group \(D\) has no nonzero subgroup which is stable under \(\zeta \) and on which the discriminant form vanishes. It follows that \(3D = 0\), and, by the theorem of Chevalley and Warning applied to the three quadratic forms \(x\mapsto b(x,\zeta ^jx)\) for \(j = 0,1,2\), that \(|D|\leq 3^6\). The isometry \(\zeta \) acts on \(D\setminus \{ 0\} \) without fixed points, so the Gauss sum of the discriminant form is \(a+b\omega +c\omega ^2\) with integers \(a\equiv 1\) and \(b\equiv c\equiv 0 \pmod5\), where \(\omega \) is a primitive third root of unity. By <a href="sec-common.html#thm:milgram">Theorem 2.8</a>, the Gauss sum equals \(\sqrt{|D|}\), as the rank is \(24\). These conditions force \(|D| = 1\). </p>
+
+  </div>
+</div>
+<h2 id="ssec:srg88-niemeier">4.6 Even unimodular lattices of rank \(24\) with an automorphism of order five</h2>
+
+<p>By <a href="sec-srg88.html#thm:srg88-structure">Theorem 4.19</a>, the lattice \(N\) is an even unimodular lattice of rank \(24\), with an isometry \(\zeta \) of order \(5\) without nonzero fixed vectors. In this section, \((N,\zeta )\) is any such pair, in a space \(E\) with a form \(B\). We show that there are three possibilities, each of which is given by explicit coordinates. This is the part of the classification of Niemeier which is needed, together with the conjugacy of the relevant automorphisms. </p>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:srg88-venkov">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4.20</span>
+    <span class="theorem_thmtitle">Venkov: the roots form a design</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#thm:srg88-venkov">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000070"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-common.html#def:lattice">Definition 8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/VenkovRoots.lean#L62" class="lean_decl">SRG88O5O11.VenkovRoots.design_roots</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(N\) be an even unimodular lattice of rank \(24\) and let \(R\) be the set of its roots. Then, \(\sum _{r\in R}B(u,r)B(v,r) = \frac{|R|}{12}B(u,v)\) for all \(u,v \in E\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000070">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>For a harmonic polynomial \(P\) of degree \(2\), the theta series of \(N\) with the coefficient \(P\) is a modular form of weight \(14\) for the full modular group, with constant term \(0\). There is no such form other than \(0\), so \(\sum _{r\in R}P(r) = 0\). In Lean, the transformation law is proved by Poisson summation, and the dimension formula for modular forms is taken from a formalisation of the sphere packing problem. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:srg88-roots-types">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4.21</span>
+    <span class="theorem_thmtitle">The root system</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#thm:srg88-roots-types">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000071"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#thm:srg88-venkov">Theorem 4.20</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/ZetaRoots.lean#L134" class="lean_decl">SRG88O5O11.ZetaRoots.roots_types</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose that \(N\) has a root. Then, the root system of \(N\) is of type \(A_4^6\) or of type \(E_8^3\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000071">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>By <a href="sec-srg88.html#thm:srg88-venkov">Theorem 4.20</a>, the roots span \(E\), and every irreducible component \(R_c\) of the root system, of rank \(k_c\), satisfies \(|R_c|/k_c = |R|/24\). The isometry \(\zeta \) maps every component to itself, as five components which are permuted cyclically would give a nonzero fixed vector, and \(\zeta \) acts without fixed points on the roots of each component, so \(5 \mid |R_c|\). An enumeration of the types \(A_n\), \(D_n\), \(E_6\), \(E_7\), \(E_8\) with these properties and with total rank \(24\) leaves \(A_4^6\), \(E_8^3\), and four systems which contain a component \(A_9\), \(D_6\), \(A_{24}\) or \(D_{16}\). A root system of type \(A_9\), \(D_6\), \(A_{24}\) or \(D_{16}\) has no automorphism of order \(5\) without nonzero fixed vectors, which excludes the last four systems. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:srg88-roots-model">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4.22</span>
+    <span class="theorem_thmtitle">The lattices with roots</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#thm:srg88-roots-model">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000072"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#thm:srg88-roots-types">Theorem 4.21</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/BlockCanon.lean#L37" class="lean_decl">SRG88O5O11.BlockGlue.roots_model_canon</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose that \(N\) has a root. Then, there are roots \(r_1,\ldots ,r_6\) of \(N\) with \(B(r_a,\zeta r_a) = -1\), such that the \(24\) vectors \(\zeta ^jr_a\), for \(0\leq j\leq 3\), span six pairwise orthogonal copies of \(A_4\), and such that the following holds. For \(g\in E\), let \(\psi (g)\in \mathbb {Q}^{24}\) be the vector of the numbers \(\psi (g)_{a,j} = B(g,\zeta ^jr_a)\), and, if \(\psi (g)\) is integral, let \(\kappa (g)\in \mathbb {F}_5^6\) be given by \(\kappa (g)_a = \sum _{j=0}^3(j+1)\psi (g)_{a,j}\). Then, </p>
+<div class="displaymath" id="a0000000073">
+  \[  N = \{ g\in E : \psi (g)\in \mathbb {Z}^{24} \text{ and } \kappa (g)\in C\}   \]
+</div>
+<p> where \(C\subseteq \mathbb {F}_5^6\) is one of two explicit subspaces of dimension \(3\): the graph of a \(3\times 3\) matrix \(A_X\), or the graph of the multiplication by \(2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000072">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>A root \(r\) with \(B(r,\zeta r) = -1\) is called a block. Six pairwise orthogonal blocks are found one after the other: as long as the blocks found so far do not span \(E\), some root lies outside their span, by <a href="sec-srg88.html#thm:srg88-venkov">Theorem 4.20</a>, and an explicit combination of it with its images under \(\zeta \) is a new block, orthogonal to the earlier ones. The sublattice which is generated by the blocks is \(A_4^6\), the map \(\psi \) identifies its dual with \(\mathbb {Z}^{24}\), and \(\kappa \) identifies the discriminant group of \(A_4^6\) with \(\mathbb {F}_5^6\). So, \(N\) corresponds to a subspace \(C\) of \(\mathbb {F}_5^6\) on which the discriminant form vanishes and which is its own orthogonal complement. Such a subspace is, after a permutation of the blocks and changes of their signs, one of two, by a finite check which the kernel of Lean evaluates. The two cases are the root systems \(A_4^6\) and \(E_8^3\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:srg88-leech">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4.23</span>
+    <span class="theorem_thmtitle">The lattice without roots</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#thm:srg88-leech">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000074"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#thm:srg88-roots-model">Theorem 4.22</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/LeechRootless.lean#L29" class="lean_decl">SRG88O5O11.LeechRootless.isometric_leech_of_rootless</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/LeechModel.lean#L709" class="lean_decl">SRG88O5O11.LeechStruct.leech_model</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose that \(N\) has no root. Then, \(N\) is isometric to the Leech lattice. Moreover, there are an even unimodular lattice \(N'\) with \(\zeta (N') = N'\), which has roots and whose subspace in <a href="sec-srg88.html#thm:srg88-roots-model">Theorem 4.22</a> is the graph of \(A_X\), and an explicit vector \(\rho \), given by its coordinates \(\psi (\rho )\), such that </p>
+<div class="displaymath" id="a0000000075">
+  \[  N = \{ g \in E: g - k\rho \in N' \text{ and } B(\rho ,g-k\rho )\in \mathbb {Z}\text{ for some } k\in \mathbb {Z}\}   \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000074">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The uniqueness of the even unimodular lattice of rank \(24\) without roots is taken from a formalisation of the sphere packing problem in dimension \(24\): the \(196{,}560\) vectors of norm \(4\) of \(N\) form a kissing configuration, which is unique by a theorem of Bannai and Sloane, and it determines the lattice. For the second statement, a counting argument in the Leech lattice gives a vector \(x\in N\) of norm \(4\) with \(B(x,\zeta x) = -1\). The vector \(v = (1-\zeta )^{-1}x\) has norm \(2\), and \(5v\in N\). The lattice \(N' = \{ y\in N : B(v,y)\in \mathbb {Z}\} +\mathbb {Z}v\) is even unimodular, it is stable under \(\zeta \), and it contains the root \(v\). So, \(N'\) is described by <a href="sec-srg88.html#thm:srg88-roots-model">Theorem 4.22</a>. The case of the root system \(E_8^3\) is excluded, and \(N\) is recovered from \(N'\) as the lattice \(\{ y\in N' : B(\rho ,y)\in \mathbb {Z}\} +\mathbb {Z}\rho \) for a vector \(\rho \), which is brought to an explicit form by automorphisms of \(N'\), through a finite check which the kernel of Lean evaluates. </p>
+
+  </div>
+</div>
+<p>So, there are three models \(N_A\), \(N_E\), \(N_L\) for the pair \((N,\zeta )\): in each of them, the lattice is an explicit subgroup of \(\frac15\mathbb {Z}^{24}\) in the coordinates \(\psi \), the form \(B\) is an explicit quadratic form, and \(\zeta \) is a shift of the coordinates of every block. </p>
+<h2 id="ssec:srg88-lagr">4.7 Lagrangians and the seven classes</h2>
+
+<p>We return to the lattice \(L_0\subseteq N\) of <a href="sec-srg88.html#thm:srg88-structure">Theorem 4.19</a>. The lattice \(N\) is too large to search in: a vector of \(N\) of norm \(6\) or \(8\) is a candidate for many orbits. A smaller lattice between \(L_0\) and \(N\) is obtained as follows. On \(E\), the map \(1-\zeta \) is invertible. Let \(\beta (x,y) = b((1-\zeta )^{-1}x,y)\) and let \(\Lambda = L_0+(1-\zeta )N\). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg88-lagrangian">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.24</span>
+    <span class="lemma_thmtitle">The lattice \(\Lambda \)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#lem:srg88-lagrangian">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000076"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#thm:srg88-structure">Theorem 4.19</a></li>
+          
+          <li><a href="sec-srg88.html#lem:srg88-frame">Lemma 4.18</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/StructLagr.lean#L217" class="lean_decl">SRG88O5O11.Struct.Lag_iso</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/StructLagr.lean#L263" class="lean_decl">SRG88O5O11.Struct.Lag_max</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    The form \(\beta \) takes integral values on \(\Lambda \), and \(\Lambda = \{ x\in N : \beta (x,y)\in \mathbb {Z}\text{ for all } y\in L_0\} \). Consequently, the image of \(\Lambda \) in \(N/(1-\zeta )N\cong \mathbb {F}_5^6\) is a <i class="itshape">Lagrangian</i>: a subspace of dimension \(3\) which is its own orthogonal complement for the alternating form which is induced by \(5\beta \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000076">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> The integrality on \(L_0\) follows from <a href="sec-srg88.html#eq:srg88-b0" class="eqref">4.1</a>, and the integrality on \((1-\zeta )N\) from the integrality of \(b\) on \(N\). For the converse, the frame identity (q.v.&#160;<a href="sec-srg88.html#lem:srg88-frame">Lemma 4.18</a>) gives \(9(1-\zeta )L_0^\# \subseteq L_0\), so a vector \(x \in N\) with \(\beta (x,L_0)\subseteq \mathbb {Z}\) lies in \(L_0+(1-\zeta )N\). </p>
+
+  </div>
+</div>
+<p>The symplectic space \(\mathbb {F}_5^6\) has \(19{,}656\) Lagrangians. In each of the three models, the automorphisms of \((N,\zeta )\) act on them. </p>
+<div class="fact_thmwrapper theorem-style-plain" id="fact:srg88-lagr-orbits">
+  <div class="fact_thmheading">
+    <span class="fact_thmcaption">
+    Fact
+    </span>
+    <span class="fact_thmlabel">4.25</span>
+    <span class="fact_thmtitle">The orbits of the Lagrangians</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#fact:srg88-lagr-orbits">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#lem:srg88-lagrangian">Lemma 4.24</a></li>
+          
+          <li><a href="sec-srg88.html#thm:srg88-roots-model">Theorem 4.22</a></li>
+          
+          <li><a href="sec-srg88.html#thm:srg88-leech">Theorem 4.23</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/LagrSem.lean#L295" class="lean_decl">SRG88O5O11.LagrSem.lagr_sound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="fact_thmcontent">
+  <p>    In each of the models \(N_A\), \(N_E\) and \(N_L\), every Lagrangian of \(N/(1-\zeta )N\) is mapped, by a product of explicit automorphisms of \((N,\zeta )\), to one of \(10\), \(3\) and \(4\) representatives, respectively. For each of the \(17\) representatives, the lattice \(\Lambda \) has a basis in which the Gram matrix of \(b\) and the matrix of \(\zeta \) are those of one of seven explicit pairs \((G_C,Z_C)\) of integral \(24\times 24\) matrices, the <i class="itshape">classes</i>. </p>
+
+  </div>
+</div>
+<p><a href="sec-srg88.html#fact:srg88-lagr-orbits">Fact 4.25</a> is a finite check, which is organised as follows. Every Lagrangian is the graph of a symmetric matrix in one of finitely many charts. A table contains, for every Lagrangian, a word in the generators which moves it to a representative, and the kernel of Lean checks the table. For each representative, the change of basis to its class is given by an integral matrix, and the identities which it has to satisfy are checked by the kernel as well. According to a computation outside Lean, the seven classes are the isometry classes of the unimodular Hermitian lattices of rank \(6\) over \(\mathbb {Z}[\zeta _5]\). This is not used: the classes enter the proof as seven concrete lattices. </p>
+<h2 id="ssec:srg88-search">4.8 The search and the proof of <a href="sec-intro.html#thm:srg88-main">Theorem 1.2</a></h2>
+
+<div class="definition_thmwrapper theorem-style-definition" id="def:srg88-conf">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">16</span>
+    <span class="definition_thmtitle">Configurations</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#def:srg88-conf">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/ConfSearchCore.lean#L148" class="lean_decl">SRG88O5O11.ConfSearch.IsConf</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \(C\) be one of the seven classes, with the form \(b\) and the isometry \(\zeta \) on \(\mathbb {Z}^{24}\) which are given by \(G_C\) and \(Z_C\), and let \(Q\) be a symmetric \(17\times 17\) matrix of natural numbers. A <i class="itshape">configuration</i> for \((C,Q)\) is a family of vectors \(v_1,\ldots ,v_{17}\in \mathbb {Z}^{24}\), such that: </p>
+<ol class="enumerate">
+  <li><p>For every \(t\), the triple \((b(v_t,v_t),b(v_t,\zeta v_t),b(v_t,\zeta ^2v_t))\) is \((6,0,-3)\) if \(Q_{tt} = 0\), and it is \((6,-1,-2)\) or \((8,1,-5)\) if \(Q_{tt} = 2\). </p>
+</li>
+  <li><p>For all \(s\neq t\), there is a set \(D\subseteq \mathbb {Z}/5\) with \(|D| = Q_{st}\), such that \(b(v_s,\zeta ^dv_t) = -2[d\in D]+|\{ e\in D : e-d = \pm 2\} |\) for all \(d\in \mathbb {Z}/5\). </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:srg88-graph-conf">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">4.26</span>
+    <span class="proposition_thmtitle">The graph gives a configuration</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#prop:srg88-graph-conf">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000077"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#def:srg88-conf">Definition 16</a></li>
+          
+          <li><a href="sec-srg88.html#thm:srg88-census">Theorem 4.17</a></li>
+          
+          <li><a href="sec-srg88.html#thm:srg88-structure">Theorem 4.19</a></li>
+          
+          <li><a href="sec-srg88.html#thm:srg88-roots-model">Theorem 4.22</a></li>
+          
+          <li><a href="sec-srg88.html#thm:srg88-leech">Theorem 4.23</a></li>
+          
+          <li><a href="sec-srg88.html#fact:srg88-lagr-orbits">Fact 4.25</a></li>
+          
+          <li><a href="sec-srg88.html#lem:srg88-lagrangian">Lemma 4.24</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/ConfLink.lean#L108" class="lean_decl">SRG88O5O11.ConfLink.isConf_of</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Suppose that <a href="sec-srg88.html#cert:srg88-census-e8">Certificate 4.15</a> and <a href="sec-srg88.html#cert:srg88-census-a2e7">Certificate 4.16</a> hold. Then, there are a class \(C\) and one of the \(138\) matrices of <a href="sec-srg88.html#thm:srg88-census">Theorem 4.17</a>, with the moving part \(Q\), such that a configuration for \((C,Q)\) exists. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000077">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> By <a href="sec-srg88.html#thm:srg88-census">Theorem 4.17</a>, we may number the orbits such that the orbit matrix is one of the \(138\) matrices. By <a href="sec-srg88.html#thm:srg88-structure">Theorem 4.19</a>, <a href="sec-srg88.html#thm:srg88-roots-model">Theorem 4.22</a> and <a href="sec-srg88.html#thm:srg88-leech">Theorem 4.23</a>, the pair \((N,\zeta )\) is one of the three models. By <a href="sec-srg88.html#lem:srg88-lagrangian">Lemma 4.24</a> and <a href="sec-srg88.html#fact:srg88-lagr-orbits">Fact 4.25</a>, we may move \(\Lambda \) by an automorphism of the model to one of the \(17\) representatives, and then express the vectors of \(\Lambda \) in the basis of its class. Let \(v_t\) be the coordinates of \(w_{x_t}\), for a base vertex \(x_t\) of \(O_t\). The two conditions of <a href="sec-srg88.html#def:srg88-conf">Definition 16</a> are <a href="sec-srg88.html#eq:srg88-self" class="eqref">4.2</a> and <a href="sec-srg88.html#eq:srg88-pair" class="eqref">4.3</a>. </p>
+
+  </div>
+</div>
+<p>The search for configurations is again expressed by pseudo-Boolean formulas. For a class \(C\) and a matrix \(Q\), the candidates for \(v_t\) are the vectors of \(\mathbb {Z}^{24}\) of norm at most \(8\) with one of the triples of the first condition. The lists of candidates are produced by an enumeration of the short vectors of the lattice whose completeness is proved in Lean. A formula has one variable for each pair of an orbit and a candidate, the constraints that every orbit receives exactly one candidate, and, for every candidate \(c\) of an orbit \(s\) and every other orbit \(t\), the clause which says that if \(c\) is chosen, then one of the candidates of \(t\) which satisfy the second condition with \(c\) is chosen. Symmetry is broken in the definition of the formulas: the first vector is taken least in its orbit under the automorphisms of \((C,\zeta )\), the second one is taken least under the stabiliser of the first, and the sets \(D\) which relate the first vector to the others are taken least among their translates. So, there is one formula for each class, each matrix, and each admissible choice of the first two vectors. </p>
+<div class="certificate_thmwrapper theorem-style-plain" id="cert:srg88-search">
+  <div class="certificate_thmheading">
+    <span class="certificate_thmcaption">
+    Certificate
+    </span>
+    <span class="certificate_thmlabel">4.27</span>
+    <span class="certificate_thmtitle">The search in the seven classes</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#cert:srg88-search">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#def:srg88-conf">Definition 16</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/ConfSearchAll.lean#L25" class="lean_decl">SRG88O5O11.ConfSearch.CertAll</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="certificate_thmcontent">
+  <p>    Each of the \(75{,}331\) formulas of the search, for the seven classes and the \(138\) matrices, is unsatisfiable. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:srg88-no-conf">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4.28</span>
+    <span class="theorem_thmtitle">No configuration</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#thm:srg88-no-conf">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000078"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg88.html#def:srg88-conf">Definition 16</a></li>
+          
+          <li><a href="sec-srg88.html#cert:srg88-search">Certificate 4.27</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/ConfSearchAll.lean#L40" class="lean_decl">SRG88O5O11.ConfSearch.no_conf_all</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose that <a href="sec-srg88.html#cert:srg88-search">Certificate 4.27</a> holds. Then, for each of the seven classes \(C\) and each of the \(138\) matrices, with the moving part \(Q\), there is no configuration for \((C,Q)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000078">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> A configuration is moved by automorphisms of the class, and its vectors are replaced by their images under powers of \(\zeta \), until it satisfies the conditions which break the symmetry. Then, the choice of its vectors satisfies the formula of its first two vectors. A formula one of whose constraints cannot be satisfied for trivial reasons is refuted in Lean and is not part of the certificate. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:srg88-five">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4.29</span>
+    <span class="theorem_thmtitle">The prime \(5\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg88.html#thm:srg88-five">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000079"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Main.lean#L40" class="lean_decl">SRG88O5O11.five_not_dvd_card_aut</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Suppose that <a href="sec-srg88.html#cert:srg88-census-e8">Certificate 4.15</a>, <a href="sec-srg88.html#cert:srg88-census-a2e7">Certificate 4.16</a> and <a href="sec-srg88.html#cert:srg88-search">Certificate 4.27</a> hold. Then, \(5\nmid |\operatorname {Aut}\Gamma |\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000079">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> By <a href="sec-common.html#lem:cauchy">Lemma 2.2</a>, it suffices to exclude an automorphism of order \(5\). By <a href="sec-srg88.html#prop:srg88-graph-conf">Proposition 4.26</a>, such an automorphism gives a configuration, which contradicts <a href="sec-srg88.html#thm:srg88-no-conf">Theorem 4.28</a>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000003">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof of <a href="sec-intro.html#thm:srg88-main">Theorem 1.2</a>
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>   The statement is <a href="sec-srg88.html#thm:srg88-eleven">Theorem 4.7</a> together with <a href="sec-srg88.html#thm:srg88-five">Theorem 4.29</a>. In Lean, these are two theorems. The first one has no hypothesis on formulas. The second one has a single one, which says that every formula of one list is unsatisfiable; the list consists of the three certificates. They are checked by <span class="sffamily">CakePB</span>. </p>
+
+  </div>
+</div>
+<p>The formal proof rests on the kernel of Lean and the library mathlib, on a formalisation of the sphere packing problem, from which the dimension formula for modular forms and the uniqueness of the Leech lattice are taken, and on the checker <span class="sffamily">CakePB</span> for the three certificates. The \(75{,}331\) formulas of <a href="sec-srg88.html#cert:srg88-search">Certificate 4.27</a> amount to about one terabyte of text, so they are not stored: the Lean program which defines them prints them again whenever they are checked. </p>
+<dl class="bibliography">
+  <dt><a name="behbahani2011">1</a></dt>
+  <dd><p>M.&#160;Behbahani and C.&#160;Lam. Strongly regular graphs with non-trivial automorphisms. <em>Discrete Mathematics</em>, 311(2–3):132–144, 2011. </p>
+</dd>
+  <dt><a name="borcherds">2</a></dt>
+  <dd><p>R.&#160;E.&#160;Borcherds. <em>The Leech lattice and other lattices</em>. PhD thesis, University of Cambridge, 1985. arXiv:math/9911195. </p>
+</dd>
+  <dt><a name="brouwercalderbank">3</a></dt>
+  <dd><p>A.&#160;E.&#160;Brouwer and A.&#160;R.&#160;Calderbank. An Erdős–Ko–Rado theorem for regular intersecting families of octads. <em>Graphs and Combinatorics</em>, 2:309–316, 1986. </p>
+</dd>
+  <dt><a name="cakepb">4</a></dt>
+  <dd><p>S.&#160;Gocht, C.&#160;McCreesh, M.&#160;O.&#160;Myreen, J.&#160;Nordström, A.&#160;Oertel and Y.&#160;K.&#160;Tan. End-to-end verification for subgraph solving. In <em>Proceedings of the 38th AAAI Conference on Artificial Intelligence (AAAI 2024)</em>, 2024. </p>
+</dd>
+  <dt><a name="koval">5</a></dt>
+  <dd><p>A.&#160;Kovaľ. There is no strongly regular graph with parameters \((69,20,7,5)\). Preprint, version 1.1, Zenodo, 2026. <a href ="https://doi.org/10.5281/zenodo.23222946">doi:10.5281/zenodo.23222946</a>. </p>
+</dd>
+  <dt><a name="koval2026aut">6</a></dt>
+  <dd><p>A.&#160;Kovaľ. Prime-order automorphisms of strongly regular graphs: an isotypic eigenlattice discriminant obstruction. Preprint, Zenodo, 2026. <a href ="https://doi.org/10.5281/zenodo.24653415">doi:10.5281/zenodo.24653415</a>. </p>
+</dd>
+  <dt><a name="lee">7</a></dt>
+  <dd><p>C.&#160;Lee. Formalization of the Smith–Minkowski–Siegel mass formula. Lean library. <a href="https://github.com/chlee-0/formalization-of-smith-minkowski-siegel-mass-formula">https://github.com/chlee-0/formalization-of-smith-minkowski-siegel-mass-formula</a>. </p>
+</dd>
+  <dt><a name="machuca2026">8</a></dt>
+  <dd><p>A.&#160;Machuca. A kernel-checked Lean 4 proof that Conway’s 99-graph has no automorphism of order 7, with certified SAT cross-checks. Preprint, Zenodo, 2026. <a href ="https://doi.org/10.5281/zenodo.23307120">doi:10.5281/zenodo.23307120</a>. </p>
+</dd>
+  <dt><a name="cakelpr">9</a></dt>
+  <dd><p>Y.&#160;K.&#160;Tan, M.&#160;J.&#160;H.&#160;Heule and M.&#160;O.&#160;Myreen. cake_lpr: Verified propagation redundancy checking in CakeML. In <em>Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2021)</em>, Lecture Notes in Computer Science 12652, Springer, 2021. </p>
+</dd>
+</dl>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <a href="sec-srg69.html" title="The parameters \((69,20,7,5)\): no strongly regular graph"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Blueprint"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+</body>
+</html>

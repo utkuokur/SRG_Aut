@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Common notions and tools</title>
+<link rel="next" href="sec-srg69.html" title="The parameters : no strongly regular graph" />
+<link rel="prev" href="sec-intro.html" title="Introduction" />
+<link rel="up" href="index.html" title="Blueprint" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Blueprint</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sec-intro.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sec-intro.html#a0000000004"><span class="toc_ref"></span> <span class="toc_entry">The method.</span></a>
+ </li>
+<li class="">
+  <a href="sec-intro.html#a0000000005"><span class="toc_ref"></span> <span class="toc_entry">How to read this document.</span></a>
+ </li>
+<li class="">
+  <a href="sec-intro.html#a0000000006"><span class="toc_ref"></span> <span class="toc_entry">Organisation.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sec-common.html"><span class="toc_ref">2</span> <span class="toc_entry">Common notions and tools</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sec-common.html#ssec:common-srg"><span class="toc_ref">2.1</span> <span class="toc_entry">Strongly regular graphs and their automorphisms</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#ssec:common-perm"><span class="toc_ref">2.2</span> <span class="toc_entry">Permutations of prime order</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#ssec:common-orbit"><span class="toc_ref">2.3</span> <span class="toc_entry">Orbit matrices</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#sec:cnf"><span class="toc_ref">2.4</span> <span class="toc_entry">Formulas and certificates</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#ssec:common-linalg"><span class="toc_ref">2.5</span> <span class="toc_entry">A fact of linear algebra</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#ssec:common-lattices"><span class="toc_ref">2.6</span> <span class="toc_entry">Lattices</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sec-srg69.html"><span class="toc_ref">3</span> <span class="toc_entry">The parameters \((69,20,7,5)\): no strongly regular graph</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sec-srg69.html#ssec:srg69-vectors"><span class="toc_ref">3.1</span> <span class="toc_entry">The vectors of the vertices</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-hosts"><span class="toc_ref">3.2</span> <span class="toc_entry">A maximal even lattice, and two cases</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-roots"><span class="toc_ref">3.3</span> <span class="toc_entry">Even unimodular lattices with roots</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-octads"><span class="toc_ref">3.4</span> <span class="toc_entry">No design of octads</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-leech"><span class="toc_ref">3.5</span> <span class="toc_entry">Even unimodular lattices without roots</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-genus"><span class="toc_ref">3.6</span> <span class="toc_entry">Lattices with the discriminant form \(q_8\)</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-catalogue"><span class="toc_ref">3.7</span> <span class="toc_entry">The odd unimodular lattices of rank \(25\)</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-positions"><span class="toc_ref">3.8</span> <span class="toc_entry">The positions of the root and of \(z\)</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-classes"><span class="toc_ref">3.9</span> <span class="toc_entry">Six classes of positions</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#a0000000007"><span class="toc_ref">3.10</span> <span class="toc_entry">The proof of <a href="sec-intro.html#thm:srg69-main">Theorem 1.1</a></span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-rests"><span class="toc_ref">3.11</span> <span class="toc_entry">What the proof rests on, and the proof of Kovaľ</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sec-srg88.html"><span class="toc_ref">4</span> <span class="toc_entry">The parameters \((88,27,6,9)\): no automorphism of order five or eleven</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sec-srg88.html#ssec:srg88-large"><span class="toc_ref">4.1</span> <span class="toc_entry">Automorphisms of prime order at least eleven</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-eleven"><span class="toc_ref">4.2</span> <span class="toc_entry">The prime eleven</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-fixed"><span class="toc_ref">4.3</span> <span class="toc_entry">The prime five: three fixed vertices</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-census"><span class="toc_ref">4.4</span> <span class="toc_entry">The census of orbit matrices</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-structure"><span class="toc_ref">4.5</span> <span class="toc_entry">The lattice of the moving orbits</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-niemeier"><span class="toc_ref">4.6</span> <span class="toc_entry">Even unimodular lattices of rank \(24\) with an automorphism of order five</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-lagr"><span class="toc_ref">4.7</span> <span class="toc_entry">Lagrangians and the seven classes</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-search"><span class="toc_ref">4.8</span> <span class="toc_entry">The search and the proof of <a href="sec-intro.html#thm:srg88-main">Theorem 1.2</a></span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="sec:common">2 Common notions and tools</h1>
+
+<p>The proofs of both theorems use a small Lean library, <span class="ttfamily">GraphCert</span>, on graphs, formulas and certificates, and a library on integral lattices, <span class="ttfamily">IntegralLattices</span>. In this section, we collect the notions and the results which do not depend on the parameters of the graph. Throughout, we use the notation \([n] := \{ 0,1,\ldots ,n-1\} \). All graphs are finite and simple. </p>
+<h2 id="ssec:common-srg">2.1 Strongly regular graphs and their automorphisms</h2>
+
+<div class="definition_thmwrapper theorem-style-definition" id="def:srg">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1</span>
+    <span class="definition_thmtitle">Strongly regular graph</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#def:srg">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=SimpleGraph.IsSRGWith#doc" class="lean_decl">SimpleGraph.IsSRGWith</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A graph \(\Gamma \) on \(n\) vertices is <i class="itshape">strongly regular with parameters \((n,k,\lambda ,\mu )\)</i>, if it is \(k\)-regular, any two adjacent vertices have exactly \(\lambda \) common neighbours, and any two distinct non-adjacent vertices have exactly \(\mu \) common neighbours. We write \(\mathrm{srg}(n,k,\lambda ,\mu )\) for such a graph. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:aut">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2</span>
+    <span class="definition_thmtitle">Automorphism group</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#def:aut">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  An <i class="itshape">isomorphism</i> between graphs \(\Gamma \) and \(\Gamma '\) is a bijection of the vertex sets, under which adjacency in \(\Gamma \) corresponds exactly to adjacency in \(\Gamma '\). The isomorphisms from \(\Gamma \) to itself form a finite group, the <i class="itshape">automorphism group</i> \(\operatorname {Aut}\Gamma \). </p>
+
+  </div>
+</div>
+<p>For a vertex \(x\) of a graph \(\Gamma \), we write \(N(x)\) for the set of neighbours of \(x\). We write \(u \sim v\), if \(u\) and \(v\) are adjacent. </p>
+<p>For a graph \(\Gamma \) on \(n\) vertices, we write \(A\) for its adjacency matrix, \(I\) for the identity matrix and \(J\) for the all-ones matrix, all of size \(n\times n\). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg-matrix">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">2.1</span>
+    <span class="lemma_thmtitle">The adjacency identity</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#lem:srg-matrix">#</a>
+    
+    <a class="icon proof" href="sec-common.html#a0000000008"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  Let \(\Gamma \) be an \(\mathrm{srg}(n,k,\lambda ,\mu )\). Then, \(AJ = JA = kJ\) and </p>
+<div class="displaymath" id="a0000000009">
+  \[  A^2 = kI + \lambda A + \mu (J - I - A)  \]
+</div>
+<p> Consequently, on the orthogonal complement of the all-ones vector, the matrix \(A\) satisfies \(A^2 = (\lambda -\mu ) A + (k-\mu )\), so it has at most two eigenvalues \(r {\gt} s\) there, the roots of \(x^2 - (\lambda - \mu )x - (k-\mu )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000008">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The entry of \(A^2\) at \((u,v)\) is the number of common neighbours of \(u\) and \(v\), which is \(k\), \(\lambda \) or \(\mu \), according to whether \(u = v\), \(u\sim v\), or neither. The row sums of \(A\) are equal to \(k\), which gives \(AJ = JA = kJ\). On a vector which is orthogonal to the all-ones vector, the matrix \(J\) acts as zero. </p>
+
+  </div>
+</div>
+<p>For the two parameter sets of this document, the eigenvalues \(r, s\) and their multiplicities \(f, g\) (which are determined by \(1 + f + g = n\) and \(k + fr + gs = \operatorname {tr}A = 0\)) are as follows. </p>
+<div class="displaymath" id="a0000000010">
+  \[  \begin{array}{c|cc|cc} (n,k,\lambda ,\mu ) &  r &  s &  f &  g \\ \hline (69,20,7,5) &  5 &  -3 &  23 &  45 \\ (88,27,6,9) &  3 &  -6 &  55 &  32 \end{array}  \]
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:cauchy">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">2.2</span>
+    <span class="lemma_thmtitle">Reduction to an automorphism of prime order</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#lem:cauchy">#</a>
+    
+    <a class="icon proof" href="sec-common.html#a0000000011"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/GraphCert/Automorphism.lean#L35" class="lean_decl">GraphCert.exists_graphAut_orderOf_eq_prime</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\Gamma \) be a finite graph and let \(p\) be a prime with \(p \mid |\operatorname {Aut}\Gamma |\). Then, \(\Gamma \) has an automorphism of order \(p\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000011">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The group \(\operatorname {Aut}\Gamma \) is a subgroup of the symmetric group on the vertex set, so it is finite, and we apply Cauchy’s Theorem. </p>
+
+  </div>
+</div>
+<p>By <a href="sec-common.html#lem:cauchy">Lemma 2.2</a>, <a href="sec-intro.html#thm:srg88-main">Theorem 1.2</a> follows, once the automorphisms of order \(5\) and of order \(11\) are excluded. The parameters of a strongly regular graph are invariant under isomorphisms, so the vertex set may be taken to be \([n]\) whenever it is convenient. The Lean proof of <a href="sec-intro.html#thm:srg88-main">Theorem 1.2</a> first treats graphs on the vertex set \([88]\), and then passes to an arbitrary vertex set in this way. </p>
+<h2 id="ssec:common-perm">2.2 Permutations of prime order</h2>
+
+<p>For a permutation \(\pi \) of a set \(X\), we write \(\operatorname {Fix}\pi = \{  x\in X : \pi (x) = x\} \) for the set of fixed points. </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:grp-fixed-congruence">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">2.3</span>
+    <span class="lemma_thmtitle">Fixed-point congruence</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#lem:grp-fixed-congruence">#</a>
+    
+    <a class="icon proof" href="sec-common.html#a0000000012"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/GraphCert/Strata.lean#L84" class="lean_decl">GraphCert.card_filter_fixed_modEq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(\pi \) be a permutation of a set \(X\), such that \(\pi ^p = 1\) for a prime \(p\). Let \(t \subseteq X\) be a finite subset with \(\pi (t) \subseteq t\). Then, </p>
+<div class="displaymath" id="a0000000013">
+  \[  | t \cap \operatorname {Fix}\pi | \equiv |t| \pmod p  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000012">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Since \(\pi \) is injective and \(t\) is finite, the inclusion \(\pi (t) \subseteq t\) is an equality, so \(\pi \) restricts to a permutation of \(t\). The \(p\)-th power of this permutation is the identity, so each of its cycles has length \(1\) or \(p\). Hence, \(t\) is the disjoint union of \(t \cap \operatorname {Fix}\pi \) and of cycles with \(p\) elements each. </p>
+
+  </div>
+</div>
+<p>For an automorphism \(\sigma \) of prime order \(p\) of a graph on \(n\) vertices, we write \(\varphi = \varphi (\sigma ) = |\operatorname {Fix}\sigma |\) for the number of fixed vertices. By <a href="sec-common.html#lem:grp-fixed-congruence">Lemma 2.3</a>, we have \(\varphi \equiv n \pmod p\). The orbits of \(\langle \sigma \rangle \) on the vertices are the \(\varphi \) fixed vertices and the \((n-\varphi )/p\) cycles of length \(p\), which we call the <i class="itshape">moving orbits</i>. </p>
+<h2 id="ssec:common-orbit">2.3 Orbit matrices</h2>
+
+<div class="definition_thmwrapper theorem-style-definition" id="def:orbit-matrix">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3</span>
+    <span class="definition_thmtitle">Orbit matrix</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#def:orbit-matrix">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  Let \(\Gamma \) be a graph and let \(G \leq \operatorname {Aut}\Gamma \) be a group of automorphisms, with orbits \(O_1,\ldots ,O_m\) on the vertices, of sizes \(n_1,\ldots ,n_m\). For a vertex \(x \in O_i\), the number \(Q_{ij} = |N(x)\cap O_j|\) of neighbours of \(x\) in the orbit \(O_j\) does not depend on the choice of \(x\) in \(O_i\). The \(m\times m\) matrix \(Q = (Q_{ij})\) is the <i class="itshape">orbit matrix</i> of \(G\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:orbit-matrix">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">2.4</span>
+    <span class="lemma_thmtitle">Equations of the orbit matrix</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#lem:orbit-matrix">#</a>
+    
+    <a class="icon proof" href="sec-common.html#a0000000014"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-common.html#def:srg">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Blocks.lean#L80" class="lean_decl">SRG88O5O11.sum_card_blk</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/ElevenOrdering.lean#L29" class="lean_decl">SRG88O5O11.card_blk_comm</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Blocks.lean#L158" class="lean_decl">SRG88O5O11.orbit_eq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(\Gamma \) be an \(\mathrm{srg}(n,k,\lambda ,\mu )\) and let \(Q\) be the orbit matrix of a group of automorphisms, with orbit sizes \(n_1,\ldots ,n_m\). Then: </p>
+<ol class="enumerate">
+  <li><p>Every row of \(Q\) sums to \(k\), and \(0\leq Q_{ij} \leq n_j\). </p>
+</li>
+  <li><p>We have \(n_i Q_{ij} = n_j Q_{ji}\), for all \(i,j\). </p>
+</li>
+  <li><p>We have \(Q^2 = (k-\mu ) I + (\lambda -\mu ) Q + \mu N\), where \(N\) is the \(m\times m\) matrix with \(N_{ij} = n_j\). </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000014">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The first part is clear. For the second part, we count the edges between \(O_i\) and \(O_j\) from both sides. For the third part, let \(F\) be the \(n\times m\) matrix with \(F_{x,i} = 1\) if \(x \in O_i\) and \(F_{x,i} = 0\) otherwise. By the definition of \(Q\), we have \(AF = FQ\), and also \(JF = FN\). By <a href="sec-common.html#lem:srg-matrix">Lemma 2.1</a>, we obtain \(FQ^2 = A^2F = F\big((k-\mu )I + (\lambda -\mu )Q + \mu N\big)\). The columns of \(F\) are linearly independent, so \(F\) may be cancelled on the left. </p>
+
+  </div>
+</div>
+<p>In Lean, these equations are proved in the cases in which they are used. The declarations linked above are the ones for the parameters \((88,27,6,9)\) and an automorphism of order \(11\), where all orbits have the length \(11\). For the cyclic group generated by an automorphism \(\sigma \) of prime order \(p\), the orbit sizes are \(1\) and \(p\). The diagonal entry \(Q_{ii}\) of a moving orbit is the number of neighbours of a vertex inside its own orbit. </p>
+<h2 id="sec:cnf">2.4 Formulas and certificates</h2>
+
+<p>Next, we lay out the small amount of propositional logic which the proofs rest on. No background in logic is assumed: every notion is a finite combinatorial object over the two-element set \(\{ 0,1\} \). </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:cnf-formula">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">4</span>
+    <span class="definition_thmtitle">Literals, clauses and formulas</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#def:cnf-formula">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  We fix a countable set of <i class="itshape">variables</i> \(x_1, x_2, x_3, \ldots \). </p>
+<ol class="enumerate">
+  <li><p>A <i class="itshape">literal</i> is a nonzero integer. For \(v \geq 1\), the literal \(v\) is the assertion that the variable \(x_v\) takes the value \(1\), and the literal \(-v\) is the assertion that \(x_v\) takes the value \(0\). </p>
+</li>
+  <li><p>A <i class="itshape">clause</i> is a finite list of literals, read <em>disjunctively</em>: at least one of these assertions holds. </p>
+</li>
+  <li><p>A <i class="itshape">formula in conjunctive normal form</i> (shortly, a <i class="itshape">CNF formula</i>) is a finite list \(F = (C_1,\ldots ,C_m)\) of clauses, read <em>conjunctively</em>: every clause holds. </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:cnf-valuation">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5</span>
+    <span class="definition_thmtitle">Valuations and satisfaction</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#def:cnf-valuation">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  A <i class="itshape">valuation</i> is a function \(a : \{ 1,2,3,\ldots \}  \rightarrow \{ 0,1\} \), which assigns a value to every variable. </p>
+<ol class="enumerate">
+  <li><p>A valuation \(a\) <i class="itshape">satisfies</i> the literal \(v\), if \(a(v) = 1\), and it satisfies the literal \(-v\), if \(a(v) = 0\). </p>
+</li>
+  <li><p>A valuation satisfies a clause \(C\), if it satisfies <em>at least one</em> literal of \(C\). It satisfies a CNF formula \(F\), if it satisfies <em>every</em> clause of \(F\). </p>
+</li>
+  <li><p>A CNF formula \(F\) is <i class="itshape">satisfiable</i>, if some valuation satisfies it, and <i class="itshape">unsatisfiable</i>, if no valuation does. </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<p>Most of the formulas below are not lists of clauses but lists of linear constraints over the integers. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:pb">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">6</span>
+    <span class="definition_thmtitle">Pseudo-Boolean formulas</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#def:pb">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A <i class="itshape">pseudo-Boolean constraint</i> is a formal expression \(\sum _{i} w_i \ell _i \geq b\) or \(\sum _i w_i \ell _i = b\), where the \(w_i\) and \(b\) are integers and the \(\ell _i\) are literals. A valuation \(a\) satisfies the constraint, if the inequality or the equation holds in \(\mathbb {Z}\), when every literal is replaced by \(1\) if \(a\) satisfies it and by \(0\) otherwise. A <i class="itshape">pseudo-Boolean formula</i> is a finite list of pseudo-Boolean constraints. It is <i class="itshape">unsatisfiable</i>, if no valuation satisfies all of its constraints. </p>
+
+  </div>
+</div>
+<p>A clause \((\ell _1,\ldots ,\ell _m)\) is the constraint \(\ell _1 + \cdots + \ell _m \geq 1\), so CNF formulas are special pseudo-Boolean formulas. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:certificate">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">7</span>
+    <span class="definition_thmtitle">Certificates</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#def:certificate">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  A <i class="itshape">certificate</i> is a statement of the form “the formula \(F\) is unsatisfiable”, for a CNF formula or a pseudo-Boolean formula \(F\) which is defined in Lean, and which is established in the following way: </p>
+<ol class="enumerate">
+  <li><p>A Lean program prints \(F\) as a text file. The text is a function of the Lean definition of \(F\): no formula is read from a file. </p>
+</li>
+  <li><p>A solver produces a proof that the printed formula is unsatisfiable: a clausal derivation in the LRAT format for a CNF formula, and a cutting-planes derivation for a pseudo-Boolean formula. </p>
+</li>
+  <li><p>A formally verified proof checker accepts the proof for the printed text: <span class="sffamily">cake_lpr</span> <span class="cite">
+	[
+	<a href="sec-srg88.html#cakelpr" >9</a>
+	]
+</span> for CNF formulas, and <span class="sffamily">CakePB</span> <span class="cite">
+	[
+	<a href="sec-srg88.html#cakepb" >4</a>
+	]
+</span> for pseudo-Boolean formulas. Both checkers are verified in the proof assistant HOL4, down to the machine code which is executed. </p>
+</li>
+</ol>
+<p> In Lean, a certificate is a <em>hypothesis</em> of the final theorem: it is a proposition about a formula defined in Lean, and the checker supplies the reason to accept it. </p>
+
+  </div>
+</div>
+<p>The derivations in the second item consist of small steps, which the checker verifies one after the other. In a clausal derivation, every step adds a clause to the formula, in such a way that a satisfiable formula stays satisfiable, and the last step adds the empty clause, which no valuation satisfies. The LRAT format records, for each step, the earlier clauses which justify it. In a cutting-planes derivation, every step adds a linear constraint which follows from the earlier ones, for example by addition or by division with rounding, and the last step adds a constraint which no valuation satisfies. </p>
+<p>Thus, the solvers are not trusted: a wrong proof is rejected by the checker. What is trusted for a certificate is the checker, and the correspondence between the Lean formula and the printed text. That correspondence is fixed by two small conventions (<a href="sec-common.html#rem:dimacs">Remark 1</a>), and Lean proves that reading the printed text back gives the formula (<a href="sec-common.html#lem:print-read">Lemma 2.5</a>); what remains to be compared by reading is that the checker reads the text in the same way. </p>
+<div class="remark_thmwrapper theorem-style-definition" id="rem:dimacs">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">1</span>
+    <span class="remark_thmtitle">Conventions of the files and of the formalisation</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#rem:dimacs">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>  In a CNF file, the literals are written as signed integers, exactly as in <a href="sec-common.html#def:cnf-formula">Definition 4</a>, and a clause is a line of literals terminated by \(0\). In a pseudo-Boolean file, the literal \(v\) is written as the name <span class="ttfamily">x</span>\(v\) of the variable, with a tilde in front of it for the literal \(-v\), and a constraint is a line of weighted literals, a comparison sign and the bound. In Lean, the variables of a CNF formula are counted from \(0\), so the literals \(v+1\) and \(-(v+1)\) of the files correspond to the pairs \((v,1)\) and \((v,0)\) of the formalisation. The maps which write formulas as text, and the maps which read such text, are fixed once, in deliberately small Lean files. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:print-read">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">2.5</span>
+    <span class="lemma_thmtitle">Printing and reading</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#lem:print-read">#</a>
+    
+    <a class="icon proof" href="sec-common.html#a0000000015"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let a CNF formula, or a pseudo-Boolean formula, be printed as text by the maps of <a href="sec-common.html#rem:dimacs">Remark 1</a>. If the text is read as the format prescribes (comment lines are skipped; a CNF file is the header <span class="ttfamily">p cnf \(V\) \(C\)</span> and one clause per line, ended by \(0\); a pseudo-Boolean file is one constraint per line, weighted literals, the comparison sign, the bound and <span class="ttfamily">;</span>), then the result is the formula, and for a CNF formula also the two numbers of the header. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000015">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The text is split into lines and the lines into tokens, and a token is read as a number. Each step undoes the corresponding step of printing: splitting undoes joining with the separator, since no printed piece contains the separator, and reading a token undoes the printing of a number, since the printed digits of a number are read back as that number. The proof is by induction over the clauses, the constraints and the terms. </p>
+
+  </div>
+</div>
+<h2 id="ssec:common-linalg">2.5 A fact of linear algebra</h2>
+
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:idempotent">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">2.6</span>
+    <span class="lemma_thmtitle">Trace and rank of an idempotent</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#lem:idempotent">#</a>
+    
+    <a class="icon proof" href="sec-common.html#a0000000016"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/GraphCert/LinearAlgebra.lean#L16" class="lean_decl">GraphCert.matrix_trace_eq_rank_of_idempotent</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(E\) be a square matrix over a field \(K\) with \(E^2 = E\). Then, \(\operatorname {tr}E = \operatorname {rank}E\) in \(K\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000016">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The space \(K^n\) is the direct sum of the image and the kernel of \(E\), and \(E\) acts as the identity on its image and as zero on its kernel. </p>
+
+  </div>
+</div>
+<h2 id="ssec:common-lattices">2.6 Lattices</h2>
+
+<p>For the parameters \((69,20,7,5)\), we attach a lattice to the graph, and for the parameters \((88,27,6,9)\) and the prime \(5\), we attach lattices to the graph and its automorphism. We fix the terminology, and we state the results on lattices which are used in <a href="sec-srg69.html">Section 3</a> and <a href="sec-srg88.html">Section 4</a>. All of them are proved in Lean. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lattice">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">8</span>
+    <span class="definition_thmtitle">Lattices</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#def:lattice">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/IntegralLattices/EvenUnimodular.lean#L50" class="lean_decl">IntegralLattices.EvenUnimodular.PositiveEvenUnimodular</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \(E\) be a vector space over \(\mathbb {Q}\) of finite dimension \(n\), with a positive definite symmetric bilinear form \(B\). A <i class="itshape">lattice</i> in \(E\) is a subgroup \(L \subseteq E\) which is generated by a basis of \(E\). The number \(B(x,x)\) is the <i class="itshape">norm</i> of a vector \(x\). </p>
+<ol class="enumerate">
+  <li><p>The <i class="itshape">dual</i> of \(L\) is the lattice \(L^\#  = \{  x\in E : B(x,y) \in \mathbb {Z}\text{ for all } y \in L\} \). The lattice \(L\) is <i class="itshape">integral</i>, if \(L\subseteq L^\# \), and <i class="itshape">unimodular</i>, if \(L = L^\# \). </p>
+</li>
+  <li><p>The lattice \(L\) is <i class="itshape">even</i>, if \(B(x,x) \in 2\mathbb {Z}\) for all \(x \in L\). An even lattice is integral. </p>
+</li>
+  <li><p>For an integral lattice \(L\), the finite abelian group \(L^\# /L\) is the <i class="itshape">discriminant group</i> of \(L\). If \(L\) is even, then \(q(x + L) = \tfrac 12 B(x,x) \bmod 1\) is a well-defined quadratic form on \(L^\# /L\) with values in \(\mathbb {Q}/\mathbb {Z}\), the <i class="itshape">discriminant form</i>. </p>
+</li>
+  <li><p>A <i class="itshape">root</i> of an even lattice is a vector of norm \(2\). </p>
+</li>
+</ol>
+<p> We say that \(L\) is an <i class="itshape">even unimodular lattice of rank \(n\)</i>, if it is even and unimodular. </p>
+
+  </div>
+</div>
+<p>The root lattices \(A_n\), \(D_n\), \(E_6\), \(E_7\) and \(E_8\) are even lattices which are generated by their roots. The lattice \(E_8\) is unimodular, and so is the lattice \(D_{16}^+\), which contains \(D_{16}\) with index \(2\). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:max-even">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">2.7</span>
+    <span class="lemma_thmtitle">Maximal even overlattices</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#lem:max-even">#</a>
+    
+    <a class="icon proof" href="sec-common.html#a0000000017"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-common.html#def:lattice">Definition 8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/IntegralLattices/MaximalEvenEnlargement.lean#L69" class="lean_decl">IntegralLattices.MaximalEvenEnlargement.exists_maximal_even</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/IntegralLattices/MaximalEvenEnlargement.lean#L77" class="lean_decl">IntegralLattices.MaximalEvenEnlargement.maximal_even_dual_mem</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Every even lattice \(L\) is contained in an even lattice \(M\) in the same space which is maximal with this property. For such a lattice \(M\), every \(x \in M^\# \) with \(B(x,x)\in 2\mathbb {Z}\) lies in \(M\). In other words, the discriminant form of \(M\) takes the value \(0\) only at \(0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000017">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Every even lattice which contains \(L\) is contained in \(L^\# \), and \(L^\# /L\) is finite, so a maximal one exists. If \(x \in M^\# \) has an even norm, then \(M + \mathbb {Z}x\) is an even lattice, so \(x \in M\) by maximality. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:milgram">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">2.8</span>
+    <span class="theorem_thmtitle">Milgram’s identity</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#thm:milgram">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-common.html#def:lattice">Definition 8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/IntegralLattices/Milgram.lean#L26" class="lean_decl">IntegralLattices.milgram</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(L\) be an even lattice of rank \(n\) with discriminant group \(D\) and discriminant form \(q\). Then, </p>
+<div class="displaymath" id="a0000000018">
+  \[  \frac{1}{\sqrt{|D|}} \sum _{x\in D} e^{2\pi i q(x)} = e^{2\pi i n/8}  \]
+</div>
+
+  </div>
+</div>
+<p><a href="sec-common.html#thm:milgram">Theorem 2.8</a> is used as a filter: it excludes candidate discriminant forms of a lattice of known rank. Its proof is by the transformation laws of theta functions. </p>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:rank16">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">2.9</span>
+    <span class="theorem_thmtitle">Even unimodular lattices of rank \(16\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#thm:rank16">#</a>
+    
+    <a class="icon proof" href="sec-common.html#a0000000019"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-common.html#def:lattice">Definition 8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/CensusRank16.lean#L29" class="lean_decl">SRG88O5O11.identify16</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Every even unimodular lattice of rank \(16\) is isometric to \(E_8\oplus E_8\) or to \(D_{16}^+\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000019">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The theta function of an even unimodular lattice of rank \(16\) is a modular form of weight \(8\) with constant term \(1\), and the space of these modular forms is one-dimensional. So, the lattice has \(480\) roots. The roots of an even lattice form a root system, whose irreducible components are of the types \(A_n\), \(D_n\), \(E_6\), \(E_7\), \(E_8\), with known ranks and numbers of roots. In rank at most \(16\), the only root systems with \(480\) roots are \(E_8\oplus E_8\) and \(D_{16}\). In the first case, the root lattice is unimodular, so it is the whole lattice. In the second case, the lattice is one of the two even unimodular lattices between \(D_{16}\) and its dual, which are isometric. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:glue">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">2.10</span>
+    <span class="lemma_thmtitle">Gluing</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-common.html#lem:glue">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-common.html#def:lattice">Definition 8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/IntegralLattices/SelfDualOverlattice.lean#L40" class="lean_decl">IntegralLattices.SelfDualOverlattice.realizes_opposite_glue</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(L_1 \subseteq E_1\) and \(L_2\subseteq E_2\) be even lattices, and suppose that there is an isomorphism \(\gamma \) between their discriminant groups with \(q_2(\gamma (x)) = -q_1(x)\) for all \(x\). Then, \(\Lambda = \{  (x,y) \in L_1^\#  \times L_2^\#  : \gamma (x + L_1) = y + L_2\} \) is an even unimodular lattice in \(E_1 \times E_2\), of rank \(\dim E_1 + \dim E_2\), which contains \(L_1 \times L_2\). </p>
+
+  </div>
+</div>
+<p>These results are combined as follows. The lattice which is attached to a graph is enlarged to a maximal even lattice \(M\). The discriminant form of \(M\) takes the value zero only at zero, which leaves few possibilities, and <a href="sec-common.html#thm:milgram">Theorem 2.8</a> leaves fewer. In <a href="sec-srg69.html">Section 3</a>, two possibilities remain, and each of them is treated separately. In <a href="sec-srg88.html">Section 4</a>, only one possibility remains for the lattice of the census, and a root lattice \(L'\) with the opposite discriminant form is glued to \(M\). The result is an even unimodular lattice of rank \(16\), which is known by <a href="sec-common.html#thm:rank16">Theorem 2.9</a>. So, the vectors which come from the graph can be searched for in an explicit lattice. </p>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <a href="sec-intro.html" title="Introduction"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Blueprint"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sec-srg69.html" title="The parameters \((69,20,7,5)\): no strongly regular graph"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+</body>
+</html>

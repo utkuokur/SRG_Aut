@@ -1,0 +1,3126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The parameters \((69,20,7,5)\): no strongly regular graph</title>
+<link rel="next" href="sec-srg88.html" title="The parameters : no automorphism of order five or eleven" />
+<link rel="prev" href="sec-common.html" title="Common notions and tools" />
+<link rel="up" href="index.html" title="Blueprint" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Blueprint</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sec-intro.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sec-intro.html#a0000000004"><span class="toc_ref"></span> <span class="toc_entry">The method.</span></a>
+ </li>
+<li class="">
+  <a href="sec-intro.html#a0000000005"><span class="toc_ref"></span> <span class="toc_entry">How to read this document.</span></a>
+ </li>
+<li class="">
+  <a href="sec-intro.html#a0000000006"><span class="toc_ref"></span> <span class="toc_entry">Organisation.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sec-common.html"><span class="toc_ref">2</span> <span class="toc_entry">Common notions and tools</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sec-common.html#ssec:common-srg"><span class="toc_ref">2.1</span> <span class="toc_entry">Strongly regular graphs and their automorphisms</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#ssec:common-perm"><span class="toc_ref">2.2</span> <span class="toc_entry">Permutations of prime order</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#ssec:common-orbit"><span class="toc_ref">2.3</span> <span class="toc_entry">Orbit matrices</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#sec:cnf"><span class="toc_ref">2.4</span> <span class="toc_entry">Formulas and certificates</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#ssec:common-linalg"><span class="toc_ref">2.5</span> <span class="toc_entry">A fact of linear algebra</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#ssec:common-lattices"><span class="toc_ref">2.6</span> <span class="toc_entry">Lattices</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sec-srg69.html"><span class="toc_ref">3</span> <span class="toc_entry">The parameters \((69,20,7,5)\): no strongly regular graph</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sec-srg69.html#ssec:srg69-vectors"><span class="toc_ref">3.1</span> <span class="toc_entry">The vectors of the vertices</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-hosts"><span class="toc_ref">3.2</span> <span class="toc_entry">A maximal even lattice, and two cases</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-roots"><span class="toc_ref">3.3</span> <span class="toc_entry">Even unimodular lattices with roots</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-octads"><span class="toc_ref">3.4</span> <span class="toc_entry">No design of octads</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-leech"><span class="toc_ref">3.5</span> <span class="toc_entry">Even unimodular lattices without roots</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-genus"><span class="toc_ref">3.6</span> <span class="toc_entry">Lattices with the discriminant form \(q_8\)</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-catalogue"><span class="toc_ref">3.7</span> <span class="toc_entry">The odd unimodular lattices of rank \(25\)</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-positions"><span class="toc_ref">3.8</span> <span class="toc_entry">The positions of the root and of \(z\)</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-classes"><span class="toc_ref">3.9</span> <span class="toc_entry">Six classes of positions</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#a0000000007"><span class="toc_ref">3.10</span> <span class="toc_entry">The proof of <a href="sec-intro.html#thm:srg69-main">Theorem 1.1</a></span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-rests"><span class="toc_ref">3.11</span> <span class="toc_entry">What the proof rests on, and the proof of Kovaľ</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sec-srg88.html"><span class="toc_ref">4</span> <span class="toc_entry">The parameters \((88,27,6,9)\): no automorphism of order five or eleven</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sec-srg88.html#ssec:srg88-large"><span class="toc_ref">4.1</span> <span class="toc_entry">Automorphisms of prime order at least eleven</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-eleven"><span class="toc_ref">4.2</span> <span class="toc_entry">The prime eleven</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-fixed"><span class="toc_ref">4.3</span> <span class="toc_entry">The prime five: three fixed vertices</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-census"><span class="toc_ref">4.4</span> <span class="toc_entry">The census of orbit matrices</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-structure"><span class="toc_ref">4.5</span> <span class="toc_entry">The lattice of the moving orbits</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-niemeier"><span class="toc_ref">4.6</span> <span class="toc_entry">Even unimodular lattices of rank \(24\) with an automorphism of order five</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-lagr"><span class="toc_ref">4.7</span> <span class="toc_entry">Lagrangians and the seven classes</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-search"><span class="toc_ref">4.8</span> <span class="toc_entry">The search and the proof of <a href="sec-intro.html#thm:srg88-main">Theorem 1.2</a></span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="sec:srg69">3 The parameters \((69,20,7,5)\): no strongly regular graph</h1>
+
+<p>In this section, we prove <a href="sec-intro.html#thm:srg69-main">Theorem 1.1</a>. The theorem and the plan of the proof are due to A.&#160;Kovaľ <span class="cite">
+	[
+	<a href="sec-srg88.html#koval" >5</a>
+	]
+</span>. The formal proof follows this paper, except where the paper uses results from the literature or computations: at these places, the formal proof has proofs of its own, or certificates in the sense of <a href="sec-common.html#def:certificate">Definition 7</a>. We list the differences in <a href="sec-srg69.html#ssec:srg69-rests">Section 3.11</a>. </p>
+<p>Throughout this section, except where we say otherwise, \(\Gamma \) is a strongly regular graph with parameters \((69,20,7,5)\), with vertex set \(V\) and adjacency matrix \(A\). We assume that such a graph exists, and we derive a contradiction. In contrast to <a href="sec-srg88.html">Section 4</a>, nothing is assumed about automorphisms. By <a href="sec-common.html#lem:srg-matrix">Lemma 2.1</a>, we have \(A^2 = 15I+2A+5J\), and the eigenvalues of \(A\) are \(20\), \(5\) and \(-3\), with multiplicities \(1\), \(23\) and \(45\). </p>
+<p>The proof is organised as follows. In <a href="sec-srg69.html#ssec:srg69-vectors">Section 3.1</a>, the vertices are represented by \(69\) vectors of norm \(4\) in a space of dimension \(24\), which generate an even lattice \(L\). In <a href="sec-srg69.html#ssec:srg69-hosts">Section 3.2</a>, we enlarge \(L\) to an even lattice \(N\) which is unimodular, or whose discriminant form is one explicit form \(q_8\) on a group of order \(8\). If \(N\) is unimodular and has a root, then the vertices become \(69\) words of the binary Golay code which form a \(2\)-\((24,8,7)\) design (<a href="sec-srg69.html#ssec:srg69-roots">Section 3.3</a>), and no such design exists (<a href="sec-srg69.html#ssec:srg69-octads">Section 3.4</a>). If \(N\) is unimodular and has no root, then we obtain a contradiction directly, or a second unimodular lattice which contains the same vectors and has a root (<a href="sec-srg69.html#ssec:srg69-leech">Section 3.5</a>). If \(N\) has the discriminant form \(q_8\), then the vectors lie in an odd unimodular lattice of rank \(25\) (<a href="sec-srg69.html#ssec:srg69-genus">Section 3.6</a>). There are \(665\) such lattices (<a href="sec-srg69.html#ssec:srg69-catalogue">Section 3.7</a>). For each of them, the kernel of Lean checks that only few positions of the vectors are possible (<a href="sec-srg69.html#ssec:srg69-positions">Section 3.8</a>), and the remaining positions are excluded by six formulas (<a href="sec-srg69.html#ssec:srg69-classes">Section 3.9</a>). </p>
+<h2 id="ssec:srg69-vectors">3.1 The vectors of the vertices</h2>
+
+<p>The matrix \(G = 3I+A+J\) has the eigenvalue \(92\) on the all-ones vector \(\mathbf1\), the eigenvalue \(8\) on the eigenspace of \(A\) for \(5\), and the eigenvalue \(0\) on the eigenspace of \(A\) for \(-3\). So, \(G\) is positive semidefinite of rank \(24\), and it is the matrix of the inner products of \(69\) vectors in a space of dimension \(24\). We fix one choice of these vectors, whose coordinates are rational. For a vector \(e\in \mathbb {Q}^V\), we write \(\Sigma e = \sum _{x\in V}e_x\). </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:srg69-vectors">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">9</span>
+    <span class="definition_thmtitle">The vertex vectors</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#def:srg69-vectors">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-common.html#def:lattice">Definition 8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L123" class="lean_decl">KovalSRG69.space</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L51" class="lean_decl">KovalSRG69.form</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L102" class="lean_decl">KovalSRG69.vertex</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L145" class="lean_decl">KovalSRG69.lattice</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Let \(E\) be the space of the vectors \(e\in \mathbb {Q}^V\) with \(Ae = 5e+\frac5{23}(\Sigma e)\mathbf1\), with the symmetric bilinear form \(\langle e,e'\rangle = \frac18\sum _{x\in V}e_xe'_x-\frac7{4232}(\Sigma e)(\Sigma e')\). The <i class="itshape">vertex vector</i> \(v_x\) of a vertex \(x\in V\) is the column of \(G\) at \(x\). The <i class="itshape">vertex lattice</i> \(L\) is the group which is generated by the vertex vectors. Let \(u = \frac1{23}\sum _{x\in V}v_x\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg69-space">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.1</span>
+    <span class="lemma_thmtitle">The space of the vertex vectors</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#lem:srg69-space">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000020"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-vectors">Definition 9</a></li>
+          
+          <li><a href="sec-common.html#lem:idempotent">Lemma 2.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L234" class="lean_decl">KovalSRG69.vertex_mem_space</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Rank.lean#L104" class="lean_decl">KovalSRG69.finrank_space</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Rank.lean#L113" class="lean_decl">KovalSRG69.eq_sum_vertex</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Rank.lean#L34" class="lean_decl">KovalSRG69.form_self_pos</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L263" class="lean_decl">KovalSRG69.form_vertex_vertex</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L258" class="lean_decl">KovalSRG69.form_vertex</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    The vertex vectors lie in \(E\) and span it, \(E\) has dimension \(24\), and the form \(\langle \cdot ,\cdot \rangle \) is positive definite. We have \(\langle v_x,v_x\rangle = 4\), and for \(x\neq y\), we have \(\langle v_x,v_y\rangle = 2\) if \(x\sim y\), and \(\langle v_x,v_y\rangle = 1\) otherwise. Moreover, \(\langle v_x,e\rangle = e_x\) for all \(e\in E\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000020">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> Let \(P = \frac18(A+3I)-\frac5{184}J\). By <a href="sec-common.html#lem:srg-matrix">Lemma 2.1</a>, the matrix \(P\) maps \(\mathbb {Q}^V\) into \(E\), and \(Pe = e\) for all \(e\in E\). So, \(P\) is idempotent with the image \(E\), and by <a href="sec-common.html#lem:idempotent">Lemma 2.6</a>, the dimension of \(E\) is \(\operatorname {tr}P = 69\, (\frac38-\frac5{184}) = 24\). The form is positive definite on all of \(\mathbb {Q}^V\): by the Cauchy–Schwarz inequality, \((\Sigma e)^2\leq 69\sum _xe_x^2\), and \(\frac18-\frac{7\cdot 69}{4232} {\gt} 0\). For \(e\in E\), we have \(Ge = 8e+\frac{28}{23}(\Sigma e)\mathbf1\), and a calculation gives \(\langle Gc,e\rangle = \sum _xc_xe_x\) for all \(c\in \mathbb {Q}^V\). For the unit vectors \(c\), this is the last statement, and for \(e = v_y\), it is the statement on the inner products. Finally, \(u\) is the vector whose coordinates are all equal to \(4\), and \(e = \frac18\sum _xe_xv_x-\frac7{184}(\Sigma e)u\) for all \(e\in E\). So, the vertex vectors span \(E\). </p>
+
+  </div>
+</div>
+<p>In what follows, \(L^\# \) denotes the dual of \(L\) in \(E\). By <a href="sec-srg69.html#lem:srg69-space">Lemma 3.1</a>, it consists of the vectors of \(E\) with integral coordinates. </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg69-u">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.2</span>
+    <span class="lemma_thmtitle">The vector \(u\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#lem:srg69-u">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000021"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-vectors">Definition 9</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-space">Lemma 3.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L292" class="lean_decl">KovalSRG69.u_mem_lattice</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L284" class="lean_decl">KovalSRG69.form_u_u</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L287" class="lean_decl">KovalSRG69.form_vertex_u</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    We have \(u\in L\), \(\langle u,u\rangle = 12\), and \(\langle v_x,u\rangle = 4\) for all \(x\in V\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000021">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> All coordinates of \(u\) are equal to \(4\), so \(\langle v_x,u\rangle = 4\) for all \(x\), by <a href="sec-srg69.html#lem:srg69-space">Lemma 3.1</a>, and \(\langle u,u\rangle = \frac1{23}\cdot 69\cdot 4 = 12\). For a vertex \(x\), we have \(\sum _y\langle v_x,v_y\rangle v_y = Gv_x = 8v_x+28u\). So, the vectors \(28u\) and \(23u = \sum _yv_y\) lie in \(L\). Hence, \(u = 14\cdot 28u-17\cdot 23u\) lies in \(L\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg69-moments">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.3</span>
+    <span class="lemma_thmtitle">The moments</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#lem:srg69-moments">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000022"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-vectors">Definition 9</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-space">Lemma 3.1</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-u">Lemma 3.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L363" class="lean_decl">KovalSRG69.moment_sum</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L368" class="lean_decl">KovalSRG69.moment_sq</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L373" class="lean_decl">KovalSRG69.moment_bound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(e\in E\) and \(h = \langle e,u\rangle \). Then, </p>
+<div class="displaymath" id="a0000000023">
+  \[  \sum _{x\in V}\langle e,v_x\rangle = 23h,\qquad \sum _{x\in V}\langle e,v_x\rangle ^2 = 8\langle e,e\rangle +7h^2  \]
+</div>
+<p> If all the numbers \(\langle e,v_x\rangle \) are integers, i.e., if \(e\in L^\# \), then \(8\langle e,e\rangle +7h^2\geq 23|h|\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000022">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> The first identity holds, since \(\sum _xv_x = 23u\). For the second one, <a href="sec-srg69.html#lem:srg69-space">Lemma 3.1</a> gives \(\sum _x\langle e,v_x\rangle v_x = Ge = 8e+7hu\), and we take the inner product with \(e\). Suppose that the numbers \(c_x = \langle e,v_x\rangle \) are integers. Then, \(c_x(c_x-1)\geq 0\) and \(c_x(c_x+1)\geq 0\) for all \(x\). We sum over \(x\) and obtain \(\sum _xc_x^2\geq |\sum _xc_x|\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg69-eight">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.4</span>
+    <span class="lemma_thmtitle">The dual of the vertex lattice</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#lem:srg69-eight">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000024"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-vectors">Definition 9</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-u">Lemma 3.2</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-moments">Lemma 3.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Space.lean#L349" class="lean_decl">KovalSRG69.eight_smul_mem_lattice</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    We have \(8L^\# \subseteq L\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000024">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> Let \(e\in L^\# \). Since \(u\in L\), the number \(h = \langle e,u\rangle \) is an integer. In the proof of <a href="sec-srg69.html#lem:srg69-moments">Lemma 3.3</a>, we have seen that \(8e = \sum _x\langle e,v_x\rangle v_x-7hu\), and the right-hand side lies in \(L\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg69-roots">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.5</span>
+    <span class="lemma_thmtitle">Vectors of norm two</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#lem:srg69-roots">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000025"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-vectors">Definition 9</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-moments">Lemma 3.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/HostRoots.lean#L212" class="lean_decl">KovalSRG69.host_root</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(N\subseteq E\) be an integral lattice with \(L\subseteq N\), let \(r\in N\) be a vector of norm \(2\), and let \(h = \langle r,u\rangle \). Then, \(h\in \{ 0,1,-1\} \). If \(h = 0\), then \(\langle r,v_x\rangle \in \{ 0,1,-1\} \) for all \(x\in V\). If \(h = \pm 1\), then \(\langle r,v_x\rangle \in \{ 0,h\} \) for all \(x\in V\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000025">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> The numbers \(h\) and \(c_x = \langle r,v_x\rangle \) are integers. By the Cauchy–Schwarz inequality, we have \(c_x^2\leq 8\) and \(h^2\leq 24\). By <a href="sec-srg69.html#lem:srg69-moments">Lemma 3.3</a>, we have \(\sum _xc_x = 23h\) and \(\sum _xc_x^2 = 16+7h^2\). So, for every integer \(a\), </p>
+<div class="displaymath" id="a0000000026">
+  \[  0\leq \sum _{x\in V}(c_x-a)(c_x-a-1) = 16+7h^2-23(2a+1)h+69a(a+1)  \]
+</div>
+<p> For \(h = 2\) and \(a = 0\), the right-hand side is \(-2\), and for \(h = 4\) and \(a = 1\), it is \(-10\). For \(h = 1\) and \(a = 0\), it is zero, so all \(c_x\) are \(0\) or \(1\). Negating \(r\), we obtain the corresponding statements for \(h{\lt}0\). So, it remains to exclude \(h = \pm 3\), and to exclude \(c_x = \pm 2\) if \(h = 0\). </p>
+<p>Suppose that \(h = 3\). If \(c_x = -2\) for some \(x\), then \(r+v_x\) has norm \(2\) and \(\langle r+v_x,u\rangle = 7\), which is impossible. So, \(c_x\geq -1\) for all \(x\). If \(c_x\leq 1\) for all \(x\), then \(\sum _xc_x = 69\) gives \(c_x = 1\) for all \(x\), against \(\sum _xc_x^2 = 79\). So, \(c_x = 2\) for some \(x\), and then \(v_x-r\) has norm \(2\), with \(\langle v_x-r,u\rangle = 1\) and \(\langle v_x-r,v_x\rangle = 2\), which contradicts the case \(h = 1\). The case \(h = -3\) is similar. Finally, if \(h = 0\) and \(c_x = \pm 2\) for some \(x\), then \(v_x\mp r\) has norm \(2\) and \(\langle v_x\mp r,u\rangle = 4\), which has been excluded. </p>
+
+  </div>
+</div>
+<h2 id="ssec:srg69-hosts">3.2 A maximal even lattice, and two cases</h2>
+
+<p>Let \(q_8\) be the quadratic form on \(\mathbb {Z}/4\oplus \mathbb {Z}/2\) with values in \(\mathbb {Q}/\mathbb {Z}\) which is given by \(q_8(i,j) = \frac18(7i^2+2j^2)\). An even lattice has this discriminant form if and only if its discriminant group is the direct sum of cyclic groups of orders \(4\) and \(2\) which are generated by the classes of vectors \(a\) and \(b\), with \(\langle a,a\rangle \in \frac74+2\mathbb {Z}\), \(\langle b,b\rangle \in \frac12+2\mathbb {Z}\) and \(\langle a,b\rangle \in \mathbb {Z}\). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg69-signature">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.6</span>
+    <span class="lemma_thmtitle">Forms with a positive Gauss sum</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#lem:srg69-signature">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000027"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/Common/lean/IntegralLattices/ElementaryClassification.lean#L104" class="lean_decl">IntegralLattices.ElementaryClassification.two_primary_models</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/SignatureZero.lean#L167" class="lean_decl">KovalSRG69.zero_direction_model</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(q\) be a quadratic form with values in \(\mathbb {Q}/\mathbb {Z}\) on a finite abelian group \(D\) with \(4D = 0\). Suppose that the bilinear form of \(q\) is nondegenerate, that \(q\) vanishes only at \(0\), and that the Gauss sum \(\sum _{d\in D}e^{2\pi iq(d)}\) is a positive real number. Then, \(D = 0\), or \(q\) is isometric to \(q_8\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000027">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>A form with the first two properties is an orthogonal sum of a few small pieces, so it is one of finitely many explicit forms, on one of the groups \(0\), \(\mathbb {Z}/2\), \((\mathbb {Z}/2)^2\), \((\mathbb {Z}/2)^3\), \(\mathbb {Z}/4\) and \(\mathbb {Z}/4\oplus \mathbb {Z}/2\). The Gauss sums of these forms are calculated one by one. Apart from the form on the group \(0\), only two forms on \(\mathbb {Z}/4\oplus \mathbb {Z}/2\) have a positive Gauss sum. One of them is \(q_8\), and the other one is isometric to \(q_8\). </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:srg69-hosts">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">3.7</span>
+    <span class="proposition_thmtitle">The two cases</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#prop:srg69-hosts">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000028"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-vectors">Definition 9</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-space">Lemma 3.1</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-eight">Lemma 3.4</a></li>
+          
+          <li><a href="sec-common.html#lem:max-even">Lemma 2.7</a></li>
+          
+          <li><a href="sec-common.html#thm:milgram">Theorem 2.8</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-signature">Lemma 3.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/MaximalHost.lean#L136" class="lean_decl">KovalSRG69.exists_maximal_host</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    There is an even lattice \(N\) in \(E\) with \(L\subseteq N\) which is maximal among the even lattices in \(E\) that contain \(L\), and which is unimodular or has the discriminant form \(q_8\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000028">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> The lattice \(L\) is even, because it is generated by vectors of norm \(4\) whose inner products are integers, and it spans \(E\). Let \(N\) be a maximal even lattice with \(L\subseteq N\), and let \(q\) be its discriminant form. By <a href="sec-common.html#lem:max-even">Lemma 2.7</a>, \(q\) vanishes only at \(0\). By <a href="sec-srg69.html#lem:srg69-eight">Lemma 3.4</a>, we have \(8N^\# \subseteq 8L^\# \subseteq L\subseteq N\). If an element \(d\) of the discriminant group had order \(8\), then \(8q(d)\in \frac12\mathbb {Z}/\mathbb {Z}\), hence \(q(4d) = 16q(d) = 0\) with \(4d\neq 0\), which is impossible. So, the discriminant group is killed by \(4\). By <a href="sec-common.html#thm:milgram">Theorem 2.8</a> for the rank \(24\), the Gauss sum of \(q\) is the square root of the order of the discriminant group. So, the claim follows from <a href="sec-srg69.html#lem:srg69-signature">Lemma 3.6</a>. </p>
+
+  </div>
+</div>
+<p>In the first case, \(N\) is an even unimodular lattice of rank \(24\). In the second case, the discriminant group of \(N\) has order \(8\). The rest of the proof excludes both cases. In the second case, it is convenient to forget the graph, and to keep only its vectors: </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:srg69-configuration">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">10</span>
+    <span class="definition_thmtitle">Configurations</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#def:srg69-configuration">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-common.html#def:srg">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Reduction.lean#L25" class="lean_decl">KovalSRG69.IsConfiguration</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    A <i class="itshape">configuration</i> in a lattice \(N\) is a family of vectors \(v_x\in N\), indexed by the vertices \(x\) of a strongly regular graph with parameters \((69,20,7,5)\), such that \(\langle v_x,v_x\rangle = 4\), \(\langle v_x,v_y\rangle = 2\) for \(x\sim y\), and \(\langle v_x,v_y\rangle = 1\) for all other pairs \(x\neq y\). </p>
+
+  </div>
+</div>
+<p>By <a href="sec-srg69.html#lem:srg69-space">Lemma 3.1</a>, the vertex vectors form a configuration in every lattice which contains \(L\). Conversely, let \((v_x)\) be a configuration in a lattice \(N\) with a positive definite form, and let \(u = \frac1{23}\sum _xv_x\). The proofs of <a href="sec-srg69.html#lem:srg69-u">Lemma 3.2</a> and <a href="sec-srg69.html#lem:srg69-moments">Lemma 3.3</a> use only the inner products of the vertex vectors. So, we have \(u\in N\), \(\langle u,u\rangle = 12\) and \(\langle v_x,u\rangle = 4\) for all \(x\), and the statements of <a href="sec-srg69.html#lem:srg69-moments">Lemma 3.3</a> hold for all \(e\) in the span of the vectors \(v_x\). For an arbitrary vector \(e\), we apply the two identities to the orthogonal projection of \(e\) to this span, and we obtain </p>
+<div class="equation" id="eq:srg69-moments">
+<p>
+  <div class="equation_content">
+    \begin{equation}  \label{eq:srg69-moments} \sum _{x}\langle e,v_x\rangle = 23\, \langle e,u\rangle ,\qquad \sum _{x}\langle e,v_x\rangle ^2\leq 8\langle e,e\rangle +7\langle e,u\rangle ^2 \end{equation}
+  </div>
+  <span class="equation_label">3.1</span>
+</p>
+</div>
+<h2 id="ssec:srg69-roots">3.3 Even unimodular lattices with roots</h2>
+
+<p>In this subsection, \(N\) is an even unimodular lattice in \(E\) with \(L\subseteq N\), and \(R\) is the set of its roots. We show that \(R\neq \emptyset \) leads to a combinatorial design. </p>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:srg69-venkov">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">3.8</span>
+    <span class="theorem_thmtitle">Venkov</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#thm:srg69-venkov">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000029"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-common.html#def:lattice">Definition 8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Venkov/Lattice.lean#L149" class="lean_decl">KovalSRG69.Venkov.venkovRoots</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(N\) be an even unimodular lattice of rank \(24\), and let \(R\) be the set of its roots. Then, \(\sum _{r\in R}\langle r,e\rangle ^2 = \frac{|R|}{12}\langle e,e\rangle \) for all vectors \(e\) in the space of \(N\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000029">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Let \(e_1\) and \(e_2\) be two vectors of the same norm in \(N\otimes \mathbb {R}\), and consider the series \(f = \sum _{n\in N}\big(\langle n,e_1\rangle ^2-\langle n,e_2\rangle ^2\big)q^{\langle n,n\rangle /2}\). Poisson summation, differentiated twice, shows that \(f\) is a modular form of weight \(14\) for the full modular group. Its constant coefficient is \(0\), so \(f\) is the product of the cusp form \(\Delta \) of weight \(12\) and a modular form of weight \(2\). There is no modular form of weight \(2\) other than \(0\), so \(f = 0\). The coefficient of \(q\) in \(f\) is \(\sum _{r\in R}(\langle r,e_1\rangle ^2-\langle r,e_2\rangle ^2)\). Hence, \(\sum _{r\in R}\langle r,e\rangle ^2\) depends only on \(\langle e,e\rangle \), so it is equal to \(c\, \langle e,e\rangle \) with a constant \(c\). We sum this identity over an orthonormal basis of \(N\otimes \mathbb {R}\), and we obtain \(2|R| = 24c\). </p>
+
+  </div>
+</div>
+<p>This is the quadratic form of <a href="sec-srg88.html#thm:srg88-venkov">Theorem 4.20</a>. In Lean, the two theorems are proved independently of each other. </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg69-root-pairs">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.9</span>
+    <span class="lemma_thmtitle">The roots</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#lem:srg69-root-pairs">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000030"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-vectors">Definition 9</a></li>
+          
+          <li><a href="sec-srg69.html#thm:srg69-venkov">Theorem 3.8</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-roots">Lemma 3.5</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-u">Lemma 3.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L114" class="lean_decl">KovalSRG69.RootHost.root_pair_u</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L134" class="lean_decl">KovalSRG69.RootHost.root_orth</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(N\supseteq L\) be an even unimodular lattice in \(E\). Then, \(\langle r,u\rangle = \pm 1\) for every root \(r\) of \(N\). Moreover, two roots \(r\) and \(s\) of \(N\) with \(s\neq \pm r\) are orthogonal. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000030">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> For \(e = u\), the right-hand side of <a href="sec-srg69.html#thm:srg69-venkov">Theorem 3.8</a> is \(\frac{|R|}{12}\cdot 12 = |R|\). By <a href="sec-srg69.html#lem:srg69-roots">Lemma 3.5</a>, every term on the left-hand side is at most \(1\). So, all terms are equal to \(1\). Now, let \(s\neq \pm r\) be two roots. Then, \(\langle r,s\rangle \in \{ 0,1,-1\} \). If \(\langle r,s\rangle = \pm 1\), then \(r\mp s\) is a root, and \(\langle r\mp s,u\rangle \) is \(0\) or \(\pm 2\), which is impossible. </p>
+
+  </div>
+</div>
+<p>Suppose that \(R\neq \emptyset \), and let \(P\) be the set of the roots \(r\) with \(\langle r,u\rangle = 1\). For a subset \(T\subseteq P\), let \(\sigma (T) = \frac12\sum _{r\in T}r\), and for a vertex \(x\), let \(S_x = \{ r\in P : \langle r,v_x\rangle = 1\} \). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg69-frame">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.10</span>
+    <span class="lemma_thmtitle">The frame of the roots</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#lem:srg69-frame">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000031"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-vectors">Definition 9</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-root-pairs">Lemma 3.9</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-roots">Lemma 3.5</a></li>
+          
+          <li><a href="sec-srg69.html#thm:srg69-venkov">Theorem 3.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L221" class="lean_decl">KovalSRG69.RootHost.posRoots_form</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L243" class="lean_decl">KovalSRG69.RootHost.expand</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L295" class="lean_decl">KovalSRG69.RootHost.uIn_eq_half</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L287" class="lean_decl">KovalSRG69.RootHost.vertexIn_eq_half</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L301" class="lean_decl">KovalSRG69.RootHost.card_block</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L309" class="lean_decl">KovalSRG69.RootHost.card_block_inter</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    If \(R\neq \emptyset \), then \(P\) is an orthogonal basis of \(E\), and we have \(\sigma (P) = u\) and \(\sigma (S_x) = v_x\) for all \(x\in V\). Every set \(S_x\) has exactly \(8\) elements, and for \(x\neq y\), the set \(S_x\cap S_y\) has \(4\) elements if \(x\sim y\), and \(2\) elements otherwise. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000031">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> The set \(R\) consists of the elements of \(P\) and their negatives, by <a href="sec-srg69.html#lem:srg69-root-pairs">Lemma 3.9</a>, so the elements of \(P\) are pairwise orthogonal. A vector which is orthogonal to all roots is zero, by <a href="sec-srg69.html#thm:srg69-venkov">Theorem 3.8</a>. So, \(P\) is an orthogonal basis of \(E\), of \(24\) vectors of norm \(2\), and every \(e\in E\) is equal to \(\frac12\sum _{r\in P}\langle r,e\rangle r\). For \(e = u\), this gives \(u = \sigma (P)\). By <a href="sec-srg69.html#lem:srg69-roots">Lemma 3.5</a>, \(\langle r,v_x\rangle \) is \(0\) or \(1\) for \(r\in P\), so \(v_x = \sigma (S_x)\). The remaining statements follow from \(\langle \sigma (T),\sigma (T')\rangle = \frac12|T\cap T'|\), for \(T,T'\subseteq P\), and the inner products of the vertex vectors. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:srg69-design">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">3.11</span>
+    <span class="proposition_thmtitle">A design in a binary code</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#prop:srg69-design">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000032"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-vectors">Definition 9</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-frame">Lemma 3.10</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-moments">Lemma 3.3</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-root-pairs">Lemma 3.9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L429" class="lean_decl">KovalSRG69.RootHost.count_point</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L447" class="lean_decl">KovalSRG69.RootHost.count_pair</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L330" class="lean_decl">KovalSRG69.RootHost.symmDiff_mem_glue</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L348" class="lean_decl">KovalSRG69.RootHost.mem_glue_of_even</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L406" class="lean_decl">KovalSRG69.RootHost.glue_card</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Suppose that \(R\neq \emptyset \). Let \(C\) be the set of the subsets \(T\subseteq P\) with \(\sigma (T)\in N\). </p>
+<ol class="enumerate">
+  <li><p>The set \(C\) contains the empty set and all sets \(S_x\), and it is closed under symmetric differences. Every set \(T\subseteq P\) such that \(|T\cap T'|\) is even for all \(T'\in C\) belongs to \(C\). The number of elements of every set in \(C\) is divisible by \(4\) and different from \(4\). </p>
+</li>
+  <li><p>Every \(r\in P\) lies in exactly \(23\) of the sets \(S_x\), and any two different elements of \(P\) lie together in exactly \(7\) of them. </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000032">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> We have \(\sigma (S_x) = v_x\in N\). For \(T,T'\in C\), the vector \(\sigma (T\triangle T') = \sigma (T)+\sigma (T')-\sum _{r\in T\cap T'}r\) lies in \(N\). The norm \(\frac12|T|\) of \(\sigma (T)\) is even, so \(4\) divides \(|T|\), and if \(|T| = 4\), then \(\sigma (T)\) would be a root with \(\langle \sigma (T),u\rangle = 2\). Suppose that \(T\subseteq P\) meets all sets in \(C\) in an even number of elements, and let \(e\in N\). The set \(T_e\) of the elements \(r\in P\) with odd \(\langle r,e\rangle \) belongs to \(C\), since \(e-\sigma (T_e)\) is an integral combination of the elements of \(P\). So, \(2\langle \sigma (T),e\rangle = \sum _{r\in T}\langle r,e\rangle \equiv |T\cap T_e|\equiv 0\pmod2\). Hence, \(\sigma (T)\) lies in \(N^\#  = N\), and \(T\in C\). </p>
+<p>For \(r\in P\), the second identity of <a href="sec-srg69.html#lem:srg69-moments">Lemma 3.3</a> says that the number of sets \(S_x\) which contain \(r\) is \(8\cdot 2+7 = 23\). For \(r\neq s\) in \(P\), the same identity for \(r+s\) gives \(23+23+2k = 8\cdot 4+7\cdot 4\), where \(k\) is the number of sets \(S_x\) which contain both \(r\) and \(s\). So, \(k = 7\). </p>
+
+  </div>
+</div>
+<p>So, the sets \(S_x\) form a \(2\)-\((24,8,7)\) design: \(69\) blocks of size \(8\) on \(24\) points, such that every two points lie together in exactly \(7\) blocks. In the next subsection, we show that \(C\) is the binary Golay code, and that no such design consists of words of this code. </p>
+<h2 id="ssec:srg69-octads">3.4 No design of octads</h2>
+
+<p>We regard a <i class="itshape">binary code</i> of length \(24\) as a set of subsets of \([24]\) which is closed under symmetric differences; the subsets are its <i class="itshape">words</i>. The <i class="itshape">binary Golay code</i> \(\mathcal G\) is a binary code with \(4096\) words, whose words have the sizes \(0\), \(8\), \(12\), \(16\) and \(24\). It has \(759\) words of size \(8\), which are called <i class="itshape">octads</i>, and every five points lie in exactly one octad. </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg69-golay">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.12</span>
+    <span class="lemma_thmtitle">The Golay code</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#lem:srg69-golay">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000033"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Concrete.lean#L113" class="lean_decl">KovalSRG69.Octads.codeVia_golay</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/GolayTransport.lean#L21" class="lean_decl">KovalSRG69.Octads.exists_perm_eq_concrete</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(P\) be a set with \(24\) elements, and let \(C\) be a set of subsets of \(P\) which contains the empty set and a set with \(8\) elements. Suppose that \(C\) is closed under symmetric differences, that every set \(T\subseteq P\) such that \(|T\cap T'|\) is even for all \(T'\in C\) belongs to \(C\), and that the number of elements of every set in \(C\) is divisible by \(4\) and different from \(4\). Then, there is a bijection of \(P\) with \([24]\) which maps \(C\) onto \(\mathcal G\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000033">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>By assumption, the code \(C\) contains its orthogonal complement, for the pairing \((T,T')\mapsto |T\cap T'|\bmod 2\). Conversely, \(C\) is orthogonal to itself, since \(|T|\), \(|T'|\) and \(|T\triangle T'| = |T|+|T'|-2|T\cap T'|\) are divisible by \(4\) for \(T,T'\in C\). So, \(C\) is self-dual, hence it has \(2^{12}\) words, and the smallest size of a nonempty word is \(8\). In other words, \(C\) is an extended binary Golay code. The uniqueness of this code up to permutations of the points is taken from a formalisation of the sphere packing problem. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:srg69-octad-design">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">11</span>
+    <span class="definition_thmtitle">Designs of octads</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#def:srg69-octad-design">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Design.lean#L140" class="lean_decl">KovalSRG69.Octads.IsOctadDesign</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A <i class="itshape">design of octads</i> is a finite family \(F = (S_x)\) of octads, such that every point of \([24]\) lies in exactly \(23\) of them, and every two points lie together in exactly \(7\) of them. The octads \(S_x\) are the <i class="itshape">members</i> of \(F\). </p>
+
+  </div>
+</div>
+<p>Counting the pairs of a member and one of its points, we see that a design of octads has \(24\cdot 23/8 = 69\) members. In the rest of this subsection, \(F\) is a design of octads. </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg69-octad-counts">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.13</span>
+    <span class="lemma_thmtitle">Intersections</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#lem:srg69-octad-counts">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000034"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-octad-design">Definition 11</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Design.lean#L221" class="lean_decl">KovalSRG69.Octads.inter_card_of_ne</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Fourier.lean#L332" class="lean_decl">KovalSRG69.Octads.card_nbrs</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Design.lean#L252" class="lean_decl">KovalSRG69.Octads.card_disjoint</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Any two different members of \(F\) meet in \(2\) or \(4\) points, and every member meets exactly \(20\) other members in \(4\) points. An octad which is not a member of \(F\) is disjoint from exactly \(3\) members, and it meets exactly \(26\) members in \(4\) points. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000034">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Let \(O\) be an octad, and let \(n_i\) be the number of members which meet \(O\) in exactly \(i\) points. Two different octads meet in \(0\), \(2\) or \(4\) points, because their symmetric difference is a word of \(\mathcal G\). So, \(n_i = 0\) unless \(i\in \{ 0,2,4,8\} \). We count the pairs \((p,S)\) of a point \(p\in O\) and a member \(S\) with \(p\in S\), and the triples \((p,p',S)\) of points \(p,p'\in O\) and a member \(S\) with \(p,p'\in S\), and we obtain </p>
+<div class="displaymath" id="a0000000035">
+  \[  2n_2+4n_4+8n_8 = 8\cdot 23,\qquad 4n_2+16n_4+64n_8 = 8\cdot 23+56\cdot 7  \]
+</div>
+<p> Together with \(n_0+n_2+n_4+n_8 = 69\), these equations give \(n_4 = 26-6n_8\) and \(n_0 = 3-3n_8\). So, \(n_8\leq 1\), and the claims follow. In particular, no two members of \(F\) are equal as octads. </p>
+
+  </div>
+</div>
+<p>A <i class="itshape">tetrad</i> is a set of four points. For a tetrad \(a\), there are exactly five octads which contain \(a\). Two of them have only the points of \(a\) in common, so the octads through \(a\) divide the \(20\) points outside \(a\) into five tetrads. Together with \(a\), they form the <i class="itshape">sextet</i> of \(a\), a partition of \([24]\) into six tetrads. The union of any two tetrads of a sextet is an octad, and every tetrad of a sextet has the same sextet. An octad meets the six tetrads of a sextet in \((4,4,0,0,0,0)\), in \((3,1,1,1,1,1)\), or in \((2,2,2,2,0,0)\) points, in some order. In the first case, i.e., if the octad is the union of two tetrads of the sextet, we say that it is an <i class="itshape">edge</i> of the sextet. </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg69-tetrads">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.14</span>
+    <span class="lemma_thmtitle">Tetrads and sextets</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#lem:srg69-tetrads">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000036"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-octad-design">Definition 11</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-octad-counts">Lemma 3.13</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Sextets.lean#L296" class="lean_decl">KovalSRG69.Octads.tetrad_identity</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Fourier.lean#L384" class="lean_decl">KovalSRG69.Octads.edges_le_two</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(a\) be a tetrad. Let \(m(a)\) be the number of members of \(F\) which meet \(a\) in exactly three points, let \(s(a)\) be the number of members which contain \(a\), and let \(e(a)\) be the number of members which are edges of the sextet of \(a\). Then, \(m(a)+2s(a) = 2e(a)+4\). Moreover, \(e(a)\leq 2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000036">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> For every tetrad \(b\) of the sextet of \(a\), the members contain exactly \(6\cdot 7 = 42\) pairs of points of \(b\) in total, so the six tetrads give \(252\) pairs. A member contributes \(12\) of these pairs if it is an edge, \(3\) if it meets \(a\) in an odd number of points, and \(4\) otherwise. So, \(12e(a)+3o+4(69-e(a)-o) = 252\), where \(o\) is the number of members which meet \(a\) in an odd number of points, i.e., \(o = 8e(a)+24\). The first statement follows from this equation and from the first two moments of the numbers \(|S_x\cap a|\), which are \(\sum _x|S_x\cap a| = 4\cdot 23\) and \(\sum _x|S_x\cap a|^2 = 4\cdot 23+12\cdot 7\). </p>
+<p>For the second statement, we use characters. For a set \(y\subseteq [24]\), let \(f(y) = \sum _x(-1)^{|S_x\cap y|}\), where \(x\) runs over the members. We have \(f(\emptyset ) = 69\), \(f(y) = 5\) for every pair \(y\) of points, and \(f(a) = 69-2o = 21-16e(a)\) for every tetrad \(a\). For a word \(w\) of \(\mathcal G\) and \(j\in \{ 2,4\} \), let \(K_j(w) = \sum _{|y| = j}(-1)^{|w\cap y|}\). A check of the five possible sizes of \(w\) shows that \(6(1+K_2(w))+K_4(w)\) is \(12288\) if \(w = \emptyset \) or \(w = [24]\), and \(0\) otherwise. We sum this identity over the words \(w = S_x\triangle S_{x'}\triangle S_{x''}\) for all triples \((x,x',x'')\). On the left-hand side, we obtain \(6\cdot 69^3+6\cdot \binom {24}2\cdot 5^3+\sum _af(a)^3\), where \(a\) runs over the \(10{,}626\) tetrads, and on the right-hand side, we obtain \(12288\, n\), where \(n\geq 0\) is the number of triples with \(w\in \{ \emptyset ,[24]\} \). By <a href="sec-srg69.html#lem:srg69-octad-counts">Lemma 3.13</a>, two different members are edges of a common sextet only if they meet in \(4\) points, and then this sextet is the sextet of their intersection. Together with the first statement, this gives \(\sum _ae(a) = 14{,}490\) and \(\sum _ae(a)^2 = 22{,}770\). We insert these numbers, and we obtain \(\sum _ae(a)(e(a)-1)(e(a)-2) = -3n\leq 0\). No term of this sum is negative, so every \(e(a)\) is \(0\), \(1\) or \(2\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg69-neighbours">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.15</span>
+    <span class="lemma_thmtitle">The neighbours of a member</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#lem:srg69-neighbours">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000037"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-octad-design">Definition 11</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-octad-counts">Lemma 3.13</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-tetrads">Lemma 3.14</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Nbhd.lean#L55" class="lean_decl">KovalSRG69.Octads.nbr_bisection</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Nbhd.lean#L100" class="lean_decl">KovalSRG69.Octads.nbr_N3</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Nbhd.lean#L188" class="lean_decl">KovalSRG69.Octads.nbr_disjoint</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(B\) be a member of \(F\), and let \(\mathcal A\) be the set of the tetrads \(S_x\cap B\) for the \(20\) members \(S_x\) which meet \(B\) in \(4\) points. </p>
+<ol class="enumerate">
+  <li><p>The set \(\mathcal A\) has \(20\) elements, and it contains at most one of the tetrads \(a\) and \(B\setminus a\), for every tetrad \(a\subseteq B\). </p>
+</li>
+  <li><p>For every tetrad \(a\subseteq B\), the number of members which meet \(a\) in exactly three points is \(6\) if \(B\setminus a\in \mathcal A\), and it is \(4\) otherwise. </p>
+</li>
+  <li><p>Every octad which is disjoint from \(B\) is disjoint from exactly two of the \(20\) members which meet \(B\) in \(4\) points. </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000037">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> Let \(a\subseteq B\) be a tetrad. A member which meets \(B\) in \(a\) or in \(B\setminus a\) is an edge of the sextet of \(a\), and so is \(B\). By <a href="sec-srg69.html#lem:srg69-tetrads">Lemma 3.14</a>, at most one member other than \(B\) is of this kind, which gives the first part. For the second part, the members which contain \(a\) are \(B\) and the members which meet \(B\) in \(a\). The edges of the sextet of \(a\) in \(F\) are \(B\) and the members which meet \(B\) in \(a\) or in \(B\setminus a\): any other edge of this sextet is disjoint from \(B\), so it is not a member, by <a href="sec-srg69.html#lem:srg69-octad-counts">Lemma 3.13</a>. So, the second part follows from the identity of <a href="sec-srg69.html#lem:srg69-tetrads">Lemma 3.14</a>. For the third part, let \(H\) be an octad which is disjoint from \(B\). By <a href="sec-srg69.html#lem:srg69-octad-counts">Lemma 3.13</a>, \(H\) is not a member, so it is disjoint from exactly three members, one of which is \(B\). Let \(S\) be one of the other two. If \(S\) met \(B\) in two points, then \(S\triangle B\triangle H\) would be a word with \(20\) points. So, \(S\) meets \(B\) in \(4\) points. </p>
+
+  </div>
+</div>
+<p>The set \(\mathcal A\) determines a large part of the design. We use the group \(M_{24}\) of the permutations of \([24]\) which map \(\mathcal G\) onto itself: such a permutation maps designs of octads to designs of octads. </p>
+<ol class="enumerate">
+  <li><p>The group \(M_{24}\) is transitive on the octads. So, we may assume that a fixed octad \(B\) is a member of \(F\). </p>
+</li>
+  <li><p>By <a href="sec-srg69.html#lem:srg69-neighbours">Lemma 3.15</a>, exactly \(20\) of the \(35\) partitions \(\{ a,B\setminus a\} \) of \(B\) into two tetrads contain an element of \(\mathcal A\). The \(30\) octads which are disjoint from \(B\) form \(15\) pairs of complements in \([24]\setminus B\). For each of these pairs \(\{ H,H'\} \), the third part of <a href="sec-srg69.html#lem:srg69-neighbours">Lemma 3.15</a> implies that exactly four of the \(20\) partitions have the property that every octad which contains one of their tetrads and is different from \(B\) is disjoint from \(H\) or from \(H'\). The sets of \(20\) partitions with this property for all \(15\) pairs are given by a list of \(5{,}320\) sets, and the permutations in \(M_{24}\) which map \(B\) to itself move each of them to one of five representatives. </p>
+</li>
+  <li><p>For each representative, the set \(\mathcal A\) contains one tetrad of each of its \(20\) partitions, and it satisfies the second part of <a href="sec-srg69.html#lem:srg69-neighbours">Lemma 3.15</a>. The sets with these properties are again given by lists, with \(3{,}434\) sets for the five representatives together, and the permutations in \(M_{24}\) which map \(B\) to itself move them to \(180\) representatives. </p>
+</li>
+  <li><p>Let \(\mathcal A\) be one of the \(180\) representatives. For a fixed tetrad \(a\in \mathcal A\), there are four octads other than \(B\) which contain \(a\), and the permutations in \(M_{24}\) which fix every point of \(B\) permute them transitively. So, we may assume that a fixed one of these four octads is the member of \(F\) which meets \(B\) in \(a\). </p>
+</li>
+</ol>
+<p> So, it suffices to exclude \(180\) cases: in each of them, the set \(\mathcal A\) and two members of the design are given. The statement that the lists of the second and the third step are complete is not proved by an enumeration in Lean, but by six formulas. In these formulas, the variables are the \(35\) partitions, or the \(70\) tetrads of \(B\), and the constraints say that a set with the required properties is not in the list. Each of the \(180\) cases is a formula with one variable for every octad, which says whether the octad is a member. Its constraints say that every point lies in \(23\) members and every two points in \(7\), that two disjoint octads are not both members, that the numbers of <a href="sec-srg69.html#lem:srg69-octad-counts">Lemma 3.13</a> are right for every octad, and that \(B\), the fixed octad and the set \(\mathcal A\) are as given. </p>
+<div class="certificate_thmwrapper theorem-style-plain" id="cert:srg69-octads">
+  <div class="certificate_thmheading">
+    <span class="certificate_thmcaption">
+    Certificate
+    </span>
+    <span class="certificate_thmlabel">3.16</span>
+    <span class="certificate_thmtitle">The octad formulas</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#cert:srg69-octads">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#lem:srg69-neighbours">Lemma 3.15</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Conditional.lean#L61" class="lean_decl">KovalSRG69.pbFormulas</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="certificate_thmcontent">
+  <p>    Each of the \(186\) pseudo-Boolean formulas above is unsatisfiable: the formula for the \(35\) partitions, the five formulas for the \(70\) tetrads, and the \(180\) formulas for the cases. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:srg69-no-design">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">3.17</span>
+    <span class="proposition_thmtitle">No design of octads</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#prop:srg69-no-design">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000038"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-octad-design">Definition 11</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-octad-counts">Lemma 3.13</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-neighbours">Lemma 3.15</a></li>
+          
+          <li><a href="sec-srg69.html#cert:srg69-octads">Certificate 3.16</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Octads/Bridge.lean#L360" class="lean_decl">KovalSRG69.Octads.noConcrete_of_unsat</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Suppose that <a href="sec-srg69.html#cert:srg69-octads">Certificate 3.16</a> holds. Then, there is no design of octads. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000038">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> Suppose that there is a design of octads. We move it by the four steps above. In the second and in the third step, the set of partitions and the set \(\mathcal A\) satisfy all constraints of the corresponding formula except possibly the constraint that they are not in the list. By <a href="sec-srg69.html#cert:srg69-octads">Certificate 3.16</a>, they are in the list. The permutations which move the octads to \(B\), and the sets of the lists to their representatives, are given by words in generators of \(M_{24}\), and the kernel of Lean checks the generators and the words. After the last step, the design gives a satisfying valuation of one of the \(180\) formulas, which contradicts <a href="sec-srg69.html#cert:srg69-octads">Certificate 3.16</a>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:srg69-root-host">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">3.18</span>
+    <span class="theorem_thmtitle">Even unimodular lattices with roots</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#thm:srg69-root-host">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000039"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-vectors">Definition 9</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-frame">Lemma 3.10</a></li>
+          
+          <li><a href="sec-srg69.html#prop:srg69-design">Proposition 3.11</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-golay">Lemma 3.12</a></li>
+          
+          <li><a href="sec-srg69.html#prop:srg69-no-design">Proposition 3.17</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Conditional.lean#L78" class="lean_decl">KovalSRG69.noOctadFamily_of_pb</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/RootHost.lean#L482" class="lean_decl">KovalSRG69.RootHost.false_of_octads</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose that <a href="sec-srg69.html#cert:srg69-octads">Certificate 3.16</a> holds. Then, no even unimodular lattice \(N\supseteq L\) in \(E\) has a root. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000039">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> Suppose that \(N\) has a root. Then, the sets \(S_x\) of <a href="sec-srg69.html#prop:srg69-design">Proposition 3.11</a> belong to the code \(C\), and they have \(8\) elements by <a href="sec-srg69.html#lem:srg69-frame">Lemma 3.10</a>. By <a href="sec-srg69.html#lem:srg69-golay">Lemma 3.12</a>, we may identify the set \(P\) with \([24]\), such that \(C\) becomes the Golay code. Then, the sets \(S_x\) are octads, and by the second part of <a href="sec-srg69.html#prop:srg69-design">Proposition 3.11</a>, they form a design of octads. This contradicts <a href="sec-srg69.html#prop:srg69-no-design">Proposition 3.17</a>. </p>
+
+  </div>
+</div>
+<h2 id="ssec:srg69-leech">3.5 Even unimodular lattices without roots</h2>
+
+<p>By a theorem of Conway, there is only one even unimodular lattice of rank \(24\) without roots, the Leech lattice. We do not use this theorem. It is enough to know the numbers of short vectors. </p>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:srg69-shells">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">3.19</span>
+    <span class="theorem_thmtitle">The numbers of short vectors</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#thm:srg69-shells">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000040"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-common.html#def:lattice">Definition 8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Leech/Theta.lean#L224" class="lean_decl">KovalSRG69.Leech.shellCounts</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    An even unimodular lattice of rank \(24\) without roots has exactly \(196{,}560\) vectors of norm \(4\), \(16{,}773{,}120\) vectors of norm \(6\), and \(398{,}034{,}000\) vectors of norm \(8\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000040">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>By Poisson summation, the theta series \(\sum _{n\in N}q^{\langle n,n\rangle /2}\) of such a lattice \(N\) is a modular form of weight \(12\) for the full modular group. Its first two coefficients are \(1\) and \(0\). Let \(E_4 = 1+240\sum _{n\geq 1}\sigma _3(n)q^n\) and \(E_6 = 1-504\sum _{n\geq 1}\sigma _5(n)q^n\) be the Eisenstein series of weight \(4\) and \(6\). The first two coefficients of the modular form \(\frac1{12}(7E_4^3+5E_6^2)\) of weight \(12\) are also \(1\) and \(0\). A modular form of weight \(12\) whose first two coefficients vanish is zero (this is a case of Sturm’s bound). So, the theta series is equal to \(\frac1{12}(7E_4^3+5E_6^2)\), and the numbers are the coefficients of \(q^2\), \(q^3\) and \(q^4\) in this form. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg69-mod-two">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.20</span>
+    <span class="lemma_thmtitle">Classes modulo two</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#lem:srg69-mod-two">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000041"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-common.html#def:lattice">Definition 8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Leech/Classes.lean#L308" class="lean_decl">KovalSRG69.Leech.exists_short_rep</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(N\) be an even positive definite lattice of rank \(24\) without roots, whose numbers of vectors of norm \(4\), \(6\) and \(8\) are those of <a href="sec-srg69.html#thm:srg69-shells">Theorem 3.19</a>. Then, for every \(e\in N\), there is some \(e'\in N\) with \(e-e'\in 2N\) and \(\langle e',e'\rangle \leq 8\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000041">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Every nonzero vector of \(N\) has norm at least \(4\). If \(e,e'\in N\) lie in the same class modulo \(2N\) and \(e\neq \pm e'\), then \(\frac12(e-e')\) and \(\frac12(e+e')\) are nonzero vectors of \(N\). So, \(\langle e,e\rangle +\langle e',e'\rangle = \frac12\langle e-e',e-e'\rangle +\frac12\langle e+e',e+e'\rangle \geq 16\). It follows that a class which contains a vector \(e\) of norm \(4\) or \(6\) contains no vector of norm at most \(8\) other than \(e\) and \(-e\). It also follows that two vectors of norm \(8\) in the same class are orthogonal, unless they are equal or opposite, so a class contains at most \(48\) vectors of norm \(8\). By the assumption on the numbers of short vectors, the vectors of norm at most \(8\) meet at least </p>
+<div class="displaymath" id="a0000000042">
+  \[  1+\tfrac 12\cdot 196{,}560+\tfrac 12\cdot 16{,}773{,}120+\tfrac 1{48}\cdot 398{,}034{,}000 = 2^{24}  \]
+</div>
+<p> classes, and there are only \(2^{24}\) classes. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:srg69-rootless">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">3.21</span>
+    <span class="theorem_thmtitle">Even unimodular lattices without roots</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#thm:srg69-rootless">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000043"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-vectors">Definition 9</a></li>
+          
+          <li><a href="sec-srg69.html#thm:srg69-shells">Theorem 3.19</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-mod-two">Lemma 3.20</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-u">Lemma 3.2</a></li>
+          
+          <li><a href="sec-srg69.html#thm:srg69-root-host">Theorem 3.18</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Leech/Rootless.lean#L420" class="lean_decl">KovalSRG69.Rootless.Host.false</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose that <a href="sec-srg69.html#cert:srg69-octads">Certificate 3.16</a> holds. Then, every even unimodular lattice \(N\supseteq L\) in \(E\) has a root. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000043">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> Suppose that \(N\supseteq L\) is an even unimodular lattice in \(E\) without roots. By <a href="sec-srg69.html#lem:srg69-u">Lemma 3.2</a>, we have \(u\in N\). By <a href="sec-srg69.html#thm:srg69-shells">Theorem 3.19</a> and <a href="sec-srg69.html#lem:srg69-mod-two">Lemma 3.20</a>, there is some \(e\in N\), such that \(w = u+2e\) has norm at most \(8\). We have \(\langle w,w\rangle = 12+4\langle u,e\rangle +4\langle e,e\rangle \), so the norm of \(w\) is \(0\), \(4\) or \(8\). If it is \(0\), then \(e = -\frac12u\) has norm \(3\), but \(N\) is even. </p>
+<p>Suppose that \(\langle w,w\rangle = 4\), i.e., \(\langle u,e\rangle +\langle e,e\rangle = -2\). Then, the vectors \(y_1 = -e\) and \(y_2 = u+e\) of \(N\) are nonzero, and \(\langle y_1,y_1\rangle +\langle y_2,y_2\rangle = 8\). As nonzero vectors of \(N\) have norm at least \(4\), both have norm \(4\), and \(\langle y_1,u\rangle = \langle y_2,u\rangle = 6\). Let \(x\in V\). The vector \(v_x\) is different from \(y_1\) and \(y_2\), since \(\langle v_x,u\rangle = 4\), and two different vectors of norm \(4\) in \(N\) have an inner product of at most \(2\). So, \(\langle v_x,y_1\rangle \leq 2\) and \(\langle v_x,y_2\rangle \leq 2\), and their sum is \(\langle v_x,u\rangle = 4\). Hence, both are equal to \(2\), and \(v_x\) is orthogonal to \(y_1-y_2\) for every \(x\). As the vertex vectors span \(E\), we have \(y_1 = y_2\), and \(\langle u,u\rangle = \langle 2y_1,2y_1\rangle = 16\), a contradiction. </p>
+<p>Suppose that \(\langle w,w\rangle = 8\). Then, \(\langle u,e\rangle = -1-\langle e,e\rangle \) is odd. Let \(N' = \{ y\in N : \langle y,u\rangle \in 2\mathbb {Z}\} +\mathbb {Z}r\) with \(r = \frac12w = \frac12u+e\). The vector \(r\) has norm \(2\), and its inner product with every \(y\in N\) with even \(\langle y,u\rangle \) is an integer. One checks that \(N'\) is an even unimodular lattice. It contains all vertex vectors, since \(\langle v_x,u\rangle = 4\), and it has the root \(r\). This contradicts <a href="sec-srg69.html#thm:srg69-root-host">Theorem 3.18</a>. </p>
+
+  </div>
+</div>
+<p>The lattice \(N'\) is a <i class="itshape">neighbour</i> of \(N\): the two lattices have a common sublattice of index \(2\) in each of them. </p>
+<h2 id="ssec:srg69-genus">3.6 Lattices with the discriminant form \(q_8\)</h2>
+
+<p>It remains to exclude the second case of <a href="sec-srg69.html#prop:srg69-hosts">Proposition 3.7</a>. In this subsection and in the next three, \(N\) is any even positive definite lattice of rank \(24\) with the discriminant form \(q_8\), in a space \(E\) with a form \(\langle \cdot ,\cdot \rangle \), and we show that \(N\) contains no configuration. Let \(\widehat E = E\oplus \mathbb {Q}t\) be the orthogonal sum of \(E\) and a line which is generated by a vector \(t\) of norm \(2\). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg69-glue">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.22</span>
+    <span class="lemma_thmtitle">An odd unimodular lattice of rank \(25\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#lem:srg69-glue">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000044"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-common.html#def:lattice">Definition 8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/Bijection.lean#L502" class="lean_decl">KovalSRG69.Det8.exists_glue</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    There is exactly one unimodular lattice \(U\) in \(\widehat E\) which contains \(N\oplus \mathbb {Z}t\). The lattice \(U\) is <em>odd</em>, i.e., it has a vector of odd norm, and \(N\) is the set of the vectors of \(U\) which are orthogonal to \(t\) and have an even norm. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000044">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Let \(a,b\in N^\# \) be representatives of the generators of the discriminant group, as at the beginning of <a href="sec-srg69.html#ssec:srg69-hosts">Section 3.2</a>. Let \(U\) be the lattice which is generated by \(N\), \(t\), \(2a\) and \(b+\frac12t\). The vectors \(2a\) and \(b+\frac12t\) have integral norms and an integral inner product, so \(U\) is integral. It contains \(N\oplus \mathbb {Z}t\) with index \(4\), and the discriminant group of \(N\oplus \mathbb {Z}t\) has order \(16\), so \(U\) is unimodular. It is odd, because \(\langle 2a,2a\rangle \equiv 7\pmod8\). Every integral lattice which contains \(N\oplus \mathbb {Z}t\) lies in the dual of \(N\oplus \mathbb {Z}t\), and by a case distinction over its classes, it lies in \(U\). So, \(U\) is unique. The vectors of \(U\) which are orthogonal to \(t\) are the vectors \(n+2ia\) with \(n\in N\) and \(i\in \mathbb {Z}\), and such a vector has an even norm if and only if \(i\) is even, i.e., if and only if it lies in \(N\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:srg69-config-2z">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">12</span>
+    <span class="definition_thmtitle">Configurations with \(u = 2z\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#def:srg69-config-2z">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-configuration">Definition 10</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/ZLemmas.lean#L34" class="lean_decl">KovalSRG69.Det8.HalfHost</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Let \((v_x)\) be a configuration in an integral lattice \(U\) with a positive definite form, and let \(u = \frac1{23}\sum _xv_x\). We say that it is a configuration <i class="itshape">with \(u = 2z\)</i>, if \(z = \frac12u\) lies in \(U\). </p>
+
+  </div>
+</div>
+<p>In this case, we have \(\langle z,z\rangle = 3\) and \(\langle v_x,z\rangle = 2\), so the vector \(v_x-z\) has norm \(3\) and \(\langle v_x-z,z\rangle = -1\), for every \(x\). </p>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:srg69-half">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">3.23</span>
+    <span class="proposition_thmtitle">The reduction to \(u = 2z\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#prop:srg69-half">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000045"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-config-2z">Definition 12</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-glue">Lemma 3.22</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-u">Lemma 3.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/Neighbour.lean#L219" class="lean_decl">KovalSRG69.Det8.exists_half_host_of_g8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Suppose that \(N\) contains a configuration. Then, there is an odd unimodular lattice \(U\) in \(\widehat E\) which contains the vector \(t\), and in which the vectors of this configuration form a configuration with \(u = 2z\). In particular, \(t\) is a root of \(U\) which is orthogonal to the configuration. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000045">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> Let \(U_1\) be the lattice of <a href="sec-srg69.html#lem:srg69-glue">Lemma 3.22</a>. It contains \(t\) and the configuration. If \(\langle y,u\rangle \) is even for all \(y\in U_1\), then \(\frac12u\) lies in \(U_1^\#  = U_1\), and we take \(U = U_1\). Otherwise, let \(U = \{ y\in U_1 : \langle y,u\rangle \in 2\mathbb {Z}\} +\mathbb {Z}\, \frac12u\). The vector \(\frac12u\) has norm \(3\), by <a href="sec-srg69.html#lem:srg69-u">Lemma 3.2</a>, and integral inner products with the first summand. So, \(U\) is integral, and it is odd. It is a neighbour of \(U_1\), so it is unimodular. It contains the configuration, because \(\langle v_x,u\rangle = 4\), and it contains \(t\), because \(\langle t,u\rangle = 0\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:srg69-short">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.24</span>
+    <span class="lemma_thmtitle">Short vectors</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#lem:srg69-short">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000046"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-config-2z">Definition 12</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-moments">Lemma 3.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/ZLemmas.lean#L78" class="lean_decl">KovalSRG69.Det8.HalfHost.zperp</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/ZLemmas.lean#L159" class="lean_decl">KovalSRG69.Det8.HalfHost.no_unit_of_orth</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(U\) be an integral lattice of rank \(25\) with a positive definite form, which contains a configuration with \(u = 2z\). Let \(t\in U\) be a nonzero vector which is orthogonal to this configuration. </p>
+<ol class="enumerate">
+  <li><p>Every vector of \(U\) of norm \(1\) or \(2\) is orthogonal to \(z\). </p>
+</li>
+  <li><p>There is no vector of norm \(1\) in \(U\) which is orthogonal to \(t\). </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000046">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> Let \(r\in U\) be a vector of norm \(n\in \{ 1,2\} \), let \(c_x = \langle r,v_x\rangle \), and let \(g = \langle r,z\rangle \). Then, \(\langle r,u\rangle = 2g\), and by <a href="sec-srg69.html#eq:srg69-moments" class="eqref">3.1</a>, \(\sum _xc_x = 46g\) and \(\sum _xc_x^2\leq 8n+28g^2\). By the Cauchy–Schwarz inequality, \(g^2\leq 3n\), so \(|g|\leq 2\). For \(g = 1\), we have \(\sum _xc_x(c_x-1)\leq 16+28-46{\lt}0\), and for \(g = 2\), we have \(\sum _x(c_x-1)(c_x-2)\leq 16+112-276+138{\lt}0\). Both are impossible for integers \(c_x\), and the same holds for \(-g\). So, \(g = 0\). </p>
+<p>For the second part, let \(e\in U\) be a vector of norm \(1\) with \(\langle e,t\rangle = 0\). By the first part, \(\langle e,z\rangle = 0\). Let \(x\) be a vertex, and let \(w = v_x-z\), a vector of norm \(3\) with \(\langle w,z\rangle = -1\). Then, \(\langle w,e\rangle \in \{ 0,1,-1\} \). If \(\langle w,e\rangle = \pm 1\), then \(w\mp e\) has norm \(2\) and \(\langle w\mp e,z\rangle = -1\), against the first part. So, \(\langle v_x,e\rangle = \langle w,e\rangle +\langle z,e\rangle = 0\) for all \(x\). The vectors \(v_x\) span the orthogonal complement of \(t\), since they span a space of dimension \(24\). So, \(e = 0\), a contradiction. </p>
+
+  </div>
+</div>
+<h2 id="ssec:srg69-catalogue">3.7 The odd unimodular lattices of rank \(25\)</h2>
+
+<p>By <a href="sec-srg69.html#prop:srg69-half">Proposition 3.23</a>, we have to show that no odd unimodular lattice \(U\) of rank \(25\) contains a configuration with \(u = 2z\) and a root \(t\) which is orthogonal to it. For this, we need all odd unimodular lattices of rank \(25\). Borcherds has computed a table with \(665\) of them <span class="cite">
+	[
+	<a href="sec-srg88.html#borcherds" >2</a>
+	]
+</span>. For each of these lattices, the table also gives a number \(\nu _k\), for \(1\leq k\leq 665\), the order of the automorphism group. We do not rely on the correctness of the table: what we use of it is proved in Lean. </p>
+<p>A <i class="itshape">Gram matrix</i> of a lattice is the matrix of the inner products of a basis. The Gram matrices of the odd unimodular lattices of rank \(n\) are the symmetric positive definite integral \(n\times n\) matrices of determinant \(1\) which have an odd diagonal entry. Two such matrices \(G\) and \(G'\) are <i class="itshape">isometric</i>, if \(G = S^\top G'S\) for an invertible integral matrix \(S\), and this is the case if and only if they belong to isometric lattices. The <i class="itshape">automorphism group</i> \(\operatorname {Aut}G\) is the finite group of the invertible integral matrices \(S\) with \(S^\top GS = G\). The <i class="itshape">mass</i> of the odd unimodular lattices of rank \(n\) is the sum \(M_n\) of the numbers \(1/|\operatorname {Aut}G|\) over all isometry classes of their Gram matrices. There are finitely many classes. </p>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:srg69-mass">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">3.25</span>
+    <span class="proposition_thmtitle">Completeness by the mass</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#prop:srg69-mass">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000047"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Catalogue/Completeness.lean#L166" class="lean_decl">KovalSRG69.Catalogue.typeI_complete</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Catalogue/Orders.lean#L740" class="lean_decl">KovalSRG69.Catalogue.sum_inv_autOrder</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>   Let \(G_1,\ldots ,G_m\) be Gram matrices of odd unimodular lattices of rank \(n\), no two of which are isometric, and let \(\nu _1,\ldots ,\nu _m\) be natural numbers with \(|\operatorname {Aut}G_k|\leq \nu _k\) for all \(k\) and \(\sum _{k=1}^m1/\nu _k = M_n\). Then, the Gram matrices of every odd unimodular lattice of rank \(n\) are isometric to one of the matrices \(G_k\), and \(|\operatorname {Aut}G_k| = \nu _k\) for all \(k\). Moreover, the numbers \(\nu _1,\ldots ,\nu _{665}\) of the table satisfy \(\sum _{k=1}^{665}1/\nu _k = M_{25}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000047">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The isometry classes of \(G_1,\ldots ,G_m\) are pairwise different. So, \(M_n\geq \sum _k1/|\operatorname {Aut}G_k|\geq \sum _k1/\nu _k = M_n\). Hence, both inequalities are equalities. The second one gives \(|\operatorname {Aut}G_k| = \nu _k\), and the first one says that there is no further class. The value of the mass is given by the Smith–Minkowski–Siegel mass formula, which C.&#160;Lee has formalised in Lean <span class="cite">
+	[
+	<a href="sec-srg88.html#lee" >7</a>
+	]
+</span>. Our development uses his library, in which the mass formula is a theorem, as a dependency. For \(n = 25\), the mass formula says </p>
+<div class="displaymath" id="a0000000048">
+  \[  M_{25} = \frac{2^{12}+1}2\prod _{j=1}^{12}\frac{|B_{2j}|}{4j}  \]
+</div>
+<p> where the numbers \(B_{2j}\) are Bernoulli numbers. The last statement is an identity of two rational numbers, which the kernel of Lean evaluates. </p>
+
+  </div>
+</div>
+<p>It remains to show that the \(665\) matrices \(G_k\) of the table satisfy the hypotheses of <a href="sec-srg69.html#prop:srg69-mass">Proposition 3.25</a>. This is a finite check for each lattice, which is carried out by the kernel of Lean, in generated files. These files are too large for the repository, and nothing in them has to be trusted. </p>
+<div class="fact_thmwrapper theorem-style-plain" id="fact:srg69-aut">
+  <div class="fact_thmheading">
+    <span class="fact_thmcaption">
+    Fact
+    </span>
+    <span class="fact_thmlabel">3.26</span>
+    <span class="fact_thmtitle">The orders of the automorphism groups</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#fact:srg69-aut">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Catalogue/Completeness.lean#L203" class="lean_decl">KovalSRG69.Catalogue.RowData.gramAt_isTypeI</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Catalogue/Final.lean#L703" class="lean_decl">KovalSRG69.Catalogue.RowData.card_aut_le_rowOK</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Catalogue/Colour.lean#L657" class="lean_decl">KovalSRG69.Catalogue.ColData.card_aut_le_colour</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Catalogue/Block.lean#L306" class="lean_decl">KovalSRG69.Catalogue.BlkData.card_aut_le_block</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="fact_thmcontent">
+  <p>   For \(1\leq k\leq 665\), the matrix \(G_k\) is a Gram matrix of an odd unimodular lattice of rank \(25\), and \(|\operatorname {Aut}G_k|\leq \nu _k\). </p>
+
+  </div>
+</div>
+<p>The first statement is checked with a decomposition \(\Lambda G_k = T^\top DT\), where \(T\) is an upper triangular integral matrix, \(D\) is a diagonal matrix with positive entries, and \(\Lambda \) is a positive integer. The decomposition shows that \(G_k\) is positive definite, and it gives the determinant. For the second statement, let \(b_1,\ldots ,b_{25}\) be linearly independent short vectors of the lattice. Every automorphism is determined by the images of these vectors, so \(|\operatorname {Aut}G_k|\) is the product of the sizes of the orbits of \(b_i\) under the automorphisms which fix \(b_1,\ldots ,b_{i-1}\), for \(i = 1,\ldots ,25\). The orbit of \(b_i\) is contained in the set of the vectors \(v\) which have the same norm as \(b_i\) and the same inner products with \(b_1,\ldots ,b_{i-1}\), and which agree with \(b_i\) in some invariants, for instance in the numbers of short vectors with given inner products with \(v\) and with \(b_1,\ldots ,b_{i-1}\). For some of the lattices, the irreducible components of the root system are used as well, or the last steps are replaced by a search over the possible images of the last vectors \(b_i\). The kernel evaluates these conditions for all short vectors. It finds the short vectors by an enumeration in the style of Fincke and Pohst, whose completeness is proved in Lean. </p>
+<div class="fact_thmwrapper theorem-style-plain" id="fact:srg69-distinct">
+  <div class="fact_thmheading">
+    <span class="fact_thmcaption">
+    Fact
+    </span>
+    <span class="fact_thmlabel">3.27</span>
+    <span class="fact_thmtitle">The lattices of the table are different</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#fact:srg69-distinct">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/Assembly.lean#L237" class="lean_decl">KovalSRG69.Det8.Assembly.invFp_iso</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Catalogue/AutLower.lean#L403" class="lean_decl">KovalSRG69.Catalogue.AutLower.card_ge_of_checks</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/Assembly.lean#L438" class="lean_decl">KovalSRG69.Det8.Assembly.sep_spec</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="fact_thmcontent">
+  <p>   No two of the matrices \(G_1,\ldots ,G_{665}\) are isometric. </p>
+
+  </div>
+</div>
+<p>For every vector \(v\) of norm \(3\), we count the vectors of norm \(2\) with inner product \(1\) with \(v\), the vectors of norm \(2\) with inner product \(2\) with \(v\), and the vectors of norm \(1\) with inner product \(1\) with \(v\). The numbers of vectors of norm \(1\) and \(2\), and the numbers of vectors \(v\) of norm \(3\) with given counts, are the same for isometric matrices. They are combined into one number, the <i class="itshape">fingerprint</i>, which the kernel computes for all \(665\) matrices. Two matrices with different fingerprints are not isometric. The fingerprints are pairwise different, except for \(13\) pairs of matrices with the same fingerprint. In each of these pairs, the upper bound \(\nu _k\) of one of the two matrices is smaller than a lower bound for the order of the automorphism group of the other one, which is proved with explicit automorphisms. </p>
+<p>By <a href="sec-srg69.html#prop:srg69-mass">Proposition 3.25</a>, <a href="sec-srg69.html#fact:srg69-aut">Fact 3.26</a> and <a href="sec-srg69.html#fact:srg69-distinct">Fact 3.27</a>, every odd unimodular lattice of rank \(25\) is isometric to exactly one of the \(665\) lattices of the table. Two of them have no root. </p>
+<h2 id="ssec:srg69-positions">3.8 The positions of the root and of \(z\)</h2>
+
+<p>Let \(U\) be one of the \(663\) lattices of the table which have a root. We want to exclude a configuration with \(u = 2z\) in \(U\) and a root \(t\in U\) which is orthogonal to it. The configuration can be moved in two ways without changing \(U\). First, the reflections \(e\mapsto e-\langle e,r\rangle r\) in the roots \(r\) of \(U\) map \(U\) to itself, and they map configurations with \(u = 2z\) to such configurations. By reflections, the root \(t\) can be moved to any other root in the same irreducible component of the root system of \(U\). So, we may assume that \(t\) is one of the chosen representatives, one for each component. The \(663\) lattices have \(4{,}212\) components in total. Second, we may replace all vectors \(v_x\) by \(-v_x\), and hence \(z\) by \(-z\). By <a href="sec-srg69.html#lem:srg69-short">Lemma 3.24</a>, \(z\) is a vector of norm \(3\) which is orthogonal to all vectors of \(U\) of norm \(1\) and \(2\). For \(485\) of the \(663\) lattices, there is no such vector. For the other lattices, there are finitely many such vectors, which the kernel lists by the enumeration of the short vectors. So, finitely many pairs \((t,z)\) remain. A pair \((t,z)\) is excluded by a vector \(y\in U\) of one of the following three kinds: </p>
+<ol class="enumerate">
+  <li><p>a vector \(y\) of norm \(1\) with \(\langle y,t\rangle = 0\); </p>
+</li>
+  <li><p>a nonzero vector \(y\) with \(\langle y,t\rangle = 0\), which is orthogonal to all vectors \(p\in U\) with \(\langle p,p\rangle = 4\), \(\langle p,z\rangle = 2\) and \(\langle p,t\rangle = 0\), or even to all vectors of norm \(3\) in \(U\) which are orthogonal to \(t\); </p>
+</li>
+  <li><p>a vector \(y\) with \(\langle y,e\rangle \equiv \langle e,e\rangle \pmod2\) for all \(e\in U\), such that \(2\langle y,y\rangle -\langle y,t\rangle ^2+7\langle y,z\rangle ^2{\lt}23\, |\langle y,z\rangle |\). </p>
+</li>
+</ol>
+<p> A vector of the first kind contradicts <a href="sec-srg69.html#lem:srg69-short">Lemma 3.24</a>. For the second kind, note that all vectors \(v_x\) are among the vectors \(p\), and that they span the orthogonal complement of \(t\), so \(y\) would be zero. For the third kind, let \(e = \frac12y-\frac14\langle y,t\rangle t\). This vector is orthogonal to \(t\), so it lies in the span of the configuration, and the numbers \(\langle e,v_x\rangle = \frac12\langle y,v_x\rangle \) are integers, since \(\langle y,v_x\rangle \equiv \langle v_x,v_x\rangle \equiv 0\pmod2\). So, the last statement of <a href="sec-srg69.html#lem:srg69-moments">Lemma 3.3</a> applies to \(e\). Since \(\langle e,u\rangle = \langle y,z\rangle \) and \(8\langle e,e\rangle = 2\langle y,y\rangle -\langle y,t\rangle ^2\), it contradicts the inequality in (c). </p>
+<div class="fact_thmwrapper theorem-style-plain" id="fact:srg69-positions">
+  <div class="fact_thmheading">
+    <span class="fact_thmcaption">
+    Fact
+    </span>
+    <span class="fact_thmlabel">3.28</span>
+    <span class="fact_thmtitle">The remaining positions</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#fact:srg69-positions">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-config-2z">Definition 12</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-short">Lemma 3.24</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-moments">Lemma 3.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/HostCheck.lean#L435" class="lean_decl">KovalSRG69.Det8.Host.rowHostsOK</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/HostLemmas.lean#L217" class="lean_decl">KovalSRG69.Det8.Host.false_of_unit</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/HostLemmas.lean#L245" class="lean_decl">KovalSRG69.Det8.Host.false_of_hostrank</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/HostLemmas.lean#L236" class="lean_decl">KovalSRG69.Det8.Host.false_of_pool_rank</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/HostLemmas.lean#L270" class="lean_decl">KovalSRG69.Det8.Host.false_of_char</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="fact_thmcontent">
+  <p>    For the \(663\) lattices with a root, all pairs \((t,z)\), up to reflections and signs, are excluded by a vector of one of the three kinds, except for \(1{,}821\) pairs, which belong to seven of the lattices. </p>
+
+  </div>
+</div>
+<p>The arguments above are proved in Lean for every lattice. The reflections, the lists of the vectors \(z\), and the vectors \(y\) are stored in the generated files, and the kernel of Lean checks them for each lattice. </p>
+<h2 id="ssec:srg69-classes">3.9 Six classes of positions</h2>
+
+<p>Let \((t,z)\) be one of the \(1{,}821\) remaining pairs, in a lattice \(U\). All vectors of a configuration at this position lie in the finite set </p>
+<div class="displaymath" id="a0000000049">
+  \[  P(t,z) = \{ p\in U : \langle p,p\rangle = 4,\  \langle p,z\rangle = 2,\  \langle p,t\rangle = 0\}   \]
+</div>
+<p> which has between \(567\) and \(891\) elements. The vectors of a configuration at this position form a set \(X\subseteq P(t,z)\) of \(69\) vectors, in which any two different vectors have the inner product \(1\) or \(2\). By <a href="sec-srg69.html#lem:srg69-moments">Lemma 3.3</a>, for every vector \(e\) in the span of the configuration, the sums \(\sum _{p\in X}\langle e,p\rangle \) and \(\sum _{p\in X}\langle e,p\rangle ^2\) are determined by \(\langle e,e\rangle \) and \(\langle e,u\rangle \). In each of the seven lattices, explicit automorphisms map all remaining pairs, up to signs, to one of them. For one of the seven lattices, an explicit linear isometry with rational coefficients maps the set \(P(t,z)\) of its representative onto the corresponding set of one of the other six lattices. So, there are six classes of positions, with \(1{,}680\), \(112\), \(26\), \(1\), \(1\) and \(1\) elements, and we choose a representative of each class. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:srg69-class-formulas">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">13</span>
+    <span class="definition_thmtitle">The formulas of the six classes</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#def:srg69-class-formulas">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-config-2z">Definition 12</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-moments">Lemma 3.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/PoolData.lean#L4743" class="lean_decl">KovalSRG69.Det8.PoolCNF.Pools.specs</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Let \((t,z)\) be the representative of one of the six classes, and let \(P = P(t,z)\). The <i class="itshape">formula of the class</i> is a CNF formula with one variable for each vector \(p\in P\), which expresses the condition \(p\in X\), and with auxiliary variables. Its clauses express the following conditions: </p>
+<ol class="enumerate">
+  <li><p>two vectors of \(P\) whose inner product is neither \(1\) nor \(2\) do not both belong to \(X\); </p>
+</li>
+  <li><p>the set \(X\) has exactly \(69\) elements; </p>
+</li>
+  <li><p>the sums \(\sum _{p\in X}\langle e,p\rangle \) and \(\sum _{p\in X}\langle e,p\rangle ^2\) are equal to \(23\langle e,u\rangle \) and \(8\langle e,e\rangle +7\langle e,u\rangle ^2\), for every \(e\in P\), and for some further vectors \(e\) in the span of the configurations whose inner products with the elements of \(P\) are integers. </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<p>The clauses of the third condition are produced as follows. The numbers of the vectors \(p\in X\) with \(\langle e,p\rangle = c\), for the possible values \(c\), satisfy three linear equations, given by the two sums and by \(|X| = 69\). All solutions of these equations are listed, and there is one auxiliary variable for each solution, which says that the counts have the values of this solution. In the second and in the third condition, the vectors are counted with further auxiliary variables: the vectors to be counted are put into an order, and such a variable says, for two numbers \(i\) and \(j\), that at least \(j\) of the first \(i\) of them belong to \(X\). The six formulas have between \(3{,}303{,}076\) and \(8{,}044{,}690\) variables, and between \(13{,}033{,}093\) and \(31{,}769{,}878\) clauses. </p>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:srg69-class-sound">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">3.29</span>
+    <span class="proposition_thmtitle">Completeness of the formulas</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#prop:srg69-class-sound">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000050"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-class-formulas">Definition 13</a></li>
+          
+          <li><a href="sec-srg69.html#fact:srg69-positions">Fact 3.28</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-moments">Lemma 3.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/PoolCover.lean#L212" class="lean_decl">KovalSRG69.Det8.PoolCover.Tree.root</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/PoolCover.lean#L686" class="lean_decl">KovalSRG69.Det8.PoolCover.space_map</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/PoolCover.lean#L290" class="lean_decl">KovalSRG69.Det8.PoolCover.pool_complete</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/PoolCover.lean#L443" class="lean_decl">KovalSRG69.Det8.PoolCover.holds_of_space</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/PoolSound.lean#L1009" class="lean_decl">KovalSRG69.Det8.PoolCNF.Spec.sat_of_holds</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Suppose that a configuration with \(u = 2z\) exists for one of the \(1{,}821\) remaining pairs \((t,z)\). Then, the formula of its class is satisfiable. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000050">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> By the isometries described above, we may assume that \((t,z)\) is the representative of its class. Every vector of \(P(t,z)\) is the sum of \(z\) and a vector of norm \(3\). The kernel of Lean goes through all vectors of norm \(3\) and checks that the set \(P\) of the formula contains all vectors of \(P(t,z)\). So, the vectors \(v_x\) form a set \(X\subseteq P\). It satisfies the first two conditions by <a href="sec-srg69.html#def:srg69-configuration">Definition 10</a> and the third one by <a href="sec-srg69.html#lem:srg69-moments">Lemma 3.3</a>. The auxiliary variables are given their intended values. </p>
+
+  </div>
+</div>
+<div class="certificate_thmwrapper theorem-style-plain" id="cert:srg69-classes">
+  <div class="certificate_thmheading">
+    <span class="certificate_thmcaption">
+    Certificate
+    </span>
+    <span class="certificate_thmlabel">3.30</span>
+    <span class="certificate_thmtitle">The six classes</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#cert:srg69-classes">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-class-formulas">Definition 13</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Conditional.lean#L70" class="lean_decl">KovalSRG69.cnfFormulas</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="certificate_thmcontent">
+  <p>    Each of the six formulas of <a href="sec-srg69.html#def:srg69-class-formulas">Definition 13</a> is unsatisfiable. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:srg69-det8">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">3.31</span>
+    <span class="theorem_thmtitle">Lattices with the discriminant form \(q_8\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-srg69.html#thm:srg69-det8">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000051"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-srg69.html#def:srg69-configuration">Definition 10</a></li>
+          
+          <li><a href="sec-srg69.html#prop:srg69-half">Proposition 3.23</a></li>
+          
+          <li><a href="sec-srg69.html#prop:srg69-mass">Proposition 3.25</a></li>
+          
+          <li><a href="sec-srg69.html#fact:srg69-aut">Fact 3.26</a></li>
+          
+          <li><a href="sec-srg69.html#fact:srg69-distinct">Fact 3.27</a></li>
+          
+          <li><a href="sec-srg69.html#fact:srg69-positions">Fact 3.28</a></li>
+          
+          <li><a href="sec-srg69.html#prop:srg69-class-sound">Proposition 3.29</a></li>
+          
+          <li><a href="sec-srg69.html#cert:srg69-classes">Certificate 3.30</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Det8/Assembly.lean#L483" class="lean_decl">KovalSRG69.Det8.Assembly.noG8Configuration_of_facts</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose that <a href="sec-srg69.html#cert:srg69-classes">Certificate 3.30</a> holds. Then, no even positive definite lattice of rank \(24\) with the discriminant form \(q_8\) contains a configuration. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000051">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p> Suppose that a lattice \(N\) of this kind contains a configuration. By <a href="sec-srg69.html#prop:srg69-half">Proposition 3.23</a>, some odd unimodular lattice \(U\) of rank \(25\) contains this configuration with \(u = 2z\), and a root \(t\) which is orthogonal to it. By <a href="sec-srg69.html#prop:srg69-mass">Proposition 3.25</a>, <a href="sec-srg69.html#fact:srg69-aut">Fact 3.26</a> and <a href="sec-srg69.html#fact:srg69-distinct">Fact 3.27</a>, we may assume that \(U\) is one of the \(665\) lattices of the table, and it is one of the \(663\) which have a root. By <a href="sec-srg69.html#fact:srg69-positions">Fact 3.28</a>, we may assume that \((t,z)\) is one of the \(1{,}821\) remaining pairs. By <a href="sec-srg69.html#prop:srg69-class-sound">Proposition 3.29</a>, the formula of its class is satisfiable, which contradicts <a href="sec-srg69.html#cert:srg69-classes">Certificate 3.30</a>. </p>
+
+  </div>
+</div>
+<h2 id="a0000000007">3.10 The proof of <a href="sec-intro.html#thm:srg69-main">Theorem 1.1</a></h2>
+<div class="proof_wrapper" id="a0000000002">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof of <a href="sec-intro.html#thm:srg69-main">Theorem 1.1</a>
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>   Suppose that \(\Gamma \) is a strongly regular graph with parameters \((69,20,7,5)\), and let \(N\) be the even lattice of <a href="sec-srg69.html#prop:srg69-hosts">Proposition 3.7</a>. If \(N\) is unimodular, then it has a root by <a href="sec-srg69.html#thm:srg69-rootless">Theorem 3.21</a>, which contradicts <a href="sec-srg69.html#thm:srg69-root-host">Theorem 3.18</a>. Otherwise, \(N\) has the discriminant form \(q_8\). By <a href="sec-srg69.html#lem:srg69-space">Lemma 3.1</a>, the vertex vectors form a configuration in \(N\), which contradicts <a href="sec-srg69.html#thm:srg69-det8">Theorem 3.31</a>. The Lean theorem has two hypotheses, one for each certificate of this section: the \(186\) formulas of <a href="sec-srg69.html#cert:srg69-octads">Certificate 3.16</a> are unsatisfiable, which is checked by <span class="sffamily">CakePB</span>, and the six formulas of <a href="sec-srg69.html#cert:srg69-classes">Certificate 3.30</a> are unsatisfiable, which is checked by <span class="sffamily">cake_lpr</span>. </p>
+
+  </div>
+</div>
+<h2 id="ssec:srg69-rests">3.11 What the proof rests on, and the proof of Kovaľ</h2>
+
+<p>The formal proof of <a href="sec-intro.html#thm:srg69-main">Theorem 1.1</a> rests on the kernel of Lean and the library mathlib, and on the checkers <span class="sffamily">CakePB</span> and <span class="sffamily">cake_lpr</span> for the two certificates. It uses two further Lean libraries, which are built with it: the library of C.&#160;Lee <span class="cite">
+	[
+	<a href="sec-srg88.html#lee" >7</a>
+	]
+</span> for the mass formula, and parts of a formalisation of the sphere packing problem for the uniqueness of the binary Golay code. The checks of the \(665\) lattices are in generated files, which take more than \(100\) hours of one processor core to check. </p>
+<p>The proof follows the paper of Kovaľ <span class="cite">
+	[
+	<a href="sec-srg88.html#koval" >5</a>
+	]
+</span>, whose plan it shares: the lattice \(L\) and the vector \(u\), the two cases for the lattice \(N\), the passage to odd unimodular lattices of rank \(25\), the reduction to \(u = 2z\), and the six classes. It differs in the following points. </p>
+<ol class="enumerate">
+  <li><p>For the even unimodular lattices with roots, Kovaľ uses the classification of Niemeier and a computation with \(4{,}211\) candidates for the vector \(u\). Here, <a href="sec-srg69.html#thm:srg69-venkov">Theorem 3.8</a> replaces both. </p>
+</li>
+  <li><p>For the even unimodular lattices without roots, Kovaľ uses the order of the automorphism group of the Leech lattice, and a computation of the symmetries of a system of \(759\) vectors. Here, <a href="sec-srg69.html#thm:srg69-shells">Theorem 3.19</a> suffices. </p>
+</li>
+  <li><p>The non-existence of a design of octads is a theorem of Brouwer and Calderbank <span class="cite">
+	[
+	<a href="sec-srg88.html#brouwercalderbank" >3</a>
+	]
+</span>, which Kovaľ cites. The proof in <a href="sec-srg69.html#ssec:srg69-octads">Section 3.4</a> is independent of theirs. </p>
+</li>
+  <li><p>Kovaľ proves that the table of Borcherds is complete with the mass of the lattices with the discriminant form \(q_8\), and with the orders of the automorphism groups, both computed by computer algebra systems. Here, the mass formula for odd unimodular lattices is a theorem in Lean, and the kernel proves the bounds for the orders. </p>
+</li>
+  <li><p>In the lattices of the table, Kovaľ excludes the positions \((t,z)\) with several kinds of certificates, and here, three kinds are enough. The \(1{,}821\) positions which remain, and their six classes, are the same as in the paper of Kovaľ. </p>
+</li>
+</ol>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <a href="sec-common.html" title="Common notions and tools"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Blueprint"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sec-srg88.html" title="The parameters \((88,27,6,9)\): no automorphism of order five or eleven"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+</body>
+</html>

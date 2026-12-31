@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Introduction</title>
+<link rel="next" href="sec-common.html" title="Common notions and tools" />
+<link rel="prev" href="index.html" title="Blueprint" />
+<link rel="up" href="index.html" title="Blueprint" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Blueprint</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class=" active current">
+  <a href="sec-intro.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sec-intro.html#a0000000004"><span class="toc_ref"></span> <span class="toc_entry">The method.</span></a>
+ </li>
+<li class="">
+  <a href="sec-intro.html#a0000000005"><span class="toc_ref"></span> <span class="toc_entry">How to read this document.</span></a>
+ </li>
+<li class="">
+  <a href="sec-intro.html#a0000000006"><span class="toc_ref"></span> <span class="toc_entry">Organisation.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sec-common.html"><span class="toc_ref">2</span> <span class="toc_entry">Common notions and tools</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sec-common.html#ssec:common-srg"><span class="toc_ref">2.1</span> <span class="toc_entry">Strongly regular graphs and their automorphisms</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#ssec:common-perm"><span class="toc_ref">2.2</span> <span class="toc_entry">Permutations of prime order</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#ssec:common-orbit"><span class="toc_ref">2.3</span> <span class="toc_entry">Orbit matrices</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#sec:cnf"><span class="toc_ref">2.4</span> <span class="toc_entry">Formulas and certificates</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#ssec:common-linalg"><span class="toc_ref">2.5</span> <span class="toc_entry">A fact of linear algebra</span></a>
+ </li>
+<li class="">
+  <a href="sec-common.html#ssec:common-lattices"><span class="toc_ref">2.6</span> <span class="toc_entry">Lattices</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sec-srg69.html"><span class="toc_ref">3</span> <span class="toc_entry">The parameters \((69,20,7,5)\): no strongly regular graph</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sec-srg69.html#ssec:srg69-vectors"><span class="toc_ref">3.1</span> <span class="toc_entry">The vectors of the vertices</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-hosts"><span class="toc_ref">3.2</span> <span class="toc_entry">A maximal even lattice, and two cases</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-roots"><span class="toc_ref">3.3</span> <span class="toc_entry">Even unimodular lattices with roots</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-octads"><span class="toc_ref">3.4</span> <span class="toc_entry">No design of octads</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-leech"><span class="toc_ref">3.5</span> <span class="toc_entry">Even unimodular lattices without roots</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-genus"><span class="toc_ref">3.6</span> <span class="toc_entry">Lattices with the discriminant form \(q_8\)</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-catalogue"><span class="toc_ref">3.7</span> <span class="toc_entry">The odd unimodular lattices of rank \(25\)</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-positions"><span class="toc_ref">3.8</span> <span class="toc_entry">The positions of the root and of \(z\)</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-classes"><span class="toc_ref">3.9</span> <span class="toc_entry">Six classes of positions</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#a0000000007"><span class="toc_ref">3.10</span> <span class="toc_entry">The proof of <a href="sec-intro.html#thm:srg69-main">Theorem 1.1</a></span></a>
+ </li>
+<li class="">
+  <a href="sec-srg69.html#ssec:srg69-rests"><span class="toc_ref">3.11</span> <span class="toc_entry">What the proof rests on, and the proof of Kovaľ</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sec-srg88.html"><span class="toc_ref">4</span> <span class="toc_entry">The parameters \((88,27,6,9)\): no automorphism of order five or eleven</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sec-srg88.html#ssec:srg88-large"><span class="toc_ref">4.1</span> <span class="toc_entry">Automorphisms of prime order at least eleven</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-eleven"><span class="toc_ref">4.2</span> <span class="toc_entry">The prime eleven</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-fixed"><span class="toc_ref">4.3</span> <span class="toc_entry">The prime five: three fixed vertices</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-census"><span class="toc_ref">4.4</span> <span class="toc_entry">The census of orbit matrices</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-structure"><span class="toc_ref">4.5</span> <span class="toc_entry">The lattice of the moving orbits</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-niemeier"><span class="toc_ref">4.6</span> <span class="toc_entry">Even unimodular lattices of rank \(24\) with an automorphism of order five</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-lagr"><span class="toc_ref">4.7</span> <span class="toc_entry">Lagrangians and the seven classes</span></a>
+ </li>
+<li class="">
+  <a href="sec-srg88.html#ssec:srg88-search"><span class="toc_ref">4.8</span> <span class="toc_entry">The search and the proof of <a href="sec-intro.html#thm:srg88-main">Theorem 1.2</a></span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="sec:intro">1 Introduction</h1>
+
+<p>A finite graph is <i class="itshape">strongly regular</i> with parameters \((n,k,\lambda ,\mu )\), if it has \(n\) vertices, it is \(k\)-regular, any two adjacent vertices have exactly \(\lambda \) common neighbours, and any two distinct non-adjacent vertices have exactly \(\mu \) common neighbours. We write \(\mathrm{srg}(n,k,\lambda ,\mu )\) for such a graph. For the parameters \((69,20,7,5)\), A.&#160;Kovaľ <span class="cite">
+	[
+	<a href="sec-srg88.html#koval" >5</a>
+	]
+</span> proved recently that there is none. For the parameters \((88,27,6,9)\), it is not known whether such a graph exists. This document is the blueprint of a development in the proof assistant Lean&#160;4, which proves the following theorems on these graphs: </p>
+<div class="maintheorem_thmwrapper theorem-style-plain" id="thm:srg69-main">
+  <div class="maintheorem_thmheading">
+    <span class="maintheorem_thmcaption">
+    Theorem
+    </span>
+    <span class="maintheorem_thmlabel">1.1</span>
+    <span class="maintheorem_thmtitle">Kovaľ: no \(\mathrm{srg}(69,20,7,5)\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-intro.html#thm:srg69-main">#</a>
+    
+    <a class="icon proof" href="sec-srg69.html#a0000000002"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-common.html#def:srg">Definition 1</a></li>
+          
+          <li><a href="sec-srg69.html#prop:srg69-hosts">Proposition 3.7</a></li>
+          
+          <li><a href="sec-srg69.html#lem:srg69-space">Lemma 3.1</a></li>
+          
+          <li><a href="sec-srg69.html#thm:srg69-root-host">Theorem 3.18</a></li>
+          
+          <li><a href="sec-srg69.html#thm:srg69-rootless">Theorem 3.21</a></li>
+          
+          <li><a href="sec-srg69.html#thm:srg69-det8">Theorem 3.31</a></li>
+          
+          <li><a href="sec-srg69.html#cert:srg69-octads">Certificate 3.16</a></li>
+          
+          <li><a href="sec-srg69.html#cert:srg69-classes">Certificate 3.30</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg69/lean/KovalSRG69/Main.lean#L35" class="lean_decl">KovalSRG69.not_isSRGWith_69_20_7_5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="maintheorem_thmcontent">
+  <p>    There is no strongly regular graph with parameters \((69,20,7,5)\). </p>
+
+  </div>
+</div>
+<div class="maintheorem_thmwrapper theorem-style-plain" id="thm:srg88-main">
+  <div class="maintheorem_thmheading">
+    <span class="maintheorem_thmcaption">
+    Theorem
+    </span>
+    <span class="maintheorem_thmlabel">1.2</span>
+    <span class="maintheorem_thmtitle">Orders \(5\) and \(11\) for \(\mathrm{srg}(88,27,6,9)\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sec-intro.html#thm:srg88-main">#</a>
+    
+    <a class="icon proof" href="sec-srg88.html#a0000000003"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sec-common.html#def:srg">Definition 1</a></li>
+          
+          <li><a href="sec-srg88.html#thm:srg88-eleven">Theorem 4.7</a></li>
+          
+          <li><a href="sec-srg88.html#thm:srg88-five">Theorem 4.29</a></li>
+          
+          <li><a href="sec-srg88.html#cert:srg88-census-e8">Certificate 4.15</a></li>
+          
+          <li><a href="sec-srg88.html#cert:srg88-census-a2e7">Certificate 4.16</a></li>
+          
+          <li><a href="sec-srg88.html#cert:srg88-search">Certificate 4.27</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Main.lean#L40" class="lean_decl">SRG88O5O11.five_not_dvd_card_aut</a></li>
+          
+          <li><a href="https://github.com/utkuokur/SRG_Aut/blob/v1.0/srg88o5o11/lean/SRG88O5O11/Main.lean#L32" class="lean_decl">SRG88O5O11.eleven_not_dvd_card_aut</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="maintheorem_thmcontent">
+  <p>    Let \(\Gamma \) be a strongly regular graph with parameters \((88,27,6,9)\). Then, \(5 \nmid |\operatorname {Aut}\Gamma |\) and \(11 \nmid |\operatorname {Aut}\Gamma |\). </p>
+
+  </div>
+</div>
+<p><a href="sec-intro.html#thm:srg69-main">Theorem 1.1</a> is a theorem of Kovaľ <span class="cite">
+	[
+	<a href="sec-srg88.html#koval" >5</a>
+	]
+</span>, whose proof uses extensive computations. Our proof follows the plan of that proof, and every step of it is checked by a proof assistant or by a verified proof checker; the differences are listed in <a href="sec-srg69.html#ssec:srg69-rests">Section 3.11</a>. For the parameters \((88,27,6,9)\), the primes \(5\) and \(11\) were left open in <span class="cite">
+	[
+	<a href="sec-srg88.html#behbahani2011" >1</a>
+	]
+</span>. The prime \(11\) was also excluded by Kovaľ <span class="cite">
+	[
+	<a href="sec-srg88.html#koval2026aut" >6</a>
+	]
+</span>, by hand and independently of our work. For a strongly regular graph \(\Gamma \) with parameters \((99,14,1,2)\), Behbahani and Lam <span class="cite">
+	[
+	<a href="sec-srg88.html#behbahani2011" >1</a>
+	]
+</span> excluded the prime \(7\) as a divisor of \(|\operatorname {Aut}\Gamma |\) with a computer search, and Machuca <span class="cite">
+	[
+	<a href="sec-srg88.html#machuca2026" >8</a>
+	]
+</span> has formalised this result in Lean. </p>
+<h4 id="a0000000004">The method.</h4>
+<p> In the proof of <a href="sec-intro.html#thm:srg69-main">Theorem 1.1</a>, the vertices of the graph are represented by vectors in a lattice of rank \(24\), and the possible lattices are determined by the theory of unimodular lattices. In the proof of <a href="sec-intro.html#thm:srg88-main">Theorem 1.2</a>, we study the automorphisms of the graph. By Cauchy’s Theorem, it suffices to exclude an automorphism \(\sigma \) of prime order \(p\), for \(p = 5\) and for \(p = 11\) (q.v.&#160;<a href="sec-common.html#lem:cauchy">Lemma 2.2</a>). The number of vertices fixed by \(\sigma \) is determined by counting arguments and by eigenvalue arguments. Then, the graph is described by a finite amount of data relative to \(\sigma \): the adjacencies between the orbits of \(\sigma \), and, for \(p = 5\), a system of vectors in a lattice which is determined up to isometry. In both proofs, the conditions which strong regularity imposes on the vectors and on the adjacencies lead to finite search problems. Each search problem is settled in one of three ways: </p>
+<ol class="enumerate">
+  <li><p>by a proof in the usual sense; </p>
+</li>
+  <li><p>by a computation which the kernel of Lean evaluates (these statements are called <em>Facts</em> below); </p>
+</li>
+  <li><p>by a <i class="itshape">certificate</i>: Lean defines a propositional or pseudo-Boolean formula and proves that it is satisfiable whenever the object which is searched for exists, a solver finds a proof that the formula is unsatisfiable, and a formally verified proof checker accepts this proof for the text of the formula which Lean prints (q.v.&#160;<a href="sec-common.html#def:certificate">Definition 7</a>). </p>
+</li>
+</ol>
+<p> The certificates are the only hypotheses of the Lean theorems, and the theorem for the prime \(11\) has none. They are stated below in environments of their own, and <a href="sec-intro.html#tab:certificates">Table 1</a> lists them. The Lean theorems depend on the three standard axioms of Lean and on nothing else. In particular, no step of their proofs is evaluated by compiled code inside Lean. </p>
+<div class="table"  id="tab:certificates">
+   <div class="centered"><table class="tabular">
+  <tr>
+    <td  style="text-align:left" 
+        rowspan=""
+        colspan="">
+      <p> Result </p>
+
+    </td>
+    <td  style="text-align:left" 
+        rowspan=""
+        colspan="">
+      <p> Case </p>
+
+    </td>
+    <td  style="text-align:right" 
+        rowspan=""
+        colspan="">
+      <p> Formulas </p>
+
+    </td>
+    <td  style="text-align:left" 
+        rowspan=""
+        colspan="">
+      <p> Checker </p>
+
+    </td>
+  </tr>
+  <tr>
+    <td  style="border-top-style:solid; border-top-color:black; border-top-width:1px; text-align:left" 
+        rowspan=""
+        colspan="">
+      <p><a href="sec-intro.html#thm:srg69-main">Theorem 1.1</a> </p>
+
+    </td>
+    <td  style="border-top-style:solid; border-top-color:black; border-top-width:1px; text-align:left" 
+        rowspan=""
+        colspan="">
+      <p> designs of octads </p>
+
+    </td>
+    <td  style="border-top-style:solid; border-top-color:black; border-top-width:1px; text-align:right" 
+        rowspan=""
+        colspan="">
+      <p> \(186\) </p>
+
+    </td>
+    <td  style="border-top-style:solid; border-top-color:black; border-top-width:1px; text-align:left" 
+        rowspan=""
+        colspan="">
+      <p> <span class="sffamily">CakePB</span></p>
+
+    </td>
+  </tr>
+  <tr>
+    <td  style="text-align:left" 
+        rowspan=""
+        colspan="">&nbsp;</td>
+    <td  style="text-align:left" 
+        rowspan=""
+        colspan="">
+      <p> odd unimodular lattices of rank \(25\) </p>
+
+    </td>
+    <td  style="text-align:right" 
+        rowspan=""
+        colspan="">
+      <p> \(6\) </p>
+
+    </td>
+    <td  style="text-align:left" 
+        rowspan=""
+        colspan="">
+      <p> <span class="sffamily">cake_lpr</span></p>
+
+    </td>
+  </tr>
+  <tr>
+    <td  style="text-align:left" 
+        rowspan=""
+        colspan="">
+      <p><a href="sec-intro.html#thm:srg88-main">Theorem 1.2</a>, order \(11\) </p>
+
+    </td>
+    <td  style="text-align:left" 
+        rowspan=""
+        colspan="">
+      <p> no fixed vertex </p>
+
+    </td>
+    <td  style="text-align:right" 
+        rowspan=""
+        colspan="">
+      <p> none </p>
+
+    </td>
+    <td  style="text-align:left" 
+        rowspan=""
+        colspan="">
+      <p> kernel of Lean </p>
+
+    </td>
+  </tr>
+  <tr>
+    <td  style="text-align:left" 
+        rowspan=""
+        colspan="">
+      <p><a href="sec-intro.html#thm:srg88-main">Theorem 1.2</a>, order \(5\) </p>
+
+    </td>
+    <td  style="text-align:left" 
+        rowspan=""
+        colspan="">
+      <p> three fixed vertices </p>
+
+    </td>
+    <td  style="text-align:right" 
+        rowspan=""
+        colspan="">
+      <p> \(12 + 180 + 75{,}331\) </p>
+
+    </td>
+    <td  style="text-align:left" 
+        rowspan=""
+        colspan="">
+      <p> <span class="sffamily">CakePB</span></p>
+
+    </td>
+  </tr>
+</table> <figcaption>
+  <span class="caption_title">Table</span> 
+  <span class="caption_ref">1</span> 
+  <span class="caption_text">The certificates.</span> 
+</figcaption>  </div>
+</div>
+<h4 id="a0000000005">How to read this document.</h4>
+<p> The document follows the formal development, but it is written to be read without it. A statement which carries a button <em>Lean</em> corresponds to the named declaration of the development, and the button leads to its source. Only the main statements carry a button. In the web version of this document, these statements form the dependency graph, in which the certificates are drawn as octagons. The short arguments are given in full, and the long ones are outlined: there, the Lean development is the complete proof. </p>
+<h4 id="a0000000006">Organisation.</h4>
+<p> In <a href="sec-common.html">Section 2</a>, we collect the general notions and tools: strongly regular graphs and their orbit matrices, permutations of prime order, formulas and certificates, and integral lattices. In <a href="sec-srg69.html">Section 3</a>, we prove <a href="sec-intro.html#thm:srg69-main">Theorem 1.1</a>: the vertices of the graph become vectors in an even lattice of rank \(24\), which is unimodular or has one particular discriminant form. The unimodular case leads to a combinatorial design in the binary Golay code, which does not exist, and the second case leads to the \(665\) odd unimodular lattices of rank \(25\). In <a href="sec-srg88.html">Section 4</a>, we prove <a href="sec-intro.html#thm:srg88-main">Theorem 1.2</a>: the prime \(11\) entirely inside Lean, and the prime \(5\) through the classification of the even unimodular lattices of rank \(24\) which admit an automorphism of order \(5\) without nonzero fixed vectors. </p>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <a href="index.html" title="Blueprint"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Blueprint"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sec-common.html" title="Common notions and tools"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+</body>
+</html>
