@@ -90,8 +90,8 @@ lake build KovalSRG69.Conditional                   # everything but the catalog
 ```
 
 The generated files come from the Zenodo archive or from `tools/regen_data.sh`; `../referee.sh srg69 download --only data`
-puts them in place.  With them, `lake build` checks the whole theorem: very roughly 60 hours of one core, and 14 GB or
-more for the largest files.
+puts them in place.  With them, `lake build` checks the whole theorem: very roughly 60 hours of one core, and up to
+20 GB for the largest files.
 
 ## How the vectors are modelled
 

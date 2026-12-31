@@ -63,7 +63,7 @@ the verdicts of the checkers) can be inspected directly.
 
 **What is needed.**  Any x86-64 Linux with [elan](https://lean-lang.org/install) (Lean), Apptainer or Singularity,
 Python 3.9 or newer (no package) and `zstd`; 24 GB of memory for srg(88,27,6,9), and at least 32 GB for
-srg(69,20,7,5), where cake_lpr has a heap of 12 GB and some Lean files need 14 GB or more.  Mathlib's compiled files
+srg(69,20,7,5), where cake_lpr has a heap of 12 GB and some Lean files need up to 20 GB.  Mathlib's compiled files
 and the outside programs are fetched by the command itself: cake_lpr, CaDiCaL, CakePB, RoundingSat and VeriPB are
 built from their published sources at fixed versions inside a container (`Common/tools/programs.def`, 10 to 30
 minutes, once).
@@ -157,7 +157,7 @@ Option A takes them from the archive, option B computes them again.
 | Part (`--only`) | What | Option A | Option B |
 |---|---|---|---|
 | `data` | the generated Lean files | unpacks the archived files: minutes | computes them from Borcherds' table: a minute to a few hours for one lattice, up to 8 GB per search |
-| `lean` | the Lean proof with every generated file | very roughly 60 CPU-hours: most files take a few minutes and about 5 GB, the files `PoolsNNN` up to 14 GB, and the files of 13 lattices (0, 24, 82, 160, 272, 349, 431, 482, 519, 522, 554, 590, 592), whose vectors are enumerated up to norm 4, 20 minutes to an hour and about 6 GB | the same |
+| `lean` | the Lean proof with every generated file | very roughly 60 CPU-hours: most files take a few minutes and 5 to 11 GB, the largest 20 GB (`Hosts664`), the slowest 1.5 hours (`Row664`); the files of 13 lattices (0, 24, 82, 160, 272, 349, 431, 482, 519, 522, 554, 590, 592), whose vectors are enumerated up to norm 4, take about 20 minutes to an hour | the same |
 | `octads` | the 186 formulas of `hpb` | VeriPB and CakePB: half an hour on one core | RoundingSat too: 1.7 hours on one core |
 | `pools` | the 6 formulas of `hcnf` | cake_lpr, up to a minute each, with a heap of 12 GB | CaDiCaL too, up to 26 minutes for a formula (`p434`) |
 
