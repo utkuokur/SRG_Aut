@@ -1,4 +1,4 @@
-# SRG_Aut: three machine-checked results on putative strongly regular graphs
+# SRG_Aut: three machine-checked results on strongly regular graphs
 
 The proofs behind the paper "Computational Progress on Unknown SRGs" by Joshua Cooper and Utku Okur
 ([doi:10.5281/zenodo.25832068](https://doi.org/10.5281/zenodo.25832068)): the Lean sources, the programs which check
