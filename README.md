@@ -1,10 +1,10 @@
 # SRG_Aut: three machine-checked results on putative strongly regular graphs
 
-The proofs behind the paper "Computational Progress on Unknown SRGs" by Joshua Cooper and Utku Okur: the Lean
-sources, the programs which check the results, and research tools of the discovery phase.  One result is A. Kovaľ's
-theorem that there is no strongly regular graph with parameters (69, 20, 7, 5).  The other two say, for a strongly
-regular graph with parameters (88, 27, 6, 9), whose existence is open, that neither 5 nor 11 divides the order of its
-automorphism group.
+The proofs behind the paper "Computational Progress on Unknown SRGs" by Joshua Cooper and Utku Okur
+([doi:10.5281/zenodo.25832068](https://doi.org/10.5281/zenodo.25832068)): the Lean sources, the programs which check
+the results, and research tools of the discovery phase.  One result is A. Kovaľ's theorem that there is no strongly
+regular graph with parameters (69, 20, 7, 5).  The other two say, for a strongly regular graph with parameters
+(88, 27, 6, 9), whose existence is open, that neither 5 nor 11 divides the order of its automorphism group.
 
 | Result | Folder | Lean theorem | Verified checker for the external proofs |
 |---|---|---|---|
